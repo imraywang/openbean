@@ -65,6 +65,7 @@ script says what is missing. To ship a version:
 ```bash
 bin/openbean scan          # find your recorder
 bin/openbean list          # device info + recordings
+bin/openbean bind          # firmware 03.5x / 03.6x: bind an unbound recorder and save the binding key
 bin/openbean pull latest   # download, decrypt and save the newest recording as .ogg
 bin/openbean live 15       # record 15 s and stream it live
 bin/openbean watch 60      # print events the device sends, e.g. when you press its button

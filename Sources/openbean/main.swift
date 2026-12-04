@@ -11,6 +11,10 @@ let usage = """
   scan [--all]            扫描附近的录音豆（--all 顺带列出其他有名字的蓝牙设备）
   info                    连接并读取设备信息（只读）
   list                    设备信息 + 录音文件列表（只读）
+  bind                    固件 03.5x / 03.6x：把「没绑定」的录音豆绑到这台 Mac，换一把绑定密钥，
+                          存到 ~/Library/Application Support/openbean/d3200-auth.json（只有本人可读）。
+                          发出后要按一下充电盒按钮确认。之后每次连接都自动用它认证（0B/8B）。
+                          注意：先在官方 App 解绑（会清空录音豆里的录音）；以后再绑回官方 App，这把密钥就作废。
   pull [id|latest|shortest|longest] [--max 秒] [--marks] [--offset N] [--resume-test]
                           ECDH 握手后经 BLE 拉一个文件，解密并封装成 .ogg（默认 shortest）。
                           真机实验用（都只读）：
@@ -291,12 +295,28 @@ do {
         try await connectDevice()
         if let info = try await session().deviceInfo() { say("\n" + info.description) }
         if command == "list" {
+            // list 不握手，认证要单独做（固件 03.5x / 03.6x 不认证只回 FF）
+            if let r = await session().authenticateIfConfigured() { say("绑定密钥认证 0B/8B：\(r)") }
             let files = try await session().listFiles()
             say("\n录音 \(files.count) 条（fileId / 开始时间 / 时长 / 解密后大小）")
             for f in files {
                 say(String(format: "  %10u  %@  %@  %7.1f KB", f.id, fmtDate(f.startDate), fmtDur(f.durationSeconds), Double(f.audioBytes) / 1024))
             }
         }
+
+    case "bind":
+        guard BindingCredentials.load() == nil else {
+            throw LinkError.missing("空位：\(BindingCredentials.defaultURL.path) 已经有一把密钥，不覆盖")
+        }
+        try await connectDevice()
+        if let info = try await session().deviceInfo() { say("\n" + info.description + "\n") }
+        say("发送绑定请求（0B/87）。现在按一下充电盒的按钮确认，最多等 60 秒…")
+        let creds = try await session().bind()
+        try creds.save()
+        say("已绑定，密钥存到 \(BindingCredentials.defaultURL.path)")
+        if let r = await session().authenticateIfConfigured(credentials: creds) { say("认证 0B/8B：\(r)") }
+        let files = try await session().listFiles()
+        say("录音 \(files.count) 条")
 
     case "pull":
         try await connectDevice()

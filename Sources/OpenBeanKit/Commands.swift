@@ -18,8 +18,10 @@ public enum Cmd {
     /// 真机（固件 04.82）：暂停之后发 00，设备回 18/82，接着发 1A/0A（带文件 id），之后这个文件能删。
     public static func stopRecord() -> [UInt8] { Frame.encode(type: 0x18, id: 0x82, payload: [0x00]) }
 
-    /// 带结束时间的文件列表（1B/0E），每页最多 10 条。
-    public static func listFiles(page: Int) -> [UInt8] { Frame.encode(type: 0x1B, id: 0x0E, payload: u16le(page)) }
+    /// 文件列表，每页最多 10 条：`1B/0E`（每条带结束时间）；`withEndTime: false` 是 `1A/0E`（每条 8 字节），固件 03.6x 只认这个。
+    public static func listFiles(page: Int, withEndTime: Bool = true) -> [UInt8] {
+        Frame.encode(type: withEndTime ? 0x1B : 0x1A, id: 0x0E, payload: u16le(page))
+    }
 
     /// 请求传文件：已传字节数 + fileId + 是否实时。
     public static func transferFile(id: UInt32, offset: UInt32 = 0, realtime: Bool) -> [UInt8] {

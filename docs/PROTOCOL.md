@@ -7,6 +7,7 @@ Everything marked ✅ was exercised against real hardware with the `openbean` CL
 most are deliberately not implemented. openbean is not affiliated with Anker; see the [README](../README.md#disclaimer).
 
 **Tested firmware:** recorder `04.82`, charging case `1.2.1`, Wi‑Fi module `03.06` (November 2026).
+Recorder `03.68` (case `1.2.2`) was checked for §7 and §8a only (December 2026).
 A firmware update may change any of this.
 
 ## 1. Transports
@@ -85,6 +86,9 @@ All multi-byte integers are little-endian unless stated otherwise.
 | `1A` | `02` | — | Close Wi‑Fi soft AP | ⚠️ see §10 |
 | `2E` | `01` | host P-256 public key, 65 bytes uncompressed | Encryption handshake | ✅ |
 | `0B` | `87` | `01` bind / `00` unbind | Account binding | ⚠️ not implemented |
+| `0B` | `87` | `01` + account id + time + host public key | Key bind (firmware 03.5x / 03.6x) | ✅ CLI only, see §8a |
+| `0B` | `8B` | encrypted account id + time, nonce | Authenticate this connection (firmware 03.5x / 03.6x) | ✅ see §8a |
+| `1A` | `0E` | page (u16) | List recordings, 8-byte entries | ✅ see §7 |
 | `01` | `B8` | — | Factory reset | ⚠️ not implemented |
 | `1A` | `10` | file id (u32) | Delete a recording | ✅ see §12a |
 
@@ -126,6 +130,10 @@ Payload: `count (u16)` then `count` entries of 12 bytes, then 8 trailing bytes.
 > `end − start` of 5921 s.
 
 A page with fewer than 10 entries is the last one.
+
+**`1A/0E`** is the same list without the end time: `count (u16)`, then 8-byte entries (file id, duration in
+milliseconds), then 8 trailing bytes. Firmware 03.68 answers `1B/0E` with an **empty payload** once authenticated
+(§8a) and lists only with `1A/0E`; openbean asks `1B/0E` first and falls back for the rest of the connection.
 
 ## 8. Encryption ✅
 
@@ -185,6 +193,47 @@ big-endian integer.
 Marks are **not** sent as `1A/12` frames. In a test with three marks, the flagged slices were at 33.22, 68.02 and
 102.88 s, about one second before the speech they were meant for (people tap, then talk). OpenBean stores the marks of a
 recording in `marks.json` next to its audio. Whether `1A/12` exists at all, and its layout, is still unknown.
+
+## 8a. Binding-key authentication (firmware 03.5x / 03.6x) ✅
+
+Verified on one recorder with firmware `03.68` (case `1.2.2`, Wi‑Fi `03.06`); the layout was first worked out by
+others for `03.56` / `03.66` (see Acknowledgements). Firmware `04.82` does not ask for any of this.
+
+On this firmware line the recorder answers `1B/0E`, `1A/0E`, `1A/07` and `01/A6` with a one-byte payload `FF` until
+the host authenticates, **on every connection**, with a key agreed when the recorder was bound. Device info, the
+`2E/01` handshake and events work without it.
+
+| State | `1B/0E` | `0B/8B` with any key |
+|---|---|---|
+| Bound, not authenticated on this connection | `FF` | `FF` (wrong key) |
+| Not bound (no key on the recorder) | `FE` | `FD` |
+| Authenticated | empty payload (use `1A/0E`) | `00` |
+
+**Bind** — only an unbound recorder accepts it (advertisement flag bit 7 clear):
+
+1. Host sends `0B/87`: `01`, account id length, account id (40 ASCII characters; the vendor app sends hex, a random
+   one is accepted), unix time (u32 LE), `41`, a fresh P-256 public key (65 bytes, uncompressed).
+2. The recorder acknowledges with `0B/87` (status `01`, empty payload) and then **waits for a press of the case
+   button**. Nothing else arrives until then; a 45 s wait without the press timed out.
+3. On the press it sends `07/04` (`01`) and `0B/88`: `01`, `41`, device public key (65), `20`, the ECDH shared
+   secret (32). The host's own ECDH result equals that secret.
+4. `binding key = HKDF-SHA256(secret, salt 01 02 03, info 01 02 03, 32 bytes)` — the same parameters as §8.
+
+The key stays valid until the recorder is bound again. Binding it to the vendor app replaces the key; unbinding it in
+the vendor app erased the recordings on the test recorder (3.9 MB used → 0.4 MB).
+
+**Authenticate** — `0B/8B`, payload 62 bytes for a 40-character account id:
+
+```
+2C | AES-256-CTR(binding key, nonce, account id ‖ unix time u32 LE) | 10 | nonce (16)
+```
+
+Reply: one byte, `00` accepted, `FF` wrong key or clock too far off, `FD` no key on the recorder, `FE` other error.
+After `00`, `01/A6`, `18/82`, `1A/0E`, `1A/0F` and the unchanged 9-byte `1A/07` work as in §10; a 12 s recording
+transferred as 632 slices with none missing and decrypted with the usual per-file key.
+
+openbean keeps the account id and key in `~/Library/Application Support/openbean/d3200-auth.json` (owner-only) and
+authenticates right after the `2E/01` handshake when that file exists. `bin/openbean bind` creates it.
 
 ## 9. Audio format ✅
 
@@ -359,7 +408,8 @@ Step 2 differs in two places, both in the app only:
 
 ## 13. Not covered
 
-Binding, factory reset and firmware updates exist in the protocol but are risky and are left to the vendor app.
+Account binding as the vendor app does it, factory reset and firmware updates exist in the protocol but are risky and
+are left to the vendor app. The key bind of §8a is the exception, from the command line only.
 The remaining GATT services in §3 and the Bluetooth Classic path are undocumented here.
 
 ## Acknowledgements
@@ -367,3 +417,5 @@ The remaining GATT services in §3 and the Bluetooth Classic path are undocument
 The community notes in [tacshi/Soundcore](https://github.com/tacshi/Soundcore) were the starting point for this work.
 This document is an independent write-up: every ✅ item was re-checked on hardware, and several details were corrected
 (for example §7).
+The authentication of the 03.5x / 03.6x firmware (§8a) was worked out there too, in its `PROTOCOL.md` and
+[issue #9](https://github.com/tacshi/Soundcore/issues/9); §8a records what was re-checked on a `03.68` recorder.
