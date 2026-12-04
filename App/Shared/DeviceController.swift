@@ -281,6 +281,7 @@ final class DeviceController {
         #else
         try await s.handshake()
         #endif
+        if let r = s.authResult { Log.write("绑定密钥认证 0B/8B：\(r)") }
         step("握手完成，校时")
         try? await s.syncTime()
         step("就绪")

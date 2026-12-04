@@ -102,13 +102,26 @@ public final class D3200Session {
             throw LinkError.missing("握手回包太短（\(p.raw.count) 字节）：\(p.raw.hex)")
         }
         try crypto.complete(devicePublicKey: Array(p.raw[9..<74]), deviceShared: Array(p.raw[74..<106]))
+        // 固件 03.5x / 03.6x：每次连接都要先用绑定密钥认证，否则列表、传输、校时都只回一个 FF（见 Binding.swift）
+        await authenticateIfConfigured()
     }
+
+    /// 这次连接上 `0B/8B` 的结果；没有密钥文件（04.82 不需要）或设备没回时是 nil。
+    public internal(set) var authResult: Binding.AuthResult?
+    /// 固件 03.6x 认证后 `1B/0E` 回空载荷，列表要用 `1A/0E`（每条 8 字节，没有结束时间）。发现一次后这次连接都用它。
+    private var listWith1A = false
 
     public func listFiles() async throws -> [RecordingFile] {
         var all: [UInt32: RecordingFile] = [:]
         for page in 0..<50 {
-            let p = try await link.request(Cmd.listFiles(page: page), label: "文件列表第 \(page + 1) 页") {
+            var p = try await link.request(Cmd.listFiles(page: page, withEndTime: !listWith1A), label: "文件列表第 \(page + 1) 页") {
                 Rx.isTransport($0) && $0.id == Rx.fileList
+            }
+            if !listWith1A, p.payload.count < 2 {
+                listWith1A = true
+                p = try await link.request(Cmd.listFiles(page: page, withEndTime: false), label: "文件列表第 \(page + 1) 页") {
+                    Rx.isTransport($0) && $0.id == Rx.fileList
+                }
             }
             let list = FileListPage(payload: Array(p.payload), withEndTime: p.type == 0x1B)
             list.files.forEach { all[$0.id] = $0 }
