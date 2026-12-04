@@ -220,7 +220,7 @@ the host authenticates, **on every connection**, with a key agreed when the reco
 4. `binding key = HKDF-SHA256(secret, salt 01 02 03, info 01 02 03, 32 bytes)` — the same parameters as §8.
 
 The key stays valid until the recorder is bound again. Binding it to the vendor app replaces the key; unbinding it in
-the vendor app erased the recordings on the test recorder (3.9 MB used → 0.4 MB).
+the vendor app (the soundcore app calls this **Unlink**) erased the recordings on the test recorder (3.9 MB used → 0.4 MB).
 
 **Authenticate** — `0B/8B`, payload 62 bytes for a 40-character account id:
 

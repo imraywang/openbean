@@ -14,7 +14,7 @@ let usage = """
   bind                    固件 03.5x / 03.6x：把「没绑定」的录音豆绑到这台 Mac，换一把绑定密钥，
                           存到 ~/Library/Application Support/openbean/d3200-auth.json（只有本人可读）。
                           发出后要按一下充电盒按钮确认。之后每次连接都自动用它认证（0B/8B）。
-                          注意：先在官方 App 解绑（会清空录音豆里的录音）；以后再绑回官方 App，这把密钥就作废。
+                          注意：先在官方 App 解绑（soundcore App 里叫 Unlink，会清空录音豆里的录音）；以后再绑回官方 App，这把密钥就作废。
   pull [id|latest|shortest|longest] [--max 秒] [--marks] [--offset N] [--resume-test]
                           ECDH 握手后经 BLE 拉一个文件，解密并封装成 .ogg（默认 shortest）。
                           真机实验用（都只读）：
