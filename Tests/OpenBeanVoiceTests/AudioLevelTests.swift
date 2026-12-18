@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
 
-import AVFoundation
 @testable import OpenBeanVoice
 import XCTest
 
@@ -81,19 +80,11 @@ final class AudioLevelTests: XCTestCase {
 
     // MARK: 识别（要模型）
 
-    static let models = SentenceRecognizerTests.models
-
     private func ttsSamples(_ text: String) throws -> [Float] {
-        guard FileManager.default.fileExists(atPath: Self.models.appendingPathComponent("sensevoice/model.int8.onnx").path) else {
+        guard FileManager.default.fileExists(atPath: TTS.models.appendingPathComponent("sensevoice/model.int8.onnx").path) else {
             throw XCTSkip("没有模型")
         }
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("ob-tts-quiet.wav")
-        let p = Process()
-        p.executableURL = URL(fileURLWithPath: "/usr/bin/say")
-        p.arguments = ["-v", "Tingting", "--data-format=LEF32@16000", "-o", url.path, text]
-        try p.run(); p.waitUntilExit()
-        guard p.terminationStatus == 0 else { throw XCTSkip("没有中文语音") }
-        return try AudioFile16k.samples(url)
+        return try TTS.say("Tingting", text)
     }
 
     /// 把音频衰减 by dB，前后各加 0.5 秒，全程叠一层 -88 dB 的底噪（像录音豆离嘴远时的录音）。
@@ -116,7 +107,7 @@ final class AudioLevelTests: XCTestCase {
     func testQuietSpeechIsRecognised() throws {
         let speech = try ttsSamples("请帮我把这份报告发给张经理，顺便抄送财务部门。")
         let quiet = attenuate(speech, by: 55)
-        let r = try SentenceRecognizer(modelsDir: Self.models)
+        let r = try SentenceRecognizer(modelsDir: TTS.models)
 
         // 旧行为（不加增益、不整段识别）：VAD 当成静音
         r.fallbackWhenEmpty = false
@@ -140,7 +131,7 @@ final class AudioLevelTests: XCTestCase {
 
     func testLoudSpeechUnchanged() throws {
         let speech = try ttsSamples("这个周末天气不错，我打算带孩子去公园放风筝。")
-        let r = try SentenceRecognizer(modelsDir: Self.models)
+        let r = try SentenceRecognizer(modelsDir: TTS.models)
         let before = run(r, speech)
         r.adaptiveGain = AdaptiveGain()
         r.vadGainDb = AudioLevel.stats(speech).gain
@@ -152,7 +143,7 @@ final class AudioLevelTests: XCTestCase {
     func testFallbackWhenNothingSegmented() throws {
         let speech = try ttsSamples("今天下午三点开会。")
         let quiet = attenuate(speech, by: 60)
-        let r = try SentenceRecognizer(modelsDir: Self.models)
+        let r = try SentenceRecognizer(modelsDir: TTS.models)
         // 不加增益，只靠最后一招：一句也没切出来时整段识别
         let text = run(r, quiet)
         XCTAssertTrue(r.usedFallback)
@@ -174,10 +165,10 @@ final class AudioLevelTests: XCTestCase {
         guard let list = try? String(contentsOf: dir.appendingPathComponent("files.txt"), encoding: .utf8) else {
             throw XCTSkip("没有评测数据")
         }
-        guard FileManager.default.fileExists(atPath: Self.models.appendingPathComponent("sensevoice/model.int8.onnx").path) else {
+        guard FileManager.default.fileExists(atPath: TTS.models.appendingPathComponent("sensevoice/model.int8.onnx").path) else {
             throw XCTSkip("没有模型")
         }
-        let r = try SentenceRecognizer(modelsDir: Self.models)
+        let r = try SentenceRecognizer(modelsDir: TTS.models)
         // 找一条 3–15 秒、音量正常的录音
         for path in list.split(separator: "\n").prefix(200) {
             guard let s = try? AudioFile16k.samples(URL(fileURLWithPath: String(path))),

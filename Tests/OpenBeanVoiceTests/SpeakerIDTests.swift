@@ -362,38 +362,23 @@ final class SpeakerIDTests: XCTestCase {
 
     // MARK: 真模型（本机有模型才跑）
 
-    static let models = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        .appendingPathComponent("openbean/models")
-
-    func say(_ voice: String, _ text: String) throws -> [Float] {
-        let url = FileManager.default.temporaryDirectory.appendingPathComponent("spk-\(UUID().uuidString).wav")
-        defer { try? FileManager.default.removeItem(at: url) }
-        let p = Process()
-        p.executableURL = URL(fileURLWithPath: "/usr/bin/say")
-        p.arguments = ["-v", voice, "--data-format=LEF32@16000", "-o", url.path, text]
-        try p.run()
-        p.waitUntilExit()
-        guard p.terminationStatus == 0 else { throw XCTSkip("没有语音 \(voice)") }
-        return try AudioFile16k.samples(url)
-    }
-
     /// 合成语音（系统 TTS，不是真人）：同一个声音两句话比两个不同声音更像
     func testExtractorOnSyntheticVoices() throws {
-        guard FileManager.default.fileExists(atPath: Self.models.appendingPathComponent(SpeakerEmbedder.modelPath).path) else {
+        guard FileManager.default.fileExists(atPath: TTS.models.appendingPathComponent(SpeakerEmbedder.modelPath).path) else {
             throw XCTSkip("没有声纹模型（Scripts/fetch-deps.sh）")
         }
-        let e = try SpeakerEmbedder(modelsDir: Self.models)
+        let e = try SpeakerEmbedder(modelsDir: TTS.models)
         XCTAssertEqual(e.dim, 192)
-        let a1 = try XCTUnwrap(e.embed(try say("Tingting", "今天下午我们去公园散步，顺便买点水果回来。")))
-        let a2 = try XCTUnwrap(e.embed(try say("Tingting", "这个周末的会议改到星期一上午九点开始。")))
-        let b = try XCTUnwrap(e.embed(try say("Samantha", "The weather is lovely today, let's take a long walk in the park.")))
+        let a1 = try XCTUnwrap(e.embed(try TTS.say("Tingting", "今天下午我们去公园散步，顺便买点水果回来。")))
+        let a2 = try XCTUnwrap(e.embed(try TTS.say("Tingting", "这个周末的会议改到星期一上午九点开始。")))
+        let b = try XCTUnwrap(e.embed(try TTS.say("Samantha", "The weather is lovely today, let's take a long walk in the park.")))
         XCTAssertEqual(SpeakerMath.dot(a1, a1), 1, accuracy: 1e-3)
         XCTAssertGreaterThan(SpeakerMath.dot(a1, a2), SpeakerMath.dot(a1, b))
         XCTAssertNil(e.embed([Float](repeating: 0, count: 10)), "太短算不出来")
 
         // 扫描器：一句 3 秒切成 3 个窗口
         let s = SpeakerScanner(embedder: e)
-        let speech = try say("Tingting", "今天下午我们去公园散步，顺便买点水果回来，晚上一起做饭。")
+        let speech = try TTS.say("Tingting", "今天下午我们去公园散步，顺便买点水果回来，晚上一起做饭。")
         s.add(sentence: 0, samples: speech[0..<48_000])
         XCTAssertEqual(s.windows.count, 3)
         XCTAssertTrue(s.windows.sentence.allSatisfy { $0 == 0 })

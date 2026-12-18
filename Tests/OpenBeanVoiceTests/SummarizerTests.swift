@@ -131,14 +131,6 @@ final class SummarizerTests: XCTestCase {
         }
         XCTAssertEqual(stub.requests.count, 2) // 重试过一次
     }
-}
-
-final class Locked<T>: @unchecked Sendable {
-    private var v: T
-    private let l = NSLock()
-    init(_ v: T) { self.v = v }
-    var value: T { l.lock(); defer { l.unlock() }; return v }
-    func mutate(_ f: (inout T) -> Void) { l.lock(); f(&v); l.unlock() }
 
     func testChineseScriptIsNamed() {
         XCTAssertTrue(Summarizer.languageLine(for: "我们这个会开得还不错，问题都记录了").contains("Simplified"))
@@ -179,4 +171,12 @@ final class Locked<T>: @unchecked Sendable {
         XCTAssertTrue(Summarizer.termsLine(["Claude Code = cloud code", "录音豆"]).contains("Claude Code, 录音豆"))
         XCTAssertEqual(Summarizer.termsLine([]), "")
     }
+}
+
+final class Locked<T>: @unchecked Sendable {
+    private var v: T
+    private let l = NSLock()
+    init(_ v: T) { self.v = v }
+    var value: T { l.lock(); defer { l.unlock() }; return v }
+    func mutate(_ f: (inout T) -> Void) { l.lock(); f(&v); l.unlock() }
 }
