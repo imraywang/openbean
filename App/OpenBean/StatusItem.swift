@@ -46,12 +46,37 @@ final class StatusItemController: NSObject {
 
     private func refresh() {
         guard let model, let b = item?.button else { return }
-        let state = withObservationTracking {
-            MenuIcon.state(device: model.device, dictation: model.dictation)
+        let (state, isRecording) = withObservationTracking {
+            (MenuIcon.state(device: model.device, dictation: model.dictation),
+             model.device.isReady && (model.device.isRecording || model.device.info?.recording == true) && model.dictation.phase == .idle)
         } onChange: { [weak self] in
             Task { @MainActor in self?.refresh() }
         }
         b.image = BeanArt.menuIcons[state]
+        if isRecording {
+            let title = NSMutableAttributedString()
+            if let badge = Flavor.badge {
+                title.append(NSAttributedString(string: badge, attributes: [.font: NSFont.systemFont(ofSize: 9, weight: .bold)]))
+            }
+            title.append(NSAttributedString(
+                string: " ●",
+                attributes: [
+                    .foregroundColor: NSColor.systemRed,
+                    .font: NSFont.systemFont(ofSize: 9, weight: .bold),
+                ]
+            ))
+            b.attributedTitle = title
+            b.toolTip = "OpenBean · \(String(localized: "Recording in progress"))"
+        } else if let badge = Flavor.badge {
+            b.attributedTitle = NSAttributedString(
+                string: badge,
+                attributes: [.font: NSFont.systemFont(ofSize: 9, weight: .bold)]
+            )
+            b.toolTip = "OpenBean"
+        } else {
+            b.attributedTitle = NSAttributedString(string: "")
+            b.toolTip = "OpenBean"
+        }
     }
 
     @objc private func clicked() {

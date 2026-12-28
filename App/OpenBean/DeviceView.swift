@@ -149,7 +149,12 @@ struct DeviceView: View {
                             .buttonStyle(.glass)
 
                             Button {
-                                Task { await device.refreshInfo() }
+                                Task {
+                                    let ok = await device.refreshInfo(reconnectAfterFailures: 1)
+                                    if ok && !device.isRecording {
+                                        await library.refreshDeviceList()
+                                    }
+                                }
                             } label: {
                                 Image(systemName: "arrow.clockwise")
                             }

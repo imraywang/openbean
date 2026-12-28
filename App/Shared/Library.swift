@@ -1196,6 +1196,25 @@ final class LibraryStore {
 
     // MARK: 转写
 
+    @ObservationIgnored private var backlogRunning = false
+
+    /// 启动补转写：上次下载完成后若因应用退出/重启中断了转写，就绪后自动按时长由短到长补齐
+    func transcribePendingIfNeeded() async {
+        guard settings.autoTranscribe, !backlogRunning else { return }
+        let fm = FileManager.default
+        let ids = recordings
+            .filter { $0.downloaded && !$0.transcribed && !$0.isDictation && !$0.audioRemoved && fm.fileExists(atPath: audioURL($0.id).path) }
+            .sorted { $0.durationMs < $1.durationMs }
+            .map(\.id)
+        guard !ids.isEmpty else { return }
+        backlogRunning = true
+        defer { backlogRunning = false }
+        Log.write("启动补转写：发现 \(ids.count) 条已下载未转写录音，自动开始补齐")
+        for id in ids where recordings.first(where: { $0.id == id })?.transcribed == false {
+            await transcribe(id)
+        }
+    }
+
     func transcribe(_ id: UInt32) async {
         guard transcribing[id] == nil, FileManager.default.fileExists(atPath: audioURL(id).path) else { return }
         transcribing[id] = 0

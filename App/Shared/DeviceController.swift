@@ -64,12 +64,18 @@ final class DeviceController {
     var onEvent: (DeviceEvent) -> Void = { _ in }
     /// 刚连上（每次连上都会调用）
     var onConnected: () -> Void = {}
+    /// 轮询发现设备从「正在录音」切换回「未在录音」（补漏 1A/0A 通知丢包）
+    var onRecordingEndedViaPoll: () -> Void = {}
+    /// 定时空闲巡检或唤醒探测成功后顺手核对设备文件列表
+    var onPeriodicIdleCheck: () -> Void = {}
     /// 佩戴外出期间意外断开（防遗忘守卫）
     var onUnexpectedDisconnectWhileWearing: (() -> Void)?
     /// 最近一次连接或失联时间（用于 Find My 雷达页显示）
     private(set) var lastSeenAt: Date?
     private var loop: Task<Void, Never>?
     private var poller: Task<Void, Never>?
+    /// 连续读取设备信息失败次数：用于识别睡眠/蓝牙假死（无 didDisconnect 回调）并主动重连
+    private var consecutiveInfoFailures = 0
     /// 电量日志：上次写进日志的档位和充电状态，只在变化时再写
     private var loggedLevels: (recorder: Int?, chargingCase: Int?) = (nil, nil)
     private var loggedCharging: (recorder: Bool, chargingCase: Bool)?
@@ -284,6 +290,7 @@ final class DeviceController {
         let s = D3200Session(link: link)
         step("读设备信息")
         info = try await s.deviceInfo()
+        consecutiveInfoFailures = 0
         step(info.map { "设备信息：固件 \($0.firmware) 电量 \(Self.field($0.micBattery)) 在录音 \(Self.field($0.recording))" } ?? "设备信息：没读到")
         applyInfo(info)
         if let i = info {
@@ -469,10 +476,17 @@ final class DeviceController {
             var minutes = 0
             while !Task.isCancelled {
                 try? await Task.sleep(nanoseconds: 60_000_000_000)
-                if activity == .idle { await refreshInfo() }
-                // 每 10 分钟写一行心跳：统计脚本靠它识别睡眠、崩溃这类没留下断开记录的空档
+                if activity == .idle {
+                    let ok = await refreshInfo(reconnectAfterFailures: 2)
+                    if !ok { continue }
+                }
                 minutes += 1
-                if minutes % 10 == 0, isReady {
+                // 每 5 分钟在空闲且未录音时静默核对一次设备文件列表，防止离线录音或停录通知丢包导致漏同步
+                if minutes % 5 == 0, isReady, activity == .idle, !isRecording, !holdReconnect {
+                    onPeriodicIdleCheck()
+                }
+                // 每 10 分钟写一行心跳：仅在近期探测成功时记录，避免蓝牙假死期间写入过期缓存电量
+                if minutes % 10 == 0, isReady, consecutiveInfoFailures == 0 {
                     Log.write("battery event=tick recorder=\(Self.field(battery)) case=\(Self.field(loggedLevels.chargingCase)) "
                               + "charging=\(Self.field(loggedCharging?.recorder)) caseCharging=\(Self.field(loggedCharging?.chargingCase))")
                 }
@@ -480,13 +494,78 @@ final class DeviceController {
         }
     }
 
-    func refreshInfo() async {
-        guard let s = session, activity == .idle else { return }
-        if let i = try? await s.deviceInfo() {
-            info = i
-            applyInfo(i)
-            noteLevels(recorder: i.micBattery, chargingCase: i.caseBattery)
-            noteCharging(recorder: i.micCharging, chargingCase: i.caseCharging)
+    @discardableResult
+    func refreshInfo(reconnectAfterFailures threshold: Int = 2) async -> Bool {
+        guard let s = session, activity == .idle else { return false }
+        do {
+            if let i = try await s.deviceInfo() {
+                consecutiveInfoFailures = 0
+                let wasRecording = isRecording
+                info = i
+                applyInfo(i)
+                if let rec = i.recording, wasRecording && !rec {
+                    Log.write("轮询发现录音已结束，触发文件列表刷新")
+                    onRecordingEndedViaPoll()
+                }
+                noteLevels(recorder: i.micBattery, chargingCase: i.caseBattery)
+                noteCharging(recorder: i.micCharging, chargingCase: i.caseCharging)
+                return true
+            }
+            return false
+        } catch {
+            consecutiveInfoFailures += 1
+            Log.write("读取设备信息失败（第 \(consecutiveInfoFailures) 次）：\(error)")
+            let isDisconnected: Bool = {
+                if case LinkError.disconnected = error { return true }
+                return !link.isConnected
+            }()
+            if isDisconnected || consecutiveInfoFailures >= max(threshold, 1) {
+                forceReconnect(reason: isDisconnected ? "底层蓝牙已断开" : "连续 \(consecutiveInfoFailures) 次轮询超时（疑似蓝牙假死）")
+            }
+            return false
+        }
+    }
+
+    /// 系统唤醒后主动探测蓝牙链路健康度：通则顺手核对新录音，假死或已断则立即重连
+    func probeAfterWake() async {
+        #if DEMO || DEBUG || os(iOS)
+        if Flavor.isFake { return }
+        #endif
+        guard !relinking, !holdReconnect else { return }
+        if state == .ready, session != nil {
+            guard activity == .idle else { return }
+            let ok = await refreshInfo(reconnectAfterFailures: 1)
+            if ok && !isRecording {
+                onPeriodicIdleCheck()
+            }
+        } else if state != .connecting && state != .searching {
+            Log.write("系统唤醒后设备未连接，立即触发重连")
+            loop?.cancel()
+            loop = Task { await connectLoop() }
+        }
+    }
+
+    /// 主动断开疑似假死的蓝牙连接并重启连接循环
+    func forceReconnect(reason: String) {
+        #if DEMO || DEBUG || os(iOS)
+        if Flavor.isFake { return }
+        #endif
+        guard !relinking, !holdReconnect else { return }
+        Log.write("主动断开重连（\(reason)）")
+        poller?.cancel()
+        loop?.cancel()
+        session = nil
+        isRecording = false
+        recordingStartedAt = nil
+        activeRecordingFileId = nil
+        state = .searching
+        activity = .idle
+        consecutiveInfoFailures = 0
+        intentionalDropUntil = Date().addingTimeInterval(4)
+        link.disconnect()
+        loop = Task {
+            try? await Task.sleep(nanoseconds: 1_500_000_000)
+            await connectLoop()
         }
     }
 
