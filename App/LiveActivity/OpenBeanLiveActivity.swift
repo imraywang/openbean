@@ -12,14 +12,14 @@ struct OpenBeanLiveActivityBundle: WidgetBundle {
 }
 
 struct OpenBeanLiveActivityWidget: Widget {
-    private let signal = Color(red: 0.851, green: 0.310, blue: 0.188)
-    private let slate = Color(red: 0.275, green: 0.400, blue: 0.545)
-    private let teal = Color(red: 0.165, green: 0.549, blue: 0.510)
+    private let signal = Color(red: 1.0, green: 0.36, blue: 0.28)
+    private let syncBlue = Color(red: 0.38, green: 0.72, blue: 1.0)
+    private let teal = Color(red: 0.28, green: 0.85, blue: 0.78)
 
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: BeanActivityAttributes.self) { ctx in
             lockScreenView(ctx.state)
-                .activityBackgroundTint(Color(red: 0.098, green: 0.094, blue: 0.086))
+                .activityBackgroundTint(Color(red: 0.11, green: 0.12, blue: 0.14).opacity(0.92))
                 .activitySystemActionForegroundColor(.white)
         } dynamicIsland: { ctx in
             DynamicIsland {
@@ -48,7 +48,7 @@ struct OpenBeanLiveActivityWidget: Widget {
                 DynamicIslandExpandedRegion(.bottom) {
                     VStack(alignment: .leading, spacing: 6) {
                         if ctx.state.phase == .recording {
-                            Text(ctx.state.detail.isEmpty ? "Double-tap the bean to drop a mark." : ctx.state.detail)
+                            Text(ctx.state.detail.isEmpty ? String(localized: "Double-tap the bean to drop a mark.") : ctx.state.detail)
                                 .font(.caption2)
                                 .foregroundStyle(.white.opacity(0.75))
                         } else {
@@ -87,14 +87,17 @@ struct OpenBeanLiveActivityWidget: Widget {
         HStack(spacing: 12) {
             ZStack {
                 Circle()
-                    .fill(accent(s.phase).opacity(0.22))
+                    .fill(accent(s.phase).opacity(0.24))
+                    .frame(width: 38, height: 38)
+                Circle()
+                    .strokeBorder(accent(s.phase).opacity(0.35), lineWidth: 0.75)
                     .frame(width: 38, height: 38)
                 Image(systemName: icon(s.phase))
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(accent(s.phase))
             }
 
-            VStack(alignment: .leading, spacing: 3) {
+            VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 6) {
                     Text(label(s.phase))
                         .font(.subheadline.weight(.semibold))
@@ -102,11 +105,11 @@ struct OpenBeanLiveActivityWidget: Widget {
                     if s.pendingCount > 0 && s.phase != .recording {
                         Text("\(s.pendingCount)")
                             .font(.caption2.monospacedDigit().weight(.bold))
-                            .foregroundStyle(.white.opacity(0.8))
+                            .foregroundStyle(.white.opacity(0.75))
                     }
                 }
                 if s.phase == .recording {
-                    Text(s.detail.isEmpty ? "Recording safely on your bean." : s.detail)
+                    Text(s.detail.isEmpty ? String(localized: "Recording safely on your bean.") : s.detail)
                         .font(.caption)
                         .foregroundStyle(.white.opacity(0.75))
                         .lineLimit(1)
@@ -124,8 +127,8 @@ struct OpenBeanLiveActivityWidget: Widget {
                     .foregroundStyle(signal)
             } else {
                 Text("\(Int(s.progress * 100))%")
-                    .font(.headline.monospacedDigit())
-                    .foregroundStyle(accent(s.phase))
+                    .font(.headline.monospacedDigit().weight(.semibold))
+                    .foregroundStyle(.white)
             }
         }
         .padding(.horizontal, 16)
@@ -135,7 +138,7 @@ struct OpenBeanLiveActivityWidget: Widget {
     private func accent(_ phase: BeanActivityAttributes.ContentState.Phase) -> Color {
         switch phase {
         case .recording: return signal
-        case .syncing: return slate
+        case .syncing: return syncBlue
         case .uploading: return teal
         }
     }

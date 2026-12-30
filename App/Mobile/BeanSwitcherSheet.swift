@@ -33,16 +33,20 @@ struct BeanSwitcherSheet: View {
                                         )
                                         VStack(alignment: .leading, spacing: 2) {
                                             Text(bean.displayName)
-                                                .font(.subheadline.weight(.semibold))
+                                                .font(BeanTheme.cardTitle)
                                                 .foregroundStyle(BeanTheme.ink)
                                             Text(subtitle(for: bean))
-                                                .font(.caption.monospacedDigit())
+                                                .font(BeanTheme.meta)
                                                 .foregroundStyle(BeanTheme.inkSecondary)
                                         }
                                         Spacer()
                                         if isActive {
-                                            Image(systemName: device.isReady ? "checkmark.circle.fill" : "circle.dotted")
-                                                .foregroundStyle(device.isReady ? BeanTheme.accent : BeanTheme.inkTertiary)
+                                            Text("Current")
+                                                .font(BeanTheme.meta.weight(.semibold))
+                                                .foregroundStyle(BeanTheme.accent)
+                                                .padding(.horizontal, 8)
+                                                .padding(.vertical, 3)
+                                                .background(BeanTheme.accent.opacity(0.12), in: Capsule())
                                         }
                                     }
                                     .contentShape(Rectangle())
@@ -70,12 +74,12 @@ struct BeanSwitcherSheet: View {
                         HStack(spacing: 10) {
                             ProgressView().controlSize(.small)
                             Text("Scanning nearby…")
-                                .font(.subheadline)
+                                .font(BeanTheme.secondaryBody)
                                 .foregroundStyle(BeanTheme.inkSecondary)
                         }
                     } else if device.nearbyBeans.isEmpty {
                         Text("No nearby beans found. Take a bean out of its case or press the case button.")
-                            .font(.footnote)
+                            .beanSecondaryStyle()
                             .foregroundStyle(BeanTheme.inkSecondary)
                     } else {
                         ForEach(device.nearbyBeans) { nb in
@@ -92,16 +96,16 @@ struct BeanSwitcherSheet: View {
                                     )
                                     VStack(alignment: .leading, spacing: 2) {
                                         Text(nb.known?.displayName ?? nb.advertisedName)
-                                            .font(.subheadline.weight(.medium))
+                                            .font(BeanTheme.cardTitle)
                                             .foregroundStyle(BeanTheme.ink)
                                         Text("\(nb.rssi) dBm" + (nb.known.map { " · #\($0.shortSerial)" } ?? ""))
-                                            .font(.caption.monospacedDigit())
+                                            .font(BeanTheme.meta)
                                             .foregroundStyle(BeanTheme.inkSecondary)
                                     }
                                     Spacer()
                                     if isCurrent && device.isReady {
                                         Text("Connected")
-                                            .font(.caption.weight(.semibold))
+                                            .font(BeanTheme.meta.weight(.semibold))
                                             .foregroundStyle(BeanTheme.accent)
                                     }
                                 }
@@ -155,6 +159,7 @@ struct BeanSwitcherSheet: View {
         var parts = ["#\(bean.shortSerial)"]
         if let cap = bean.capacityLabel { parts.append(cap) }
         if let fw = bean.firmware, !fw.isEmpty { parts.append("FW \(fw)") }
+        if let mac = bean.bleMac, !mac.isEmpty { parts.append(mac) }
         return parts.joined(separator: " · ")
     }
 }

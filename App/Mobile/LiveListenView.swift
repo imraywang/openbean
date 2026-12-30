@@ -27,7 +27,7 @@ struct LiveListenView: View {
                             if case let .unavailable(msg) = controller.status {
                                 EditorialCard(tint: BeanTheme.ochre, padding: 16) {
                                     Label(msg, systemImage: "exclamationmark.triangle")
-                                        .font(.subheadline)
+                                        .beanSecondaryStyle()
                                         .foregroundStyle(BeanTheme.ink)
                                 }
                             }
@@ -89,8 +89,7 @@ struct LiveListenView: View {
                     .shadow(color: BeanTheme.signal.opacity(0.6), radius: 5)
 
                 Text("LIVE PREVIEW")
-                    .font(BeanTheme.sectionKicker)
-                    .tracking(1.0)
+                    .beanKickerStyle()
                     .foregroundStyle(BeanTheme.signal)
 
                 Spacer()
@@ -98,7 +97,7 @@ struct LiveListenView: View {
                 TimelineView(.periodic(from: .now, by: 1)) { ctx in
                     let elapsed = max(0, ctx.date.timeIntervalSince(controller.startedAt ?? ctx.date))
                     Text(verbatim: LibraryStore.clock(elapsed))
-                        .font(.subheadline.monospacedDigit().weight(.semibold))
+                        .font(BeanTheme.meta.weight(.semibold))
                         .foregroundStyle(BeanTheme.ink)
                 }
 
@@ -106,7 +105,7 @@ struct LiveListenView: View {
             }
 
             Text("Preview only — full recording stays safe on your bean.")
-                .font(.caption)
+                .font(BeanTheme.meta)
                 .foregroundStyle(BeanTheme.inkSecondary)
         }
         .padding(.horizontal, 18)
@@ -122,10 +121,10 @@ struct LiveListenView: View {
                     ForEach(controller.savedNotes) { note in
                         HStack(spacing: 6) {
                             Text(verbatim: LibraryStore.clock(note.offsetSeconds))
-                                .font(.caption2.monospacedDigit().weight(.semibold))
+                                .font(BeanTheme.meta.weight(.semibold))
                                 .foregroundStyle(BeanTheme.ochre)
                             Text(note.text)
-                                .font(.caption)
+                                .font(BeanTheme.meta)
                                 .foregroundStyle(BeanTheme.ink)
                                 .lineLimit(1)
                         }
@@ -146,24 +145,22 @@ struct LiveListenView: View {
         VStack(alignment: .leading, spacing: 14) {
             if controller.transcriptLines.isEmpty && controller.livePartial.isEmpty && controller.status == .listening {
                 Text("Listening for speech from your bean…")
-                    .font(BeanTheme.editorialBody)
+                    .beanReadingStyle()
                     .foregroundStyle(BeanTheme.inkTertiary)
                     .padding(.top, 16)
             }
 
             ForEach(Array(controller.transcriptLines.enumerated()), id: \.offset) { _, line in
                 Text(line)
-                    .font(BeanTheme.editorialBody)
+                    .beanReadingStyle()
                     .foregroundStyle(BeanTheme.ink)
-                    .lineSpacing(5)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
 
             if !controller.livePartial.isEmpty {
                 Text(controller.livePartial)
-                    .font(BeanTheme.editorialBody)
+                    .beanReadingStyle()
                     .foregroundStyle(BeanTheme.inkSecondary)
-                    .lineSpacing(5)
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
@@ -174,7 +171,7 @@ struct LiveListenView: View {
         HStack(spacing: 10) {
             TextField("Jot a quick field note…", text: $draftNote)
                 .textFieldStyle(.plain)
-                .font(.subheadline)
+                .font(BeanTheme.secondaryBody)
                 .padding(.horizontal, 14)
                 .padding(.vertical, 10)
                 .background(BeanTheme.surface, in: Capsule())

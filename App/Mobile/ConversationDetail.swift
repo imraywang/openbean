@@ -43,9 +43,9 @@ struct ConversationDetailView: View {
                     VStack(alignment: .leading, spacing: 6) {
                         Text(verbatim: (c.wallApprox ? "~" : "") + c.wallStart.formatted(date: .abbreviated, time: .shortened)
                              + "–" + c.wallEnd.formatted(date: .omitted, time: .shortened) + " · " + LibraryStore.clock(c.duration))
-                            .font(.subheadline.monospacedDigit()).foregroundStyle(.secondary)
+                            .font(BeanTheme.meta).foregroundStyle(.secondary)
                         if let s = c.summary?.summary, !s.isEmpty {
-                            Text(s).textSelection(.enabled)
+                            Text(s).beanReadingStyle().textSelection(.enabled)
                         }
                     }
                     .padding(.vertical, 2)
@@ -76,10 +76,11 @@ struct ConversationDetailView: View {
                             } label: {
                                 HStack(alignment: .firstTextBaseline, spacing: 10) {
                                     Text(verbatim: r.start.addingTimeInterval(line.start).formatted(date: .omitted, time: .shortened))
-                                        .font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+                                        .font(BeanTheme.meta).foregroundStyle(.secondary)
                                         .frame(width: 52, alignment: .leading)
                                     Text(library.speakers.showsMarks && !hasSpeakers && line.isWearer == true ? WearerMark.prefix + AttributedString(shown[i])
                                          : AttributedString(shown[i]))
+                                        .beanReadingStyle()
                                         .foregroundStyle(typed.contains(i) ? .secondary : .primary)
                                         .fontWeight(isPlaying(line) ? .semibold : .regular)
                                         .frame(maxWidth: .infinity, alignment: .leading)
@@ -102,11 +103,11 @@ struct ConversationDetailView: View {
                             // 「认出我的声音」核过是谁说的：轻轻标一下
                             if library.speakers.showsMarks, let by = s.speaker(ofKeyPoint: i), by != .unknown {
                                 VStack(alignment: .leading, spacing: 2) {
-                                    Text(p)
-                                    Text(by == .me ? "said by you" : "said by others").font(.caption).foregroundStyle(.secondary)
+                                    Text(p).beanSecondaryStyle()
+                                    Text(by == .me ? "said by you" : "said by others").font(BeanTheme.meta).foregroundStyle(.secondary)
                                 }
                             } else {
-                                Text(p)
+                                Text(p).beanSecondaryStyle()
                             }
                         }
                     }
@@ -132,8 +133,13 @@ struct ConversationDetailView: View {
         }
         .navigationTitle(Text(verbatim: ConversationRow.title(c, library: library, recording: r)))
         .navigationBarTitleDisplayMode(.inline)
-        .onDisappear { player.stop() }
+        .toolbar(.hidden, for: .tabBar)
+        .onDisappear {
+            MobileRouter.shared.detailPlayerCount = max(0, MobileRouter.shared.detailPlayerCount - 1)
+            player.stop()
+        }
         .onAppear {
+            MobileRouter.shared.detailPlayerCount += 1
             // 演示数据截图：-heartPlay YES 摆出「正在播第二句」
             if Flavor.isDemo, UserDefaults.standard.bool(forKey: "heartPlay") {
                 let lines = library.transcript(r.id), range = c.lines.clamped(to: 0..<lines.count)
@@ -217,14 +223,14 @@ struct ConversationDetailView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     let t = player.playing || player.time > 0 ? player.time : c.start
                     Text(verbatim: r.start.addingTimeInterval(t).formatted(date: .omitted, time: .standard))
-                        .font(.callout.monospacedDigit())
-                    Text("Tap a line to play from there").font(.caption).foregroundStyle(.secondary)
+                        .font(BeanTheme.cardTitle.monospacedDigit())
+                    Text("Tap a line to play from there").font(BeanTheme.meta).foregroundStyle(.secondary)
                 }
             } else {
                 Image(systemName: "waveform.slash").foregroundStyle(.secondary)
                 Text(r.audioRemoved ? "The audio was removed from this iPhone as set in Heart mode. The transcript is kept."
                      : "The audio isn't on this iPhone.")
-                    .font(.callout).foregroundStyle(.secondary)
+                    .beanSecondaryStyle().foregroundStyle(.secondary)
             }
             Spacer(minLength: 0)
         }

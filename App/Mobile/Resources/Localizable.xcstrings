@@ -2,12 +2,32 @@
   "sourceLanguage": "en",
   "version": "1.0",
   "strings": {
+    "": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ""
+          }
+        }
+      }
+    },
     " · ~%@ over Wi‑Fi": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": " · Wi‑Fi 约 %@"
+          }
+        }
+      }
+    },
+    "%@ (#%@)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (#%@)"
           }
         }
       }
@@ -87,7 +107,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "从心力豆删了 %lld 条"
+            "value": "从开放豆删了 %lld 条"
           }
         }
       }
@@ -347,7 +367,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "%lld 条留在了心力豆上：没能和这台 iPhone 上的副本核对一致。"
+            "value": "%lld 条留在了开放豆上：没能和这台 iPhone 上的副本核对一致。"
           }
         }
       }
@@ -428,16 +448,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "全天候记录与心力模式"
-          }
-        }
-      }
-    },
-    "24/7 health & hardware": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "全天候健康与硬件"
           }
         }
       }
@@ -612,6 +622,16 @@
         }
       }
     },
+    "Advanced & diagnostics": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高级与诊断"
+          }
+        }
+      }
+    },
     "After each sync": {
       "localizations": {
         "zh-Hans": {
@@ -622,12 +642,22 @@
         }
       }
     },
+    "All": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部"
+          }
+        }
+      }
+    },
     "All beans": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "全部录音豆"
+            "value": "全部开放豆"
           }
         }
       }
@@ -678,16 +708,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "在「设置 → OpenBean」里允许蓝牙。"
-          }
-        }
-      }
-    },
-    "Allow Speech Recognition in Settings to preview live captions.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "请在系统设置中允许语音识别以预览实时字幕。"
           }
         }
       }
@@ -797,7 +817,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "正在让心力豆开启 Wi‑Fi…"
+            "value": "正在让开放豆开启 Wi‑Fi…"
           }
         }
       }
@@ -807,7 +827,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "正在让录音豆开启 Wi‑Fi…"
+            "value": "正在让开放豆开启 Wi‑Fi…"
           }
         }
       }
@@ -838,16 +858,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "音频文件已不在本机。"
-          }
-        }
-      }
-    },
-    "Audio is transferring safely and will be transcribed automatically.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "音频正在安全传输，完成后会自动转写整理。"
           }
         }
       }
@@ -918,6 +928,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "现在可以删的音频"
+          }
+        }
+      }
+    },
+    "Audio transfers safely and transcribes automatically.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音频正在安全传输，完成后会自动转写。"
           }
         }
       }
@@ -1027,7 +1047,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "录音豆"
+            "value": "开放豆"
           }
         }
       }
@@ -1037,7 +1057,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "录音豆 #%@"
+            "value": "开放豆 #%@"
           }
         }
       }
@@ -1047,7 +1067,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "录音豆 %lld%%"
+            "value": "开放豆 %lld%%"
           }
         }
       }
@@ -1057,7 +1077,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "录音豆电量低（%lld%%）"
+            "value": "开放豆电量低（%lld%%）"
           }
         }
       }
@@ -1097,7 +1117,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "绑定未绑定的录音豆"
+            "value": "绑定未绑定的开放豆"
           }
         }
       }
@@ -1122,26 +1142,6 @@
         }
       }
     },
-    "Bluetooth": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "蓝牙同步"
-          }
-        }
-      }
-    },
-    "Bluetooth connection is paused so another device can use your bean.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "蓝牙连接已暂停，可将录音豆交给其他设备使用。"
-          }
-        }
-      }
-    },
     "Bluetooth is off": {
       "localizations": {
         "zh-Hans": {
@@ -1162,6 +1162,16 @@
         }
       }
     },
+    "Bluetooth sync": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "蓝牙同步"
+          }
+        }
+      }
+    },
     "Can't find this server. Check the address.": {
       "localizations": {
         "zh-Hans": {
@@ -1177,7 +1187,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "找不到录音豆"
+            "value": "找不到开放豆"
           }
         }
       }
@@ -1242,22 +1252,12 @@
         }
       }
     },
-    "Change in Settings": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "去设置里修改"
-          }
-        }
-      }
-    },
     "Charge your bean soon so it's ready for all-day capture.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "请尽快给录音豆充电，以便全天候佩戴记录。"
+            "value": "请尽快给开放豆充电，以便全天候佩戴记录。"
           }
         }
       }
@@ -1328,16 +1328,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在检查大模型服务…"
-          }
-        }
-      }
-    },
-    "Checking your recorder…": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "正在检查录音豆…"
           }
         }
       }
@@ -1417,7 +1407,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "清理心力豆"
+            "value": "清理开放豆"
           }
         }
       }
@@ -1467,7 +1457,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "把同步好的录音从心力豆上删掉，给明天腾出空间。"
+            "value": "把同步好的录音从开放豆上删掉，给明天腾出空间。"
           }
         }
       }
@@ -1478,6 +1468,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "夹在身上，照常过你的一天。值得记下时按一下，放回盒中，今天的日记、要点与待办便会自动写好。"
+          }
+        }
+      }
+    },
+    "Close": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭"
           }
         }
       }
@@ -1607,7 +1607,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "请先连接录音豆。"
+            "value": "请先连接开放豆。"
           }
         }
       }
@@ -1617,7 +1617,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "连接录音豆后即可预览实时字幕。"
+            "value": "连接开放豆后即可预览实时字幕。"
           }
         }
       }
@@ -1627,7 +1627,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "连接录音豆"
+            "value": "连接开放豆"
           }
         }
       }
@@ -1637,7 +1637,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "连接录音豆"
+            "value": "连接开放豆"
           }
         }
       }
@@ -1707,7 +1707,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "正在经 Wi‑Fi 连接心力豆…"
+            "value": "正在经 Wi‑Fi 连接开放豆…"
           }
         }
       }
@@ -1717,7 +1717,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "正在经 Wi‑Fi 连接录音豆…"
+            "value": "正在经 Wi‑Fi 连接开放豆…"
           }
         }
       }
@@ -1867,7 +1867,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "没能连上心力豆的 Wi‑Fi。蓝牙同步会从停下的地方接着传。"
+            "value": "没能连上开放豆的 Wi‑Fi。蓝牙同步会从停下的地方接着传。"
           }
         }
       }
@@ -1877,7 +1877,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "连不上录音豆"
+            "value": "连不上开放豆"
           }
         }
       }
@@ -1887,7 +1887,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "没能连上录音豆的 Wi‑Fi。蓝牙同步会从停下的地方接着传。"
+            "value": "没能连上开放豆的 Wi‑Fi。蓝牙同步会从停下的地方接着传。"
           }
         }
       }
@@ -1922,6 +1922,16 @@
         }
       }
     },
+    "Current": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前"
+          }
+        }
+      }
+    },
     "Custom address": {
       "localizations": {
         "zh-Hans": {
@@ -1948,6 +1958,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "今日手记"
+          }
+        }
+      }
+    },
+    "Days with recordings": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "有录音的日期"
           }
         }
       }
@@ -2067,7 +2087,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "同步并转写完成后，从心力豆删除录音"
+            "value": "同步并转写完成后，从开放豆删除录音"
           }
         }
       }
@@ -2087,7 +2107,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "同步并转写完成后，从心力豆删除这条录音"
+            "value": "同步并转写完成后，从开放豆删除这条录音"
           }
         }
       }
@@ -2107,7 +2127,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "已从心力豆删除 %lld 条录音。"
+            "value": "已从开放豆删除 %lld 条录音。"
           }
         }
       }
@@ -2117,7 +2137,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "删除后无法恢复。只有这台 iPhone 上的副本完整、并和心力豆上的核对一致时才会删。"
+            "value": "删除后无法恢复。只有这台 iPhone 上的副本完整、并和开放豆上的核对一致时才会删。"
           }
         }
       }
@@ -2182,16 +2202,6 @@
         }
       }
     },
-    "Dismiss player": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "关闭播放器"
-          }
-        }
-      }
-    },
     "Don't have it on you right now? Tap Continue — you can connect anytime from the top of Today.": {
       "localizations": {
         "zh-Hans": {
@@ -2217,7 +2227,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "双击录音豆顶部打重点标记"
+            "value": "双击开放豆顶部打重点标记"
           }
         }
       }
@@ -2237,7 +2247,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "双击录音豆顶部可打下重点标记。"
+            "value": "双击开放豆顶部可打下重点标记。"
           }
         }
       }
@@ -2247,7 +2257,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "随时双击录音豆顶部，标记值得回听的瞬间。"
+            "value": "随时双击开放豆顶部，标记值得回听的瞬间。"
           }
         }
       }
@@ -2257,7 +2267,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "随时双击录音豆顶部，给关键时刻留下一枚书签。"
+            "value": "随时双击开放豆顶部，给关键时刻留下一枚书签。"
           }
         }
       }
@@ -2362,6 +2372,16 @@
         }
       }
     },
+    "Download the on-device speech model in Settings → Intelligence to use live captions.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请先在「设置 → 智能」下载本地语音模型后再使用实时字幕。"
+          }
+        }
+      }
+    },
     "Download the speech model again?": {
       "localizations": {
         "zh-Hans": {
@@ -2438,16 +2458,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "放回电池仓，其余交给它"
-          }
-        }
-      }
-    },
-    "Each day": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "每天"
           }
         }
       }
@@ -2572,16 +2582,6 @@
         }
       }
     },
-    "Fast Wi‑Fi": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wi‑Fi 快传"
-          }
-        }
-      }
-    },
     "Fast syncing over Wi‑Fi": {
       "localizations": {
         "zh-Hans": {
@@ -2632,12 +2632,22 @@
         }
       }
     },
+    "Find": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查找"
+          }
+        }
+      }
+    },
     "Find My beacon enabled on your bean.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "已在录音豆上开启查找广播。"
+            "value": "已在开放豆上开启查找广播。"
           }
         }
       }
@@ -2647,7 +2657,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "已关闭录音豆查找广播。"
+            "value": "已关闭开放豆查找广播。"
           }
         }
       }
@@ -2667,7 +2677,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "查找录音豆"
+            "value": "查找开放豆"
           }
         }
       }
@@ -2677,7 +2687,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "寻找我的录音豆"
+            "value": "寻找我的开放豆"
           }
         }
       }
@@ -2777,7 +2787,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "忘记这颗心力豆？"
+            "value": "忘记这颗开放豆？"
           }
         }
       }
@@ -2787,7 +2797,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "忘掉这台录音豆"
+            "value": "忘掉这台开放豆"
           }
         }
       }
@@ -2797,7 +2807,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "忘记这颗录音豆？"
+            "value": "忘记这颗开放豆？"
           }
         }
       }
@@ -2902,12 +2912,12 @@
         }
       }
     },
-    "Hardware tools": {
+    "Hardware details": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "硬件与诊断"
+            "value": "硬件详情"
           }
         }
       }
@@ -2957,7 +2967,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "心力豆"
+            "value": "开放豆"
           }
         }
       }
@@ -2967,7 +2977,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "心力豆同步一直没完成"
+            "value": "开放豆同步一直没完成"
           }
         }
       }
@@ -3157,7 +3167,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "需要两天里各有一段较长的心力模式录音，而且心力豆别在身上。"
+            "value": "需要两天里各有一段较长的心力模式录音，而且开放豆别在身上。"
           }
         }
       }
@@ -3177,7 +3187,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "正在加入心力豆的 Wi‑Fi…"
+            "value": "正在加入开放豆的 Wi‑Fi…"
           }
         }
       }
@@ -3187,7 +3197,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "正在加入录音豆的 Wi‑Fi…"
+            "value": "正在加入开放豆的 Wi‑Fi…"
           }
         }
       }
@@ -3297,7 +3307,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "让录音豆靠近这台 iPhone，OpenBean 会自己重连，在后台也会。"
+            "value": "让开放豆靠近这台 iPhone，OpenBean 会自己重连，在后台也会。"
           }
         }
       }
@@ -3307,7 +3317,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "让录音豆保持低功耗定位广播。"
+            "value": "让开放豆保持低功耗定位广播。"
           }
         }
       }
@@ -3327,7 +3337,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "密钥已导入，但录音豆返回：%@。"
+            "value": "密钥已导入，但开放豆返回：%@。"
           }
         }
       }
@@ -3337,17 +3347,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "密钥已导入，下次连接录音豆时自动使用。"
-          }
-        }
-      }
-    },
-    "Key needed": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "需密钥"
+            "value": "密钥已导入，下次连接开放豆时自动使用。"
           }
         }
       }
@@ -3537,7 +3537,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "正在等待录音豆传来人声…"
+            "value": "正在等待开放豆传来人声…"
           }
         }
       }
@@ -3587,7 +3587,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "正在寻找录音豆…"
+            "value": "正在寻找开放豆…"
           }
         }
       }
@@ -3618,6 +3618,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "低电量提醒"
+          }
+        }
+      }
+    },
+    "Manage & scan nearby…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "管理与扫描附近…"
+          }
+        }
+      }
+    },
+    "Marked": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "标记"
           }
         }
       }
@@ -3737,7 +3757,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "录音时在心力豆上标记的时刻。点一下从标记前几秒开始播放。"
+            "value": "录音时在开放豆上标记的时刻。点一下从标记前几秒开始播放。"
           }
         }
       }
@@ -3747,7 +3767,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "录音时在录音豆上标记的时刻。点一下从标记前几秒开始播放。"
+            "value": "录音时在开放豆上标记的时刻。点一下从标记前几秒开始播放。"
           }
         }
       }
@@ -3777,7 +3797,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "我的录音豆"
+            "value": "我的开放豆"
           }
         }
       }
@@ -3788,16 +3808,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "我的待办"
-          }
-        }
-      }
-    },
-    "My voice": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "我的声音"
           }
         }
       }
@@ -3817,7 +3827,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "附近的录音豆"
+            "value": "附近的开放豆"
           }
         }
       }
@@ -3887,7 +3897,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "附近未发现录音豆。请将录音豆取出或轻按充电盒按键。"
+            "value": "附近未发现开放豆。请将开放豆取出或轻按充电盒按键。"
           }
         }
       }
@@ -3897,7 +3907,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "录音豆上目前没有未清理的录音。"
+            "value": "开放豆上目前没有未清理的录音。"
           }
         }
       }
@@ -4247,7 +4257,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在心力豆上"
+            "value": "在开放豆上"
           }
         }
       }
@@ -4257,7 +4267,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在录音豆上"
+            "value": "在开放豆上"
           }
         }
       }
@@ -4268,16 +4278,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "这台 iPhone 上"
-          }
-        }
-      }
-    },
-    "On you · Ready to capture": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "佩戴中 · 随时可录"
           }
         }
       }
@@ -4317,7 +4317,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "录音豆回仓同步后，OpenBean 会把声音整理成文字与每日手记。随时可在设置中更改。"
+            "value": "开放豆回仓同步后，OpenBean 会把声音整理成文字与每日手记。随时可在设置中更改。"
           }
         }
       }
@@ -4327,7 +4327,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "一台录音豆对应一把绑定密钥。复制或粘贴 d3200-auth.json 内容即可在 Mac 和 iPhone 间共用。"
+            "value": "一台开放豆对应一把绑定密钥。复制或粘贴 d3200-auth.json 内容即可在 Mac 和 iPhone 间共用。"
           }
         }
       }
@@ -4342,12 +4342,32 @@
         }
       }
     },
+    "Only an unbound bean accepts binding. Unlink it in the vendor app first (unlinking erases recordings on the bean). After tapping Bind, press the charging case button within 60 seconds.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只有未绑定的开放豆才能执行绑定。请先在原厂 App 中解除绑定（解绑会清空开放豆内的录音）。点击「绑定」后，在 60 秒内按一下充电仓按键。"
+          }
+        }
+      }
+    },
+    "Open Bean": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看开放豆"
+          }
+        }
+      }
+    },
     "Open OpenBean with the Heart bean nearby to finish syncing. What's already received is kept.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "把心力豆放在旁边打开 OpenBean，把同步做完。已经收到的部分会留着。"
+            "value": "把开放豆放在旁边打开 OpenBean，把同步做完。已经收到的部分会留着。"
           }
         }
       }
@@ -4357,7 +4377,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "把录音豆放在旁边打开 OpenBean，把同步做完。已经收到的部分会留着。"
+            "value": "把开放豆放在旁边打开 OpenBean，把同步做完。已经收到的部分会留着。"
           }
         }
       }
@@ -4368,16 +4388,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "打开设置"
-          }
-        }
-      }
-    },
-    "Open recorder details": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "打开录音豆详情"
           }
         }
       }
@@ -4417,7 +4427,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenBean 正在录音。双击录音豆可打标记，再按一次按键结束。"
+            "value": "OpenBean 正在录音。双击开放豆可打标记，再按一次按键结束。"
           }
         }
       }
@@ -4447,7 +4457,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenBean 会一直重试。一分钟后还连不上，就把录音豆放回充电盒再拿出来。"
+            "value": "OpenBean 会一直重试。一分钟后还连不上，就把开放豆放回充电盒再拿出来。"
           }
         }
       }
@@ -4467,7 +4477,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenBean 下次连接时会重新搜索心力豆。请把它从充电盒里拿出来，放在这台 iPhone 附近。"
+            "value": "OpenBean 下次连接时会重新搜索开放豆。请把它从充电盒里拿出来，放在这台 iPhone 附近。"
           }
         }
       }
@@ -4477,7 +4487,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenBean 下次连接时会重新搜索录音豆。请把它从充电盒里拿出来，放在这台 iPhone 附近。"
+            "value": "OpenBean 下次连接时会重新搜索开放豆。请把它从充电盒里拿出来，放在这台 iPhone 附近。"
           }
         }
       }
@@ -4487,7 +4497,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "移除后将无法同步 03.5x / 03.6x 固件的录音豆，需重新绑定或导入密钥。"
+            "value": "移除后将无法同步 03.5x / 03.6x 固件的开放豆，需重新绑定或导入密钥。"
           }
         }
       }
@@ -4567,7 +4577,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "连上你的录音豆"
+            "value": "连上你的开放豆"
           }
         }
       }
@@ -4588,36 +4598,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "暂停"
-          }
-        }
-      }
-    },
-    "Pause bean connection (hand off to another device)": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "暂停连接录音豆（交给其他设备使用）"
-          }
-        }
-      }
-    },
-    "Pause connection": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "暂停连接"
-          }
-        }
-      }
-    },
-    "Paused": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已暂停"
           }
         }
       }
@@ -4827,7 +4807,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "按一下录音豆按键，随时录下想法或谈话。"
+            "value": "按一下开放豆按键，随时录下想法或谈话。"
           }
         }
       }
@@ -4847,7 +4827,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "随时按下录音豆实体按键开启记录。"
+            "value": "随时按下开放豆实体按键开启记录。"
           }
         }
       }
@@ -4857,7 +4837,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "仅为实时预览，完整高清录音仍安全保存在录音豆中。"
+            "value": "仅为实时预览，完整高清录音仍安全保存在开放豆中。"
           }
         }
       }
@@ -4972,16 +4952,6 @@
         }
       }
     },
-    "Qwen": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "通义千问"
-          }
-        }
-      }
-    },
     "RECORDER STORAGE": {
       "localizations": {
         "zh-Hans": {
@@ -5087,7 +5057,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "正在重新经蓝牙连接心力豆…"
+            "value": "正在重新经蓝牙连接开放豆…"
           }
         }
       }
@@ -5097,7 +5067,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "正在重新经蓝牙连接录音豆…"
+            "value": "正在重新经蓝牙连接开放豆…"
           }
         }
       }
@@ -5107,7 +5077,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "开录"
+            "value": "录音"
           }
         }
       }
@@ -5117,7 +5087,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "录音豆"
+            "value": "开放豆"
           }
         }
       }
@@ -5137,7 +5107,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "录音豆固件"
+            "value": "开放豆固件"
           }
         }
       }
@@ -5147,7 +5117,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "录音豆未绑定"
+            "value": "开放豆未绑定"
           }
         }
       }
@@ -5157,7 +5127,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "录音豆同步一直没完成"
+            "value": "开放豆同步一直没完成"
           }
         }
       }
@@ -5168,16 +5138,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "录音"
-          }
-        }
-      }
-    },
-    "Recording %lld of %lld": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "正在同步第 %lld / %lld 条"
           }
         }
       }
@@ -5217,7 +5177,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "录音豆已开始录音。"
+            "value": "开放豆已开始录音。"
           }
         }
       }
@@ -5317,7 +5277,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "录音留在心力豆上"
+            "value": "录音留在开放豆上"
           }
         }
       }
@@ -5327,7 +5287,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "心力豆上还有的录音会留在那里，下次同步会再下载。"
+            "value": "开放豆上还有的录音会留在那里，下次同步会再下载。"
           }
         }
       }
@@ -5337,7 +5297,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "录音豆上还有的录音会留在那里，下次同步会再下载。"
+            "value": "开放豆上还有的录音会留在那里，下次同步会再下载。"
           }
         }
       }
@@ -5347,7 +5307,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "从录音豆同步下来的每段声音，都会按天整理在这里。"
+            "value": "从开放豆同步下来的每段声音，都会按天整理在这里。"
           }
         }
       }
@@ -5437,7 +5397,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "重命名录音豆"
+            "value": "重命名开放豆"
           }
         }
       }
@@ -5512,16 +5472,6 @@
         }
       }
     },
-    "Resume bean connection": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "恢复连接录音豆"
-          }
-        }
-      }
-    },
     "Resume connection": {
       "localizations": {
         "zh-Hans": {
@@ -5568,6 +5518,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "在 iOS 允许时于后台进行，或者在你打开 OpenBean 时进行。"
+          }
+        }
+      }
+    },
+    "STEP 1": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "步骤 1"
+          }
+        }
+      }
+    },
+    "STEP 2": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "步骤 2"
+          }
+        }
+      }
+    },
+    "STEP 3": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "步骤 3"
           }
         }
       }
@@ -5857,7 +5837,17 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "查看心力豆详情"
+            "value": "查看开放豆详情"
+          }
+        }
+      }
+    },
+    "Show all %lld": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "展开全部 %lld 条"
           }
         }
       }
@@ -5872,12 +5862,22 @@
         }
       }
     },
+    "Show less": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收起"
+          }
+        }
+      }
+    },
     "Show recorder details": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "查看录音豆详情"
+            "value": "查看开放豆详情"
           }
         }
       }
@@ -6067,7 +6067,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "开始录音豆录音"
+            "value": "开始开放豆录音"
           }
         }
       }
@@ -6127,7 +6127,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "在已连接的 OpenBean 录音豆上开始录音。"
+            "value": "在已连接的 开放豆上开始录音。"
           }
         }
       }
@@ -6157,7 +6157,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "停止录音豆录音"
+            "value": "停止开放豆录音"
           }
         }
       }
@@ -6187,7 +6187,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "停止并保存录音豆当前的录音。"
+            "value": "停止并保存开放豆当前的录音。"
           }
         }
       }
@@ -6282,22 +6282,22 @@
         }
       }
     },
+    "Switch": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切换"
+          }
+        }
+      }
+    },
     "Switch bean": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "切换录音豆"
-          }
-        }
-      }
-    },
-    "Switch bean…": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "切换录音豆…"
+            "value": "切换开放豆"
           }
         }
       }
@@ -6347,7 +6347,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "同步录音豆"
+            "value": "同步开放豆"
           }
         }
       }
@@ -6357,7 +6357,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "同步录音豆录音"
+            "value": "同步开放豆录音"
           }
         }
       }
@@ -6377,7 +6377,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "用 ${applicationName} 同步录音豆"
+            "value": "用 ${applicationName} 同步开放豆"
           }
         }
       }
@@ -6412,26 +6412,6 @@
         }
       }
     },
-    "Sync over Wi‑Fi?": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "用 Wi‑Fi 同步？"
-          }
-        }
-      }
-    },
-    "Sync starts automatically whenever you place the bean back in its charging case.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "每次放回充电盒都会自动触发蓝牙同步，无需手动操作。"
-          }
-        }
-      }
-    },
     "Sync the recording to transcribe it.": {
       "localizations": {
         "zh-Hans": {
@@ -6447,7 +6427,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "同步录音豆上的录音？"
+            "value": "同步开放豆上的录音？"
           }
         }
       }
@@ -6487,17 +6467,17 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "同步好的录音从心力豆上删除"
+            "value": "同步好的录音从开放豆上删除"
           }
         }
       }
     },
-    "Syncing %lld/%lld · %lld%%": {
+    "Syncing": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "同步 %lld/%lld · %lld%%"
+            "value": "正在同步"
           }
         }
       }
@@ -6527,17 +6507,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "正在从录音豆同步录音。"
-          }
-        }
-      }
-    },
-    "Syncing…": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "同步中…"
+            "value": "正在从开放豆同步录音。"
           }
         }
       }
@@ -6547,7 +6517,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "心力豆放回充电盒时自动同步"
+            "value": "开放豆放回充电盒时自动同步"
           }
         }
       }
@@ -6557,7 +6527,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "录音豆放回充电盒时自动同步"
+            "value": "开放豆放回充电盒时自动同步"
           }
         }
       }
@@ -6567,7 +6537,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "心力豆放回充电盒后，自动经蓝牙同步。"
+            "value": "开放豆放回充电盒后，自动经蓝牙同步。"
           }
         }
       }
@@ -6577,7 +6547,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "将录音豆中的待同步录音同步到你的设备。"
+            "value": "将开放豆中的待同步录音同步到你的设备。"
           }
         }
       }
@@ -6637,7 +6607,17 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "把录音豆从充电盒里拿出来，或按一下充电盒的按钮唤醒它。OpenBean 会一直找。"
+            "value": "把开放豆从充电盒里拿出来，或按一下充电盒的按钮唤醒它。OpenBean 会一直找。"
+          }
+        }
+      }
+    },
+    "Take your bean out of its charging case and hold it near this iPhone. OpenBean connects directly over Bluetooth.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将开放豆从充电仓取出并靠近这台 iPhone，OpenBean 会直接通过蓝牙连接。"
           }
         }
       }
@@ -6647,7 +6627,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "把录音豆从充电盒取出，放在手机旁边。"
+            "value": "把开放豆从充电盒取出，放在手机旁边。"
           }
         }
       }
@@ -6747,7 +6727,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "心力豆没有开启 Wi‑Fi。可以再试一次，或继续用蓝牙同步。"
+            "value": "开放豆没有开启 Wi‑Fi。可以再试一次，或继续用蓝牙同步。"
           }
         }
       }
@@ -6757,7 +6737,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "心力豆还在忙着发送，稍后从断开的地方接着同步。"
+            "value": "开放豆还在忙着发送，稍后从断开的地方接着同步。"
           }
         }
       }
@@ -6877,7 +6857,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "连接断了。心力豆重新连上后会接着同步。"
+            "value": "连接断了。开放豆重新连上后会接着同步。"
           }
         }
       }
@@ -6887,7 +6867,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "连接断了。录音豆重新连上后会接着同步。"
+            "value": "连接断了。开放豆重新连上后会接着同步。"
           }
         }
       }
@@ -6947,7 +6927,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "原有密钥将被覆盖，仅在录音豆已解绑或重置后继续。"
+            "value": "原有密钥将被覆盖，仅在开放豆已解绑或重置后继续。"
           }
         }
       }
@@ -6987,7 +6967,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "录音豆没有开启 Wi‑Fi。可以再试一次，或继续用蓝牙同步。"
+            "value": "开放豆没有开启 Wi‑Fi。可以再试一次，或继续用蓝牙同步。"
           }
         }
       }
@@ -6997,7 +6977,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "录音豆还在忙着发送，稍后从断开的地方接着同步。"
+            "value": "开放豆还在忙着发送，稍后从断开的地方接着同步。"
           }
         }
       }
@@ -7097,7 +7077,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "上面有 %1$lld 条录音（共 %2$@）。蓝牙传完大约要 %3$@，切到后台也会继续。选「先不同步」会关掉自动同步，之后可以在设置里打开，或在录音豆页手动同步。"
+            "value": "上面有 %1$lld 条录音（共 %2$@）。蓝牙传完大约要 %3$@，切到后台也会继续。选「先不同步」会关掉自动同步，之后可以在设置里打开，或在开放豆页手动同步。"
           }
         }
       }
@@ -7107,7 +7087,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "上面有 %1$lld 条录音（共 %2$@）。蓝牙传完大约要 %3$@，切到后台也会继续。用 Wi‑Fi 大约 %4$@：期间 iPhone 会连到录音豆自己的 Wi‑Fi（系统会问一次），OpenBean 要留在前台。选「先不同步」会关掉自动同步，之后可以在设置里打开，或在录音豆页手动同步。"
+            "value": "上面有 %1$lld 条录音（共 %2$@）。蓝牙传完大约要 %3$@，切到后台也会继续。用 Wi‑Fi 大约 %4$@：期间 iPhone 会连到开放豆自己的 Wi‑Fi（系统会问一次），OpenBean 要留在前台。选「先不同步」会关掉自动同步，之后可以在设置里打开，或在开放豆页手动同步。"
           }
         }
       }
@@ -7207,7 +7187,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "该录音豆固件需要先配置绑定密钥，才能同步录音。"
+            "value": "该开放豆固件需要先配置绑定密钥，才能同步录音。"
           }
         }
       }
@@ -7217,7 +7197,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "录音豆拒绝了文件列表请求，请在下方绑定或导入已有密钥。"
+            "value": "开放豆拒绝了文件列表请求，请在下方绑定或导入已有密钥。"
           }
         }
       }
@@ -7237,7 +7217,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "这条录音还在心力豆上。"
+            "value": "这条录音还在开放豆上。"
           }
         }
       }
@@ -7247,7 +7227,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "这条录音还在录音豆上。"
+            "value": "这条录音还在开放豆上。"
           }
         }
       }
@@ -7307,7 +7287,17 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "提示：可将“切换录音豆录音”绑定到 iPhone 操作按钮，或通过 Siri 与快捷指令调用。"
+            "value": "提示：可将“切换开放豆录音”绑定到 iPhone 操作按钮，或通过 Siri 与快捷指令调用。"
+          }
+        }
+      }
+    },
+    "Tip: Extend auto power-off in the vendor app so idle wearing won’t disconnect.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提示：可在原厂 App 中延长自动关机时间，避免全天候佩戴时待机断开。"
           }
         }
       }
@@ -7328,6 +7318,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "为了写摘要、对话标题和日记，转写文字会发送给 %@。音频不会离开手机。你随时可以切回端侧模型。"
+          }
+        }
+      }
+    },
+    "To-Dos": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "待办"
           }
         }
       }
@@ -7377,7 +7377,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "切换录音豆录音"
+            "value": "切换开放豆录音"
           }
         }
       }
@@ -7742,6 +7742,16 @@
         }
       }
     },
+    "Unable to open realtime stream.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法开启实时音频流。"
+          }
+        }
+      }
+    },
     "Unexpected answer (HTTP %lld). Check that the address is the service's OpenAI-compatible base URL.": {
       "localizations": {
         "zh-Hans": {
@@ -7762,12 +7772,32 @@
         }
       }
     },
+    "Unsynced": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未同步"
+          }
+        }
+      }
+    },
     "Until a model is chosen, OpenBean still syncs and transcribes, but doesn't write summaries or the diary.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "选好模型之前，OpenBean 照常同步和转写，只是不写摘要和日记。"
+          }
+        }
+      }
+    },
+    "Untranscribed": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "待转写"
           }
         }
       }
@@ -7862,6 +7892,16 @@
         }
       }
     },
+    "Upload settings": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上传设置"
+          }
+        }
+      }
+    },
     "Upload synced audio to OpenAI Whisper, Groq, SiliconFlow, or custom API.": {
       "localizations": {
         "zh-Hans": {
@@ -7888,6 +7928,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "已上传"
+          }
+        }
+      }
+    },
+    "Uploading": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上传中"
           }
         }
       }
@@ -7928,16 +7978,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在上传音频 · %lld%%"
-          }
-        }
-      }
-    },
-    "Uploading audio…": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "正在上传音频…"
           }
         }
       }
@@ -8037,7 +8077,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "等心力豆空出来"
+            "value": "等开放豆空出来"
           }
         }
       }
@@ -8067,7 +8107,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "戴着心力豆过一天。放回充电盒后，OpenBean 自动同步、把这一天切成一段段对话，写好今天的日记和待办。"
+            "value": "戴着开放豆过一天。放回充电盒后，OpenBean 自动同步、把这一天切成一段段对话，写好今天的日记和待办。"
           }
         }
       }
@@ -8077,17 +8117,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "把录音豆当作心力豆整天戴着。放回充电盒后，剩下的交给 OpenBean——手机在口袋里也一样。"
-          }
-        }
-      }
-    },
-    "Wearing · Ready": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "佩戴中 · 就绪"
+            "value": "把开放豆当作开放豆整天戴着。放回充电盒后，剩下的交给 OpenBean——手机在口袋里也一样。"
           }
         }
       }
@@ -8122,12 +8152,12 @@
         }
       }
     },
-    "With 4:00 AM, a conversation at 2 AM still counts as the day before.": {
+    "Wi‑Fi": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "设为凌晨 4 点时，凌晨两点的谈话仍算前一天。"
+            "value": "Wi‑Fi"
           }
         }
       }
@@ -8138,6 +8168,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wi‑Fi %@"
+          }
+        }
+      }
+    },
+    "Wi‑Fi %lld%%": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wi‑Fi %lld%%"
+          }
+        }
+      }
+    },
+    "Wi‑Fi fast sync": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wi‑Fi 快传"
           }
         }
       }
@@ -8267,7 +8317,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "录音不需要打开 App，直接戴上录音豆就行："
+            "value": "录音不需要打开 App，直接戴上开放豆就行："
           }
         }
       }
@@ -8287,7 +8337,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "录音豆已连上"
+            "value": "开放豆已连上"
           }
         }
       }
@@ -8297,7 +8347,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "录音豆已超出范围"
+            "value": "开放豆已超出范围"
           }
         }
       }
@@ -8327,7 +8377,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "iPhone 会连到心力豆自己的 Wi‑Fi 约 %@，之后回到你原来的 Wi‑Fi。系统会问一次是否加入这个网络。这期间 Wi‑Fi 上没有互联网，可能改走蜂窝数据。请让 OpenBean 留在前台：离开的话，已收到的部分留着，蓝牙会从那里接着传。"
+            "value": "iPhone 会连到开放豆自己的 Wi‑Fi 约 %@，之后回到你原来的 Wi‑Fi。系统会问一次是否加入这个网络。这期间 Wi‑Fi 上没有互联网，可能改走蜂窝数据。请让 OpenBean 留在前台：离开的话，已收到的部分留着，蓝牙会从那里接着传。"
           }
         }
       }
@@ -8337,7 +8387,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "iPhone 会连到录音豆自己的 Wi‑Fi 约 %@，之后回到你原来的 Wi‑Fi。系统会问一次是否加入这个网络。这期间 Wi‑Fi 上没有互联网，可能改走蜂窝数据。请让 OpenBean 留在前台：离开的话，已收到的部分留着，蓝牙会从那里接着传。"
+            "value": "iPhone 会连到开放豆自己的 Wi‑Fi 约 %@，之后回到你原来的 Wi‑Fi。系统会问一次是否加入这个网络。这期间 Wi‑Fi 上没有互联网，可能改走蜂窝数据。请让 OpenBean 留在前台：离开的话，已收到的部分留着，蓝牙会从那里接着传。"
           }
         }
       }
@@ -8412,6 +8462,16 @@
         }
       }
     },
+    "its recorder": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "对应开放豆"
+          }
+        }
+      }
+    },
     "media": {
       "localizations": {
         "zh-Hans": {
@@ -8427,7 +8487,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "录音豆。请把它从充电盒拿出来，或按一下充电盒按钮唤醒。"
+            "value": "开放豆。请把它从充电盒拿出来，或按一下充电盒按钮唤醒。"
           }
         }
       }
@@ -8497,7 +8557,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "当前选中的录音豆。如需连接附近另一颗录音豆，请点击「切换录音豆」。"
+            "value": "当前选中的开放豆。如需连接附近另一颗开放豆，请点击「切换开放豆」。"
           }
         }
       }

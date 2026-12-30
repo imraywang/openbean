@@ -11,7 +11,6 @@ struct WearableStatusCard: View {
     let model: MobileModel
     var onTapCard: (() -> Void)? = nil
     var onOpenBinding: (() -> Void)? = nil
-    @State private var confirmWifiSwitch = false
     @State private var hapticCount = 0
 
     private var device: DeviceController { model.device }
@@ -56,15 +55,9 @@ struct WearableStatusCard: View {
         }
         .contentShape(RoundedRectangle(cornerRadius: BeanTheme.cardRadius, style: .continuous))
         .onTapGesture {
-            if let onTapCard { onTapCard() } else { MobileRouter.shared.showBeanSheet = true }
+            if let onTapCard { onTapCard() } else { MobileRouter.shared.tab = .recorder }
         }
         .sensoryFeedback(.impact(weight: .medium), trigger: hapticCount)
-        .alert("Sync over Wi‑Fi?", isPresented: $confirmWifiSwitch) {
-            Button("Switch to Wi‑Fi") { Task { await library.switchToWifi() } }
-            Button("Cancel", role: .cancel) {}
-        } message: {
-            Text(DeviceTab.wifiExplanation(seconds: library.pendingWifiSeconds ?? SyncPolicy.wifiOverhead, heart: heart))
-        }
     }
 
     // MARK: - Top Row
@@ -77,7 +70,7 @@ struct WearableStatusCard: View {
             VStack(alignment: .leading, spacing: 3) {
                 titleLine
                 Text(subtitleText)
-                    .font(.caption)
+                    .font(BeanTheme.meta)
                     .foregroundStyle(BeanTheme.inkSecondary)
                     .lineLimit(2)
             }
@@ -93,19 +86,19 @@ struct WearableStatusCard: View {
     private var titleLine: some View {
         if device.bindingRequired {
             Text("Binding key required")
-                .font(.subheadline.weight(.semibold))
+                .font(BeanTheme.secondaryBody.weight(.semibold))
                 .foregroundStyle(BeanTheme.ink)
         } else if device.isReady && device.isRecording {
             HStack(spacing: 6) {
                 Text("Recording")
-                    .font(.subheadline.weight(.semibold))
+                    .font(BeanTheme.secondaryBody.weight(.semibold))
                     .foregroundStyle(BeanTheme.signal)
                     .lineLimit(1)
                     .fixedSize()
                 TimelineView(.periodic(from: .now, by: 1)) { ctx in
                     let elapsed = max(0, ctx.date.timeIntervalSince(device.recordingStartedAt ?? ctx.date))
                     Text(verbatim: LibraryStore.clock(elapsed))
-                        .font(.subheadline.monospacedDigit().weight(.semibold))
+                        .font(BeanTheme.secondaryBody.monospacedDigit().weight(.semibold))
                         .foregroundStyle(BeanTheme.ink)
                         .lineLimit(1)
                         .fixedSize()
@@ -114,31 +107,31 @@ struct WearableStatusCard: View {
             }
         } else if isActivelySyncing {
             Text(library.wifiRunning ? "Fast syncing over Wi‑Fi" : "Syncing from case")
-                .font(.subheadline.weight(.semibold))
+                .font(BeanTheme.secondaryBody.weight(.semibold))
                 .foregroundStyle(BeanTheme.ink)
         } else if uploads.isRunning || !library.transcribing.isEmpty {
             Text(uploads.isRunning ? "Uploading audio" : "Processing recordings")
-                .font(.subheadline.weight(.semibold))
+                .font(BeanTheme.secondaryBody.weight(.semibold))
                 .foregroundStyle(BeanTheme.ink)
         } else if device.connectionPaused {
             Text("Connection paused")
-                .font(.subheadline.weight(.semibold))
+                .font(BeanTheme.secondaryBody.weight(.semibold))
                 .foregroundStyle(BeanTheme.ink)
         } else if !started || device.state == .idle {
             Text("Connect your recorder")
-                .font(.subheadline.weight(.semibold))
+                .font(BeanTheme.secondaryBody.weight(.semibold))
                 .foregroundStyle(BeanTheme.ink)
         } else if !device.isReady {
             Text(device.state == .searching ? String(localized: "Looking for your bean…") : (device.problem?.title ?? String(localized: "Connecting…")))
-                .font(.subheadline.weight(.semibold))
+                .font(BeanTheme.secondaryBody.weight(.semibold))
                 .foregroundStyle(BeanTheme.ink)
         } else if device.isInCase == true {
             Text(pendingOnDevice > 0 ? String(localized: "In case · \(pendingOnDevice) to sync") : String(localized: "In case · All caught up"))
-                .font(.subheadline.weight(.semibold))
+                .font(BeanTheme.secondaryBody.weight(.semibold))
                 .foregroundStyle(BeanTheme.ink)
         } else {
             Text("Connected · Ready")
-                .font(.subheadline.weight(.semibold))
+                .font(BeanTheme.secondaryBody.weight(.semibold))
                 .foregroundStyle(BeanTheme.ink)
         }
     }
@@ -188,7 +181,7 @@ struct WearableStatusCard: View {
     private var trailingControl: some View {
         if device.bindingRequired {
             Button("Set up") {
-                if let onOpenBinding { onOpenBinding() } else { MobileRouter.shared.showBeanSheet = true }
+                if let onOpenBinding { onOpenBinding() } else { MobileRouter.shared.tab = .recorder }
             }
             .buttonStyle(.glassProminent)
             .tint(BeanTheme.ochre)
@@ -272,12 +265,12 @@ struct WearableStatusCard: View {
                    WifiAdvice.suggest(bluetoothSeconds: library.syncSecondsLeft, wifiSeconds: wifi) {
                     HStack {
                         Text("Faster over Wi‑Fi (~\(DeviceTab.minutes(wifi)))")
-                            .font(.caption)
+                            .font(BeanTheme.meta)
                             .foregroundStyle(BeanTheme.inkSecondary)
                         Spacer()
-                        Button { confirmWifiSwitch = true } label: {
+                        Button { Task { await library.switchToWifi() } } label: {
                             Label("Switch to Wi‑Fi", systemImage: "wifi")
-                                .font(.caption.weight(.semibold))
+                                .font(BeanTheme.meta.weight(.semibold))
                         }
                         .buttonStyle(.glass)
                         .controlSize(.mini)
@@ -307,7 +300,7 @@ struct WearableStatusCard: View {
             HStack(spacing: 8) {
                 if !parts.isEmpty {
                     Text(verbatim: parts.joined(separator: "  ·  "))
-                        .font(.caption.monospacedDigit())
+                        .font(BeanTheme.meta)
                         .foregroundStyle(hasLowBattery ? BeanTheme.signal : BeanTheme.inkSecondary)
                         .lineLimit(1)
                 }
@@ -315,7 +308,7 @@ struct WearableStatusCard: View {
                 if uploads.failedCount > 0 {
                     Button { uploads.retryAllFailed() } label: {
                         Text(String(localized: "\(uploads.failedCount) failed · Retry"))
-                            .font(.caption.weight(.semibold))
+                            .font(BeanTheme.meta.weight(.semibold))
                             .foregroundStyle(BeanTheme.ochre)
                     }
                     .buttonStyle(.plain)
@@ -328,7 +321,7 @@ struct WearableStatusCard: View {
                                 .imageScale(.small)
                             Text("Live captions")
                         }
-                        .font(.caption.weight(.semibold))
+                        .font(BeanTheme.meta.weight(.semibold))
                         .foregroundStyle(BeanTheme.accent)
                     }
                     .buttonStyle(.plain)
@@ -360,12 +353,10 @@ struct WearableStatusCard: View {
     }
 }
 
-/// Shared live hardware status pill for navigation toolbars (Today & Memories).
-struct MobileBeanToolbarPill: View {
+/// Compact on-demand top-left Liquid Glass toolbar pill shown only while syncing or uploading.
+struct SyncToolbarPill: View {
     let model: MobileModel
-    @Bindable private var router = MobileRouter.shared
 
-    private var device: DeviceController { model.device }
     private var library: LibraryStore { model.library }
 
     private var isWifiSyncing: Bool {
@@ -374,48 +365,118 @@ struct MobileBeanToolbarPill: View {
         return false
     }
 
-    private var dotColor: Color {
-        if device.bindingRequired { return BeanTheme.ochre }
-        if isWifiSyncing { return BeanTheme.accent }
-        if device.connectionPaused { return BeanTheme.inkTertiary }
-        if !device.isReady { return BeanTheme.inkTertiary }
-        if device.isRecording { return BeanTheme.signal }
-        if device.isInCase == true { return BeanTheme.slate }
-        return BeanTheme.sage
+    private var isSyncing: Bool {
+        BottomAccessoryBar.isSyncing(library)
     }
 
-    private var label: String {
-        if device.bindingRequired { return String(localized: "Key needed") }
-        if isWifiSyncing {
-            return library.wifiProgress.map { "Wi‑Fi \($0.percent)%" } ?? "Wi‑Fi"
+    private var isDownloadingOverBluetooth: Bool {
+        if case .downloading = library.sync { return true }
+        return false
+    }
+
+    private var syncMenuHeader: String {
+        switch library.sync {
+        case let .downloading(_, done, total, f, kbps):
+            var s = String(localized: "Downloading \(done + 1) of \(total)") + String(format: " · %d%% · %.0f KB/s", Int(f * 100), kbps)
+            if let left = library.syncSecondsLeft {
+                s += " · ~\(DeviceTab.minutes(left))"
+            }
+            return s
+        case let .wifi(msg):
+            if let p = library.wifiProgress {
+                return "\(msg) · \(p.percent)%"
+            }
+            return msg
+        default:
+            return String(localized: "Checking recordings…")
         }
-        if device.connectionPaused { return String(localized: "Paused") }
-        if !device.isReady { return String(localized: "Bean") }
-        let activeBadge: String? = device.knownBeans.count >= 2
-            ? device.activeSerial.flatMap { device.knownBean(serial: $0)?.compactBadge }
-            : nil
-        if let b = device.battery ?? device.info?.micBattery {
-            if let badge = activeBadge { return "\(badge) · \(b)%" }
-            return "\(b)%"
+    }
+
+    private var uploadMenuHeader: String {
+        if let p = library.uploads.progress.values.first {
+            return String(localized: "Uploading audio · \(Int(p * 100))%")
         }
-        return activeBadge ?? String(localized: "Connected")
+        return String(localized: "Uploading audio")
+    }
+
+    private var switchWifiMenuTitle: String {
+        if let wifi = library.pendingWifiSeconds {
+            return String(localized: "Switch to Wi‑Fi (~\(DeviceTab.minutes(wifi)))")
+        }
+        return String(localized: "Switch to Wi‑Fi")
     }
 
     var body: some View {
-        Button {
-            router.showBeanSheet = true
-        } label: {
-            HStack(spacing: 6) {
-                Circle()
-                    .fill(dotColor)
-                    .frame(width: 7, height: 7)
-                Text(label)
-                    .font(.caption.monospacedDigit().weight(.semibold))
-                    .foregroundStyle(BeanTheme.ink)
-                    .lineLimit(1)
+        Menu {
+            if isSyncing {
+                Section(syncMenuHeader) {
+                    if isDownloadingOverBluetooth {
+                        Button {
+                            Task { await library.switchToWifi() }
+                        } label: {
+                            Label(switchWifiMenuTitle, systemImage: "wifi")
+                        }
+                    }
+                    Button {
+                        MobileRouter.shared.tab = .recorder
+                    } label: {
+                        Label("Open Bean", systemImage: "dot.radiowaves.left.and.right")
+                    }
+                }
+            } else {
+                Section(uploadMenuHeader) {
+                    Button {
+                        MobileRouter.shared.showSettingsSheet = true
+                    } label: {
+                        Label("Upload settings", systemImage: "slider.horizontal.3")
+                    }
+                }
             }
-            .padding(.horizontal, 4)
+        } label: {
+            HStack(spacing: 5) {
+                if isWifiSyncing {
+                    Image(systemName: "wifi")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(BeanTheme.accent)
+                    Text(library.wifiProgress.map { "Wi‑Fi \($0.percent)%" } ?? "Wi‑Fi")
+                        .font(BeanTheme.meta.weight(.semibold))
+                        .foregroundStyle(BeanTheme.accent)
+                        .lineLimit(1)
+                } else if isSyncing {
+                    Image(systemName: "arrow.triangle.2.circlepath")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(BeanTheme.accent)
+                        .symbolEffect(.rotate.byLayer, options: .repeating)
+                    if case let .downloading(_, _, _, f, _) = library.sync {
+                        Text("\(Int(f * 100))%")
+                            .font(BeanTheme.meta.weight(.semibold))
+                            .foregroundStyle(BeanTheme.accent)
+                            .lineLimit(1)
+                    } else {
+                        Text("Syncing")
+                            .font(BeanTheme.meta.weight(.semibold))
+                            .foregroundStyle(BeanTheme.accent)
+                            .lineLimit(1)
+                    }
+                } else {
+                    Image(systemName: "arrow.up.circle.fill")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(BeanTheme.teal)
+                    if let p = library.uploads.progress.values.first {
+                        Text("\(Int(p * 100))%")
+                            .font(BeanTheme.meta.weight(.semibold))
+                            .foregroundStyle(BeanTheme.teal)
+                            .lineLimit(1)
+                    } else {
+                        Text("Uploading")
+                            .font(BeanTheme.meta.weight(.semibold))
+                            .foregroundStyle(BeanTheme.teal)
+                            .lineLimit(1)
+                    }
+                }
+            }
+            .padding(.horizontal, 2)
         }
-        .accessibilityLabel("Open recorder details")
+        .accessibilityLabel(isSyncing ? "Syncing" : "Uploading")
     }
 }

@@ -66,6 +66,7 @@ struct SearchTab: View {
             .background(BeanTheme.canvas.ignoresSafeArea())
             .scrollEdgeEffectStyle(.soft, for: .all)
             .navigationTitle("Search")
+            .toolbar(path.isEmpty ? .visible : .hidden, for: .tabBar)
             .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: Text("Search words, people, moments…"))
             .navigationDestination(for: LibraryRoute.self) { route in
                 switch route {
@@ -113,7 +114,7 @@ struct SearchTab: View {
                                 query = person
                             } label: {
                                 Text(verbatim: person)
-                                    .font(.subheadline.weight(.medium))
+                                    .font(BeanTheme.meta)
                                     .foregroundStyle(BeanTheme.ink)
                                     .padding(.horizontal, 13)
                                     .padding(.vertical, 7)
@@ -144,11 +145,11 @@ struct SearchTab: View {
                                             .frame(width: 20)
                                         VStack(alignment: .leading, spacing: 2) {
                                             Text(library.listTitle(r))
-                                                .font(.subheadline.weight(.medium))
+                                                .font(BeanTheme.secondaryBody.weight(.medium))
                                                 .foregroundStyle(BeanTheme.ink)
                                                 .lineLimit(1)
                                             Text("\(r.start.formatted(date: .abbreviated, time: .shortened)) · \(library.marks(r.id).count) marks")
-                                                .font(.caption.monospacedDigit())
+                                                .font(BeanTheme.meta)
                                                 .foregroundStyle(BeanTheme.inkTertiary)
                                         }
                                         Spacer()
@@ -179,11 +180,11 @@ struct SearchTab: View {
                             .foregroundStyle(color)
                         Spacer()
                         Text("\(count)")
-                            .font(.title3.monospacedDigit().weight(.semibold))
+                            .font(BeanTheme.heroTitle.monospacedDigit())
                             .foregroundStyle(BeanTheme.ink)
                     }
                     Text(title)
-                        .font(.subheadline.weight(.medium))
+                        .font(BeanTheme.secondaryBody.weight(.medium))
                         .foregroundStyle(BeanTheme.inkSecondary)
                         .lineLimit(1)
                 }
@@ -202,18 +203,18 @@ struct SearchTab: View {
                         Image(systemName: f.icon).imageScale(.small)
                         Text(f.label(heart: heart))
                     }
-                    .font(.caption.weight(.semibold))
+                    .font(BeanTheme.meta.weight(.semibold))
                     .foregroundStyle(BeanTheme.canvas)
                     .padding(.horizontal, 11)
                     .padding(.vertical, 6)
                     .background(BeanTheme.ink, in: Capsule())
 
                     Button("Clear") { quickFilter = nil }
-                        .font(.caption.weight(.semibold))
+                        .font(BeanTheme.meta.weight(.semibold))
                         .foregroundStyle(BeanTheme.accent)
                     Spacer()
                     Text("\(results.count) results")
-                        .font(.caption.monospacedDigit())
+                        .font(BeanTheme.meta)
                         .foregroundStyle(BeanTheme.inkSecondary)
                 }
             } else {
@@ -251,10 +252,10 @@ struct SearchTab: View {
                     .font(.title)
                     .foregroundStyle(BeanTheme.inkTertiary)
                 Text("No matching memories")
-                    .font(BeanTheme.editorialHeading)
+                    .beanHeroTitle()
                     .foregroundStyle(BeanTheme.ink)
                 Text("Try a different word, person's name, or clear the active filter.")
-                    .font(.subheadline)
+                    .beanSecondaryStyle()
                     .foregroundStyle(BeanTheme.inkSecondary)
                     .multilineTextAlignment(.center)
                 if quickFilter != nil {

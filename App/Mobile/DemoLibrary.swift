@@ -18,7 +18,7 @@ enum DemoLibrary {
         }
         if GlossaryFile.load().entries.isEmpty {
             var f = GlossaryFile.load()
-            for line in ["OpenBean", "Claude Code = cloud code, 克劳德 code", "Priya = 普瑞雅", "刘经理 = 刘静里", "心力豆", "激活率"] {
+            for line in ["OpenBean", "Claude Code = cloud code, 克劳德 code", "Priya = 普瑞雅", "刘经理 = 刘静里", "开放豆", "激活率"] {
                 if let e = GlossaryCorrector.Entry.parse(line) { f.append(e) }
             }
             f.save()

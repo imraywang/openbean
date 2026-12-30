@@ -71,17 +71,25 @@ struct RecordingDetail: View {
             .safeAreaInset(edge: .bottom) {
                 if Playback.hasAudio(r) {
                     PlayerBar(recording: r, marks: marks, follow: $follow)
-                        .padding(.horizontal)
-                        .padding(.bottom, 6)
+                        .padding(.horizontal, 16)
+                        .padding(.bottom, 4)
                 }
             }
         }
         .navigationTitle(library.listTitle(r))
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { toolbar(r) }
+        .toolbar(.hidden, for: .tabBar)
         .onAppear {
+            MobileRouter.shared.detailPlayerCount += 1
             if Playback.hasAudio(r) { playback.open(r, library: library) }
             demoPlay(r)
+        }
+        .onDisappear {
+            MobileRouter.shared.detailPlayerCount = max(0, MobileRouter.shared.detailPlayerCount - 1)
+            if playback.id == r.id && !playback.playing && playback.time == 0 {
+                playback.forget([r.id])
+            }
         }
         .alert("Rename recording", isPresented: $renaming) {
             TextField("Title", text: $newTitle)
@@ -147,10 +155,10 @@ struct RecordingDetail: View {
     private func header(_ r: Recording) -> some View {
         Section {
             VStack(alignment: .leading, spacing: 6) {
-                Text(library.listTitle(r)).font(BeanTheme.editorialHeading).foregroundStyle(BeanTheme.ink)
+                Text(library.listTitle(r)).beanHeroTitle().foregroundStyle(BeanTheme.ink)
                     .accessibilityAddTraits(.isHeader)
                 Text("\(r.start.formatted(date: .complete, time: .shortened)) · \(LibraryStore.clock(r.duration))")
-                    .font(.subheadline).foregroundStyle(.secondary)
+                    .font(BeanTheme.meta).foregroundStyle(.secondary)
                 FlowLayout(spacing: 6) {
                     SourceBadge(source: r.recordingSource)
                     if let badge = library.device.beanBadge(for: r.deviceSerial) {
@@ -165,7 +173,7 @@ struct RecordingDetail: View {
             if case let .failed(err, _, _) = library.uploads.status(for: r.id) {
                 VStack(alignment: .leading, spacing: 6) {
                     Label("Upload failed: \(err)", systemImage: "exclamationmark.icloud.fill")
-                        .font(.callout).foregroundStyle(.orange)
+                        .beanSecondaryStyle().foregroundStyle(.orange)
                     Button("Retry upload") { library.uploads.retry(r.id) }
                 }
             }
@@ -175,7 +183,7 @@ struct RecordingDetail: View {
                 } icon: {
                     Image(systemName: "waveform.slash")
                 }
-                .font(.callout).foregroundStyle(.secondary)
+                .beanSecondaryStyle().foregroundStyle(.secondary)
             }
             if !r.downloaded {
                 let belongs = library.belongsToActiveDevice(r)
@@ -191,7 +199,7 @@ struct RecordingDetail: View {
                 Button("Download over Bluetooth") { Task { await library.syncAll(ids: [r.id]) } }
                     .disabled(Flavor.isFake || !library.recorderIdle || !belongs)
                 Text("About \(SyncStatusText.minutes(library.downloadSeconds(r))) over Bluetooth.")
-                    .font(.caption).foregroundStyle(.secondary)
+                    .font(BeanTheme.meta).foregroundStyle(.secondary)
             }
         }
     }
@@ -210,9 +218,10 @@ struct RecordingDetail: View {
                     HStack(alignment: .firstTextBaseline, spacing: 10) {
                         Image(systemName: "note.text").foregroundStyle(BeanTheme.slate)
                         Text(LibraryStore.clock(note.offsetSeconds))
-                            .font(.subheadline.monospacedDigit())
+                            .font(BeanTheme.meta)
                             .foregroundStyle(.secondary)
                         Text(note.text)
+                            .beanSecondaryStyle()
                             .foregroundStyle(.primary)
                             .lineLimit(3)
                     }
@@ -240,10 +249,13 @@ struct RecordingDetail: View {
                 } label: {
                     HStack(alignment: .firstTextBaseline, spacing: 10) {
                         Image(systemName: "flag.fill").foregroundStyle(.orange)
-                        Text(LibraryStore.clock(m)).font(.subheadline.monospacedDigit()).foregroundStyle(.secondary)
+                        Text(LibraryStore.clock(m)).font(BeanTheme.meta).foregroundStyle(.secondary)
                         if let i = MarkPlacement.line(for: m, spans: segs.map { ($0.start, $0.end) }) {
                             // 干净版里这句空了（整句是语气词）就显示原文
-                            Text(i < shown.count && !shown[i].isEmpty ? shown[i] : segs[i].text).lineLimit(2).foregroundStyle(.primary)
+                            Text(i < shown.count && !shown[i].isEmpty ? shown[i] : segs[i].text)
+                                .beanSecondaryStyle()
+                                .lineLimit(2)
+                                .foregroundStyle(.primary)
                         }
                     }
                 }
@@ -285,67 +297,84 @@ struct RecordingDetail: View {
                         if let p = polishing {
                             ProgressView(value: max(p, 0.05)) {
                                 Label("Polishing draft…", systemImage: "sparkles")
-                                    .font(.caption)
+                                    .font(BeanTheme.meta)
                                     .foregroundStyle(.secondary)
                             }
                         } else {
-                            FlowLayout(spacing: 8) {
-                                if !showPolished {
-                                    TranscriptStylePicker(settings: library.settings)
-                                }
-                                Button {
-                                    triggerPolish(r)
-                                } label: {
-                                    Label(polished == nil ? "Polish draft" : "Re-polish", systemImage: "sparkles")
-                                        .font(.caption.weight(.medium))
-                                }
-                                .buttonStyle(.bordered)
-                                .controlSize(.small)
-                                if !hasSpeakers && !r.audioRemoved && r.downloaded {
-                                    if isDiarizing {
-                                        HStack(spacing: 6) {
-                                            ProgressView().controlSize(.small)
-                                            Text("Identifying speakers…")
-                                                .font(.caption)
-                                                .foregroundStyle(.secondary)
+                            ScrollView(.horizontal, showsIndicators: false) {
+                                HStack(spacing: 8) {
+                                    if !showPolished {
+                                        TranscriptStylePicker(settings: library.settings)
+                                    }
+                                    Button {
+                                        triggerPolish(r)
+                                    } label: {
+                                        HStack(spacing: 5) {
+                                            Image(systemName: "sparkles")
+                                            Text(polished == nil ? "Polish draft" : "Re-polish")
                                         }
-                                    } else {
-                                        Button {
-                                            Task { await library.speakers.diarizeRecording(r.id) }
-                                        } label: {
-                                            Label("Identify speakers", systemImage: "person.2.wave.2")
-                                                .font(.caption.weight(.medium))
+                                        .font(BeanTheme.meta)
+                                        .foregroundStyle(BeanTheme.accent)
+                                        .padding(.horizontal, 11)
+                                        .padding(.vertical, 6.5)
+                                        .background(BeanTheme.accent.opacity(0.11), in: Capsule())
+                                        .fixedSize()
+                                    }
+                                    .buttonStyle(.plain)
+                                    if !hasSpeakers && !r.audioRemoved && r.downloaded {
+                                        if isDiarizing {
+                                            HStack(spacing: 6) {
+                                                ProgressView().controlSize(.small)
+                                                Text("Identifying speakers…")
+                                                    .font(BeanTheme.meta)
+                                                    .foregroundStyle(.secondary)
+                                            }
+                                            .fixedSize()
+                                        } else {
+                                            Button {
+                                                Task { await library.speakers.diarizeRecording(r.id) }
+                                            } label: {
+                                                HStack(spacing: 5) {
+                                                    Image(systemName: "person.2.wave.2")
+                                                    Text("Identify speakers")
+                                                }
+                                                .font(BeanTheme.meta)
+                                                .foregroundStyle(BeanTheme.ink)
+                                                .padding(.horizontal, 11)
+                                                .padding(.vertical, 6.5)
+                                                .background(BeanTheme.well, in: Capsule())
+                                                .fixedSize()
+                                            }
+                                            .buttonStyle(.plain)
                                         }
-                                        .buttonStyle(.bordered)
-                                        .controlSize(.small)
                                     }
                                 }
                             }
                         }
                         if let copiedBanner {
                             Label(copiedBanner, systemImage: "checkmark")
-                                .font(.caption)
+                                .font(BeanTheme.meta)
                                 .foregroundStyle(BeanTheme.sage)
                         }
                         if let polishError {
                             Label(polishError, systemImage: "exclamationmark.triangle")
-                                .font(.footnote)
+                                .font(BeanTheme.meta)
                                 .foregroundStyle(BeanTheme.ochre)
                         }
                     }
                     .padding(.vertical, 2)
+                    .listRowSeparator(.hidden)
                 }
                 if showPolished, let polished {
                     VStack(alignment: .leading, spacing: 12) {
                         Text((try? AttributedString(markdown: polished.text, options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace))) ?? AttributedString(polished.text))
-                            .font(BeanTheme.editorialBody)
-                            .lineSpacing(6)
+                            .beanReadingStyle()
                             .textSelection(.enabled)
                             .fixedSize(horizontal: false, vertical: true)
                             .frame(maxWidth: .infinity, alignment: .leading)
                         HStack {
                             Text("Polished with \(polished.model) · Original transcript & timestamps are unchanged.")
-                                .font(.caption)
+                                .font(BeanTheme.meta)
                                 .foregroundStyle(.secondary)
                             Spacer(minLength: 8)
                             Button {
@@ -353,7 +382,7 @@ struct RecordingDetail: View {
                                 copiedBanner = String(localized: "Copied polished draft")
                             } label: {
                                 Label("Copy polished draft", systemImage: "doc.on.doc")
-                                    .font(.caption.weight(.medium))
+                                    .font(BeanTheme.meta)
                             }
                             .buttonStyle(.borderless)
                         }
@@ -582,10 +611,10 @@ struct ConversationTitle: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
             if let t = conversation.summary?.title, !t.isEmpty {
-                Text(t).font(.headline)
+                Text(t).font(BeanTheme.cardTitle)
             }
             Text("\(conversation.clockRange) · \(LibraryStore.clock(conversation.duration))")
-                .font(.caption.monospacedDigit()).foregroundStyle(.secondary)
+                .font(BeanTheme.meta).foregroundStyle(.secondary)
         }
         .padding(.top, 4)
         .accessibilityElement(children: .combine)
@@ -608,10 +637,10 @@ struct ParagraphText: View, Equatable {
     var body: some View {
         VStack(alignment: .leading, spacing: 3) {
             Text(LibraryStore.clock(segments.first?.start ?? 0))
-                .font(.caption.monospacedDigit()).foregroundStyle(.tertiary)
+                .font(BeanTheme.meta).foregroundStyle(.tertiary)
                 .accessibilityHidden(true)
             Text(attributed)
-                .lineSpacing(4)
+                .beanReadingStyle()
                 .tint(.primary)
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -661,30 +690,35 @@ struct PlayerBar: View {
 
     var body: some View {
         let duration = max(active ? playback.duration : recording.duration, 0.1)
-        let time = scrub ?? (active ? playback.time : 0)
-        VStack(spacing: 6) {
-            Slider(value: Binding(get: { time }, set: { scrub = $0 }), in: 0...duration) { editing in
-                if !editing, let s = scrub { playback.seek(s); scrub = nil }
+        VStack(spacing: 4) {
+            TimelineView(.animation(paused: !active || !playback.playing || scrub != nil)) { _ in
+                let time = scrub ?? (active ? playback.liveTime : 0)
+                VStack(spacing: 4) {
+                    Slider(value: Binding(get: { time }, set: { scrub = $0 }), in: 0...duration) { editing in
+                        if !editing, let s = scrub { playback.seek(s); scrub = nil }
+                    }
+                    .accessibilityLabel("Position")
+                    .accessibilityValue(Text("\(LibraryStore.clock(time)) of \(LibraryStore.clock(duration))"))
+                    .overlay {
+                        MarkTicks(marks: marks, duration: duration)
+                            .allowsHitTesting(false)
+                            .accessibilityHidden(true)
+                    }
+                    HStack {
+                        Text(LibraryStore.clock(time))
+                        Spacer()
+                        Text("-" + LibraryStore.clock(max(duration - time, 0)))
+                    }
+                    .font(BeanTheme.meta)
+                    .foregroundStyle(.secondary)
+                }
             }
-            .accessibilityLabel("Position")
-            .accessibilityValue(Text("\(LibraryStore.clock(time)) of \(LibraryStore.clock(duration))"))
-            .overlay {
-                MarkTicks(marks: marks, duration: duration)
-                    .allowsHitTesting(false)
-                    .accessibilityHidden(true)
-            }
-            HStack {
-                Text(LibraryStore.clock(time))
-                Spacer()
-                Text("-" + LibraryStore.clock(max(duration - time, 0)))
-            }
-            .font(.caption.monospacedDigit())
-            .foregroundStyle(.secondary)
             controls
         }
-        .padding(.horizontal, 16)
-        .padding(.vertical, 12)
-        .glassEffect(.regular, in: .rect(cornerRadius: 28))
+        .padding(.horizontal, 18)
+        .padding(.top, 10)
+        .padding(.bottom, 8)
+        .glassEffect(.regular, in: .rect(cornerRadius: 24))
     }
 
     private var controls: some View {
@@ -695,32 +729,34 @@ struct PlayerBar: View {
                 }
             } label: {
                 Text(Self.rateText(playback.rate))
-                    .font(.subheadline.monospacedDigit().weight(.semibold))
-                    .frame(minWidth: 44, minHeight: 44)
+                    .font(BeanTheme.meta.weight(.semibold))
+                    .frame(minWidth: 40, minHeight: 40)
             }
             .accessibilityLabel("Playback speed")
             .accessibilityValue(Self.rateText(playback.rate))
             Spacer()
             Button { playback.skip(by: -Playback.skip) } label: {
-                Image(systemName: "gobackward.15").font(.title2).frame(minWidth: 44, minHeight: 44)
+                Image(systemName: "gobackward.15").font(.title3).frame(minWidth: 40, minHeight: 40)
             }
             .accessibilityLabel("Back 15 seconds")
             Spacer()
             Button { playback.toggle() } label: {
                 Image(systemName: active && playback.playing ? "pause.fill" : "play.fill")
-                    .font(.title).frame(minWidth: 52, minHeight: 52)
+                    .font(.title2.weight(.semibold)).frame(minWidth: 46, minHeight: 46)
                     .contentTransition(.symbolEffect(.replace))
             }
             .accessibilityLabel(active && playback.playing ? "Pause" : "Play")
             Spacer()
             Button { playback.skip(by: Playback.skip) } label: {
-                Image(systemName: "goforward.15").font(.title2).frame(minWidth: 44, minHeight: 44)
+                Image(systemName: "goforward.15").font(.title3).frame(minWidth: 40, minHeight: 40)
             }
             .accessibilityLabel("Forward 15 seconds")
             Spacer()
             Button { follow.toggle() } label: {
                 Image(systemName: follow ? "text.line.first.and.arrowtriangle.forward" : "text.alignleft")
-                    .font(.title3).frame(minWidth: 44, minHeight: 44)
+                    .font(.body.weight(.medium))
+                    .foregroundStyle(follow ? AnyShapeStyle(.tint) : AnyShapeStyle(.secondary))
+                    .frame(minWidth: 40, minHeight: 40)
             }
             .accessibilityLabel(follow ? "Stop following playback" : "Follow playback in the transcript")
         }

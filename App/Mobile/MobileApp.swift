@@ -181,7 +181,7 @@ final class MobileModel {
         }
         // Keep demo launch arguments -tab recorder / -tab settings / -settingsScreen working smoothly
         if let rawTab = UserDefaults.standard.string(forKey: "tab") {
-            if rawTab == "recorder" { MobileRouter.shared.showBeanSheet = true }
+            if rawTab == "recorder" { MobileRouter.shared.tab = .recorder }
             if rawTab == "settings" { MobileRouter.shared.showSettingsSheet = true }
         }
         if UserDefaults.standard.string(forKey: "settingsScreen") != nil {
@@ -353,6 +353,9 @@ struct RootView: View {
             Tab("Memories", systemImage: "waveform", value: MobileTab.recordings) {
                 RecordingsTab(library: model.library)
             }
+            Tab("Bean", systemImage: "smallcircle.filled.circle", value: MobileTab.recorder) {
+                DeviceTab(model: model)
+            }
             Tab(value: MobileTab.search, role: .search) {
                 SearchTab(model: model)
             }
@@ -399,7 +402,7 @@ struct RootView: View {
 }
 
 enum MobileTab: String, Hashable {
-    case heart, recordings, search
+    case heart, recordings, recorder, search
 }
 
 private struct LiveBottomAccessoryModifier: ViewModifier {

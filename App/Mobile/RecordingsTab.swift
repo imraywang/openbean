@@ -21,7 +21,6 @@ struct RecordingsTab: View {
     @State private var routed = false
     @State private var filterHaptic = 0
     @Bindable private var router = MobileRouter.shared
-    @Namespace private var zoomNamespace
 
     private var heart: Bool { library.settings.mode.callsDeviceHeartBean }
     private var searching: Bool { !query.trimmingCharacters(in: .whitespaces).isEmpty }
@@ -91,11 +90,11 @@ struct RecordingsTab: View {
             .refreshable { await refresh() }
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbar(shownResults.map(\.recording.id)) }
+            .toolbar(path.isEmpty ? .visible : .hidden, for: .tabBar)
             .navigationDestination(for: LibraryRoute.self) { route in
                 switch route {
                 case let .recording(id):
                     RecordingDetail(library: library, id: id, query: query)
-                        .navigationTransition(.zoom(sourceID: id, in: zoomNamespace))
                 case .storage: StorageView(library: library)
                 case .words: WordListView()
                 }
@@ -144,11 +143,10 @@ struct RecordingsTab: View {
     private var editorialHeader: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text("Memories")
-                .font(BeanTheme.editorialTitle)
-                .tracking(-0.5)
+                .beanPageTitle()
                 .foregroundStyle(BeanTheme.ink)
             Text(verbatim: totalHoursText)
-                .font(.subheadline)
+                .font(BeanTheme.meta)
                 .foregroundStyle(BeanTheme.inkSecondary)
         }
         .padding(.horizontal, 2)
@@ -178,7 +176,7 @@ struct RecordingsTab: View {
             withAnimation(.spring(response: 0.3, dampingFraction: 0.85)) { action() }
         } label: {
             Text(title)
-                .font(.caption.weight(active ? .semibold : .medium))
+                .font(BeanTheme.meta.weight(active ? .semibold : .medium))
                 .foregroundStyle(active ? Color.white : BeanTheme.inkSecondary)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 6.5)
@@ -207,7 +205,7 @@ struct RecordingsTab: View {
                             }
                             Text(f.label(heart: heart))
                         }
-                        .font(.caption.weight(active ? .semibold : .medium))
+                        .font(BeanTheme.meta.weight(active ? .semibold : .medium))
                         .foregroundStyle(active ? BeanTheme.canvas : BeanTheme.inkSecondary)
                         .padding(.horizontal, 12)
                         .padding(.vertical, 6.5)
@@ -272,7 +270,6 @@ struct RecordingsTab: View {
                 .padding(.horizontal, 16)
                 .padding(.vertical, 14)
                 .contentShape(Rectangle())
-                .matchedTransitionSource(id: r.id, in: zoomNamespace)
             }
             .buttonStyle(.plain)
             .contextMenu {
@@ -308,8 +305,10 @@ struct RecordingsTab: View {
                 Button("Done") { withAnimation { selecting = false; selection = [] } }
             }
         } else {
-            ToolbarItem(placement: .topBarLeading) {
-                MobileBeanToolbarPill(model: MobileModel.shared)
+            if BottomAccessoryBar.isSyncing(library) || library.uploads.isRunning {
+                ToolbarItem(placement: .topBarLeading) {
+                    SyncToolbarPill(model: MobileModel.shared)
+                }
             }
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
@@ -339,7 +338,7 @@ struct RecordingsTab: View {
                          ? String(localized: "Hide \(items.count) silent clips")
                          : String(localized: "\(items.count) silent clips hidden"))
                 }
-                .font(.caption.weight(.medium))
+                .font(BeanTheme.meta)
                 .foregroundStyle(BeanTheme.inkSecondary)
                 .padding(.horizontal, 13)
                 .padding(.vertical, 8)
@@ -353,7 +352,7 @@ struct RecordingsTab: View {
                 confirmDeleteSilent = true
             } label: {
                 Text("Delete all")
-                    .font(.caption.weight(.semibold))
+                    .font(BeanTheme.meta.weight(.semibold))
                     .foregroundStyle(BeanTheme.signal)
             }
             .buttonStyle(.plain)
@@ -369,12 +368,12 @@ struct RecordingsTab: View {
                     .font(.title)
                     .foregroundStyle(BeanTheme.inkTertiary)
                 Text(status == .all ? "No recordings yet" : "Nothing matches this filter")
-                    .font(BeanTheme.editorialHeading)
+                    .beanHeroTitle()
                     .foregroundStyle(BeanTheme.ink)
                 Text(status == .all
                      ? "Recordings synced from your bean will appear here automatically."
                      : "Try switching back to All recordings.")
-                    .font(.subheadline)
+                    .beanSecondaryStyle()
                     .foregroundStyle(BeanTheme.inkSecondary)
                     .multilineTextAlignment(.center)
                 if status != .all || selectedBeanSerial != nil {
@@ -488,7 +487,7 @@ struct RecordingRow: View {
                     LiveWaveformBars(color: BeanTheme.accent, active: true, height: 12)
                 }
                 Text(searching ? Highlight.text(library.listTitle(recording), query) : AttributedString(library.listTitle(recording)))
-                    .font(.headline)
+                    .font(BeanTheme.cardTitle.monospacedDigit())
                     .foregroundStyle(BeanTheme.ink)
                     .lineLimit(typeSize.isAccessibilitySize ? 4 : 2)
             }
@@ -499,28 +498,27 @@ struct RecordingRow: View {
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
                     if let t = hit.start {
                         Text(LibraryStore.clock(t))
-                            .font(.caption2.monospacedDigit())
+                            .font(BeanTheme.meta)
                             .foregroundStyle(BeanTheme.inkTertiary)
                     }
                     Text(Highlight.text(Highlight.excerpt(text, around: query), query))
-                        .font(.subheadline)
+                        .beanSecondaryStyle()
                         .foregroundStyle(BeanTheme.inkSecondary)
                         .lineLimit(3)
                 }
                 if hit.count > 1 {
                     Text("\(hit.count) matches")
-                        .font(.caption2)
+                        .font(BeanTheme.meta)
                         .foregroundStyle(BeanTheme.inkTertiary)
                 }
             } else if !searching, let s = library.notes.cachedSummary(recording.id)?.summary {
                 Text(s)
-                    .font(.subheadline)
+                    .beanSecondaryStyle()
                     .foregroundStyle(BeanTheme.inkSecondary)
-                    .lineSpacing(2)
                     .lineLimit(typeSize.isAccessibilitySize ? 5 : 2)
             } else if !searching, let s = library.snippet(recording.id) {
                 Text(s)
-                    .font(.subheadline)
+                    .beanSecondaryStyle()
                     .foregroundStyle(BeanTheme.inkSecondary)
                     .lineLimit(typeSize.isAccessibilitySize ? 5 : 2)
             }
@@ -555,14 +553,14 @@ struct RecordingRow: View {
                 if let badge = library.device.beanBadge(for: recording.deviceSerial) {
                     Text(verbatim: "·")
                     Text(badge)
-                        .font(.caption2.weight(.medium))
+                        .font(BeanTheme.meta)
                         .foregroundStyle(BeanTheme.inkSecondary)
                         .padding(.horizontal, 6)
                         .padding(.vertical, 1.5)
                         .background(BeanTheme.well, in: Capsule())
                 }
             }
-            .font(.caption.monospacedDigit())
+            .font(BeanTheme.meta)
             .foregroundStyle(BeanTheme.inkTertiary)
 
             if showActionable {
@@ -602,7 +600,7 @@ struct Chip: View {
             Image(systemName: icon).imageScale(.small)
             text
         }
-        .font(.caption2.weight(.semibold))
+        .font(BeanTheme.meta.weight(.semibold))
         .foregroundStyle(color)
         .padding(.horizontal, 8)
         .padding(.vertical, 3.5)

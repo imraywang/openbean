@@ -19,17 +19,17 @@ struct SummaryCard: View {
         Section {
             if let s = summary {
                 VStack(alignment: .leading, spacing: 8) {
-                    if !s.title.isEmpty { Text(s.title).font(.headline) }
-                    Text(s.summary).fixedSize(horizontal: false, vertical: true)
+                    if !s.title.isEmpty { Text(s.title).font(BeanTheme.cardTitle) }
+                    Text(s.summary).beanReadingStyle().fixedSize(horizontal: false, vertical: true)
                 }
                 .padding(.vertical, 2)
                 if !s.keyPoints.isEmpty {
                     VStack(alignment: .leading, spacing: 6) {
-                        Text("Key points").font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
+                        Text("Key points").beanKickerStyle().foregroundStyle(.secondary)
                         ForEach(s.keyPoints, id: \.self) { p in
                             HStack(alignment: .firstTextBaseline, spacing: 8) {
                                 Text(verbatim: "•").foregroundStyle(.secondary)
-                                Text(p).fixedSize(horizontal: false, vertical: true)
+                                Text(p).beanReadingStyle().fixedSize(horizontal: false, vertical: true)
                             }
                         }
                     }
@@ -40,7 +40,7 @@ struct SummaryCard: View {
                         let done = notes.isDone(id, item)
                         Button { notes.setDone(id, item, !done) } label: {
                             Label {
-                                Text(item).strikethrough(done).foregroundStyle(done ? .secondary : .primary)
+                                Text(item).beanSecondaryStyle().strikethrough(done).foregroundStyle(done ? .secondary : .primary)
                                     .fixedSize(horizontal: false, vertical: true)
                             } icon: {
                                 Image(systemName: done ? "checkmark.circle.fill" : "circle")
@@ -86,7 +86,7 @@ struct SummaryCard: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Queued")
                         Text("Starts after any summaries or diary updates ahead of it, once the LLM service answers.")
-                            .font(.caption).foregroundStyle(.secondary)
+                            .font(BeanTheme.meta).foregroundStyle(.secondary)
                     }
                 } icon: {
                     Image(systemName: "clock")
@@ -117,7 +117,7 @@ struct SummaryCard: View {
                     Text(notes.backend == nil
                          ? String(localized: "Generate a summary, key points, and action items.")
                          : String(localized: "No summary yet. Summaries use the LLM service set in Settings; the transcript is sent to it."))
-                        .font(.callout).foregroundStyle(.secondary)
+                        .beanSecondaryStyle().foregroundStyle(.secondary)
                     HStack(spacing: 12) {
                         Button("Generate summary", systemImage: "sparkles") {
                             if notes.backend == nil {
@@ -128,7 +128,7 @@ struct SummaryCard: View {
                         }
                         if copiedForAI {
                             Label("Copied for AI", systemImage: "checkmark")
-                                .font(.caption)
+                                .font(BeanTheme.meta)
                                 .foregroundStyle(BeanTheme.sage)
                         }
                     }

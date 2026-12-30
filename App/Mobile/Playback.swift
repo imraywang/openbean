@@ -31,6 +31,7 @@ final class Playback {
 
     var playing: Bool { player.playing }
     var time: Double { player.time }
+    var liveTime: Double { fake ? player.time : player.liveTime }
     var duration: Double { player.duration }
 
     @ObservationIgnored private var fake = false

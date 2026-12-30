@@ -97,19 +97,19 @@ struct FindBeanView: View {
     private var statusCopy: some View {
         VStack(spacing: 6) {
             Text(headlineText)
-                .font(BeanTheme.editorialTitle)
+                .beanPageTitle()
                 .foregroundStyle(BeanTheme.ink)
                 .multilineTextAlignment(.center)
 
             Text(detailText)
-                .font(.subheadline)
+                .beanSecondaryStyle()
                 .foregroundStyle(BeanTheme.inkSecondary)
                 .multilineTextAlignment(.center)
 
             HStack(spacing: 12) {
                 if let rssi {
                     Text(verbatim: "\(rssi) dBm")
-                        .font(.caption.monospacedDigit().weight(.medium))
+                        .font(BeanTheme.meta)
                         .foregroundStyle(radarTint)
                         .padding(.horizontal, 10)
                         .padding(.vertical, 4)
@@ -117,7 +117,7 @@ struct FindBeanView: View {
                 }
                 if let seen = device.lastSeenAt {
                     Text("Last seen \(seen.formatted(date: .omitted, time: .shortened))")
-                        .font(.caption)
+                        .font(BeanTheme.meta)
                         .foregroundStyle(BeanTheme.inkTertiary)
                 }
             }
@@ -135,10 +135,10 @@ struct FindBeanView: View {
                 )) {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("Find My mode")
-                            .font(.subheadline.weight(.semibold))
+                            .font(BeanTheme.secondaryBody.weight(.semibold))
                             .foregroundStyle(BeanTheme.ink)
                         Text("Keeps the bean broadcasting in low-power locate mode.")
-                            .font(.caption)
+                            .font(BeanTheme.meta)
                             .foregroundStyle(BeanTheme.inkSecondary)
                     }
                 }
@@ -150,7 +150,7 @@ struct FindBeanView: View {
                 if let msg = findMyFeedback {
                     Divider().padding(.leading, 16)
                     Text(msg)
-                        .font(.caption)
+                        .font(BeanTheme.meta)
                         .foregroundStyle(BeanTheme.inkSecondary)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.horizontal, 16)

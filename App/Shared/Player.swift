@@ -16,12 +16,28 @@ final class PlayerModel {
     @ObservationIgnored private var base: Double = 0
     /// 每次重新排段加一：旧段的结束回调据此认出自己已经过期
     @ObservationIgnored private var generation = 0
+    @ObservationIgnored private var anchorUptime: TimeInterval = 0
+    @ObservationIgnored private var anchorPos: Double = 0
     private(set) var playing = false
     private(set) var duration: Double = 0
     var time: Double = 0
     /// 变速不变调（macOS 与 iOS 共用）：节点按源文件的帧计时，播放位置的算法不用改
     @ObservationIgnored private let pitch = AVAudioUnitTimePitch()
-    var rate: Float = 1 { didSet { pitch.rate = rate } }
+    var rate: Float = 1 {
+        didSet {
+            if playing { tick() }
+            pitch.rate = rate
+        }
+    }
+
+    /// Exact 120 Hz-smooth playback position interpolated from the last audio-clock anchor
+    /// without reading or mutating `@Observable` state.
+    var liveTime: Double {
+        guard playing else { return time }
+        let basePos = anchorUptime > 0 ? anchorPos : time
+        let elapsed = anchorUptime > 0 ? max(0, ProcessInfo.processInfo.systemUptime - anchorUptime) * Double(rate) : 0
+        return min(max(basePos + elapsed, 0), duration)
+    }
 
     init() {
         engine.attach(node)
@@ -66,10 +82,14 @@ final class PlayerModel {
         if !engine.isRunning { engine.prepare(); guard (try? engine.start()) != nil else { return } }
         node.play()
         playing = true
+        anchorPos = start
+        anchorUptime = ProcessInfo.processInfo.systemUptime
         timer?.invalidate()
-        timer = Timer.scheduledTimer(withTimeInterval: 0.1, repeats: true) { [weak self] _ in
+        let t = Timer(timeInterval: 0.2, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated { self?.tick() }
         }
+        RunLoop.main.add(t, forMode: .common)
+        timer = t
     }
 
     func pause() {
@@ -77,12 +97,24 @@ final class PlayerModel {
         generation += 1
         node.stop()
         playing = false
+        anchorUptime = 0
         timer?.invalidate()
     }
 
     func seek(_ t: Double) {
         let to = min(max(t, 0), duration)
-        if playing { if schedule(from: to) { node.play() } } else { time = to }
+        anchorPos = to
+        if playing {
+            if schedule(from: to) {
+                anchorUptime = ProcessInfo.processInfo.systemUptime
+                node.play()
+            } else {
+                anchorUptime = 0
+            }
+        } else {
+            anchorUptime = 0
+            time = to
+        }
     }
 
     func stop() {
@@ -90,6 +122,7 @@ final class PlayerModel {
         node.stop()
         engine.stop()
         playing = false
+        anchorUptime = 0
         timer?.invalidate()
     }
 
@@ -119,6 +152,9 @@ final class PlayerModel {
 
     private func tick() {
         guard playing, let nt = node.lastRenderTime, let pt = node.playerTime(forNodeTime: nt) else { return }
-        time = min(base + Double(pt.sampleTime) / pt.sampleRate, duration)
+        let pos = min(base + Double(pt.sampleTime) / pt.sampleRate, duration)
+        anchorPos = pos
+        anchorUptime = ProcessInfo.processInfo.systemUptime
+        time = pos
     }
 }

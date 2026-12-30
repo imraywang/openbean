@@ -9,10 +9,18 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
 ios = '--ios' in sys.argv[1:]
-pattern = ('build-ios/Build/Intermediates.noindex/OpenBean.build/*/OpenBeanMobile.build/Objects-normal/*/*.stringsdata' if ios
-           else 'build/Build/Intermediates.noindex/OpenBean.build/*/OpenBean.build/Objects-normal/*/*.stringsdata')
+if ios:
+    candidates = [
+        root / 'build-ios-device/Build/Intermediates.noindex/OpenBean.build',
+        root / 'build-ios/Build/Intermediates.noindex/OpenBean.build',
+    ]
+    existing = [p for p in candidates if any(p.glob('*/OpenBeanMobile.build/Objects-normal/*/*.stringsdata'))]
+    chosen = max(existing, key=lambda p: max(f.stat().st_mtime for f in p.glob('*/OpenBeanMobile.build/Objects-normal/*/*.stringsdata'))) if existing else candidates[1]
+    pattern = str(chosen / '*/OpenBeanMobile.build/Objects-normal/*/*.stringsdata')
+else:
+    pattern = str(root / 'build/Build/Intermediates.noindex/OpenBean.build/*/OpenBean.build/Objects-normal/*/*.stringsdata')
 keys = set()
-for f in glob.glob(str(root / pattern)):
+for f in glob.glob(pattern):
     for entries in json.load(open(f)).get('tables', {}).values():
         keys.update(e['key'] for e in entries)
 zh = json.load(open(root / 'Scripts/zh.json'))

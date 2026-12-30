@@ -469,6 +469,8 @@ final class MobileRouter {
     var promptWifiSync = false
     /// 需要跳转到指定录音详情页（全局播放器点开用）
     var openRecordingId: UInt32?
+    /// 当前在录音/对话详情页（页面自带完整播放器，此时隐藏根部 BottomAccessoryBar 避免打架）
+    var detailPlayerCount = 0
 
     func open(_ route: HeartNotices.Route) {
         switch route {
@@ -478,12 +480,14 @@ final class MobileRouter {
             tab = .heart
             todayRequests += 1
         case .recorder:
+            showBeanSheet = false
             showSettingsSheet = false
-            showBeanSheet = true
+            tab = .recorder
         case .wifiOffer:
+            showBeanSheet = false
             showSettingsSheet = false
             promptWifiSync = true
-            showBeanSheet = true
+            tab = .recorder
         case .findBean:
             showSettingsSheet = false
             showFindBean = true

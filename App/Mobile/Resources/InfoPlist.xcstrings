@@ -32,7 +32,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "OpenBean 通过蓝牙连接你的录音豆，把录音同步到这台 iPhone；心力模式下录音豆放回充电盒时，在后台也会同步。"
+            "value": "OpenBean 通过蓝牙连接你的开放豆，把录音同步到这台 iPhone；心力模式下开放豆放回充电盒时，在后台也会同步。"
           }
         }
       }
@@ -50,7 +50,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "经 Wi‑Fi 同步时，OpenBean 要经录音豆自己的 Wi‑Fi 连接它来下载录音；你在设置里填的大模型服务在局域网里时，也要连接它来写摘要和日记。"
+            "value": "经 Wi‑Fi 同步时，OpenBean 要经开放豆自己的 Wi‑Fi 连接它来下载录音；你在设置里填的大模型服务在局域网里时，也要连接它来写摘要和日记。"
           }
         }
       }

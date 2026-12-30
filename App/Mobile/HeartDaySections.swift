@@ -38,7 +38,7 @@ struct HeartSyncSection: View {
                             if run.progress(.diary).note == .llmUnreachable {
                                 Label("The LLM service isn't reachable, so the diary was skipped. It's written once the service is back.",
                                       systemImage: "exclamationmark.triangle")
-                                    .font(.caption)
+                                    .font(BeanTheme.meta)
                                     .foregroundStyle(BeanTheme.ochre)
                             }
                         }
@@ -71,25 +71,25 @@ struct HeartSyncSection: View {
 
             VStack(alignment: .leading, spacing: 3) {
                 HStack {
-                    Text("Upload to server").font(.subheadline.weight(.medium)).foregroundStyle(BeanTheme.ink)
+                    Text("Upload to server").font(BeanTheme.secondaryBody.weight(.medium)).foregroundStyle(BeanTheme.ink)
                     Spacer()
                     if let p = uploads.progress.values.first {
-                        Text("\(Int(p * 100))%").font(.caption.monospacedDigit()).foregroundStyle(BeanTheme.inkSecondary)
+                        Text("\(Int(p * 100))%").font(BeanTheme.meta).foregroundStyle(BeanTheme.inkSecondary)
                     } else if uploads.failedCount > 0 {
-                        Text("\(uploads.failedCount) failed").font(.caption).foregroundStyle(BeanTheme.ochre)
+                        Text("\(uploads.failedCount) failed").font(BeanTheme.meta).foregroundStyle(BeanTheme.ochre)
                     } else if uploads.pendingCount > 0 {
-                        Text("\(uploads.pendingCount) queued").font(.caption).foregroundStyle(BeanTheme.inkSecondary)
+                        Text("\(uploads.pendingCount) queued").font(BeanTheme.meta).foregroundStyle(BeanTheme.inkSecondary)
                     } else {
-                        Text("Up to date").font(.caption).foregroundStyle(BeanTheme.inkSecondary)
+                        Text("Up to date").font(BeanTheme.meta).foregroundStyle(BeanTheme.inkSecondary)
                     }
                 }
                 if let block = uploads.networkBlockReason, uploads.pendingCount > 0 {
                     Text(block == .offline ? "Waiting for internet connection." : "Waiting for Wi‑Fi.")
-                        .font(.caption2).foregroundStyle(BeanTheme.inkSecondary)
+                        .font(BeanTheme.meta).foregroundStyle(BeanTheme.inkSecondary)
                 }
                 if uploads.failedCount > 0 {
                     Button("Retry failed uploads") { uploads.retryAllFailed() }
-                        .font(.caption.weight(.semibold))
+                        .font(BeanTheme.meta.weight(.semibold))
                         .foregroundStyle(BeanTheme.accent)
                 }
             }
@@ -103,14 +103,14 @@ struct HeartSyncSection: View {
                 Image(systemName: failed ? "exclamationmark.circle.fill" : "checkmark.circle.fill")
                     .foregroundStyle(failed ? BeanTheme.ochre : BeanTheme.sage)
                 Text(verbatim: SyncRunText.collapsed(run))
-                    .font(.subheadline)
+                    .beanSecondaryStyle()
                     .foregroundStyle(BeanTheme.ink)
                     .lineLimit(2)
             } else {
                 ProgressView().controlSize(.small)
                 if let cur = MobileSyncSteps.current(run) {
                     Text(verbatim: Self.title(cur.step) + " · " + Self.status(cur))
-                        .font(.subheadline)
+                        .font(BeanTheme.secondaryBody)
                         .foregroundStyle(BeanTheme.ink)
                 }
             }
@@ -172,17 +172,16 @@ private struct StepRow: View {
             VStack(alignment: .leading, spacing: 2) {
                 HStack(alignment: .firstTextBaseline) {
                     Text(verbatim: HeartSyncSection.title(row.step))
-                        .font(.subheadline.weight(.medium))
+                        .font(BeanTheme.secondaryBody.weight(.medium))
                         .foregroundStyle(BeanTheme.ink)
                     Spacer()
                     Text(verbatim: HeartSyncSection.status(row))
-                        .font(.caption)
+                        .font(BeanTheme.meta)
                         .foregroundStyle(tint)
-                        .monospacedDigit()
                         .multilineTextAlignment(.trailing)
                 }
                 if let detail {
-                    Text(verbatim: detail).font(.caption2).foregroundStyle(BeanTheme.inkSecondary)
+                    Text(verbatim: detail).font(BeanTheme.meta).foregroundStyle(BeanTheme.inkSecondary)
                 }
             }
         }
@@ -236,9 +235,8 @@ struct DiarySections: View {
                         SectionKicker(title: "Daily journal")
                         EditorialCard(padding: 20) {
                             Text(o)
-                                .font(BeanTheme.editorialBody)
+                                .beanReadingStyle()
                                 .foregroundStyle(BeanTheme.ink)
-                                .lineSpacing(6.5)
                                 .textSelection(.enabled)
                                 .fixedSize(horizontal: false, vertical: true)
                         }
@@ -287,11 +285,11 @@ struct DiarySections: View {
                                 let t = p.refs.compactMap { byRef[$0].map(Self.time) }.first
                                 HStack(spacing: 5) {
                                     Text(verbatim: p.name)
-                                        .font(.subheadline.weight(.medium))
+                                        .font(BeanTheme.secondaryBody.weight(.medium))
                                         .foregroundStyle(BeanTheme.ink)
                                     if let t {
                                         Text(verbatim: t)
-                                            .font(.caption2.monospacedDigit())
+                                            .font(BeanTheme.meta)
                                             .foregroundStyle(BeanTheme.inkTertiary)
                                     }
                                 }
@@ -313,22 +311,22 @@ struct DiarySections: View {
                             HStack(spacing: 10) {
                                 ProgressView().controlSize(.small)
                                 Text("Writing the diary for this day…")
-                                    .font(.subheadline)
+                                    .beanSecondaryStyle()
                                     .foregroundStyle(BeanTheme.inkSecondary)
                             }
                         } else if file?.status == .brief {
                             Text("Too little was said on this day for a full journal; your captured moments are listed below.")
-                                .font(.subheadline)
+                                .beanSecondaryStyle()
                                 .foregroundStyle(BeanTheme.inkSecondary)
                         } else if model.library.notes.backend == nil, !conversations.isEmpty {
                             HStack(spacing: 12) {
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text("Connect an AI model to generate your daily review.")
-                                        .font(.subheadline)
+                                        .beanSecondaryStyle()
                                         .foregroundStyle(BeanTheme.inkSecondary)
                                     if copiedDayForAI {
                                         Label("Copied for AI", systemImage: "checkmark")
-                                            .font(.caption)
+                                            .font(BeanTheme.meta)
                                             .foregroundStyle(BeanTheme.sage)
                                     }
                                 }
@@ -342,7 +340,7 @@ struct DiarySections: View {
                         } else if let p = diaryService.problem(day) {
                             VStack(alignment: .leading, spacing: 10) {
                                 Label(Self.problemText(p), systemImage: "exclamationmark.triangle")
-                                    .font(.subheadline)
+                                    .beanSecondaryStyle()
                                     .foregroundStyle(BeanTheme.ochre)
                                 Button(p.kind == .unreachable ? "Write the diary for this day" : "Try again now") {
                                     if model.library.notes.backend == nil {
@@ -358,11 +356,11 @@ struct DiarySections: View {
                             HStack {
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text("No diary written yet for this day.")
-                                        .font(.subheadline)
+                                        .beanSecondaryStyle()
                                         .foregroundStyle(BeanTheme.inkSecondary)
                                     if copiedDayForAI {
                                         Label("Copied for AI", systemImage: "checkmark")
-                                            .font(.caption)
+                                            .font(BeanTheme.meta)
                                             .foregroundStyle(BeanTheme.sage)
                                     }
                                 }
@@ -465,13 +463,13 @@ struct DiarySections: View {
 
                                     VStack(alignment: .leading, spacing: 3) {
                                         Text(t.text)
-                                            .font(.subheadline)
+                                            .beanSecondaryStyle()
                                             .strikethrough(on)
                                             .foregroundStyle(on ? BeanTheme.inkTertiary : BeanTheme.ink)
                                             .fixedSize(horizontal: false, vertical: true)
                                         if let owner = t.owner, !owner.isEmpty {
                                             Text(verbatim: owner)
-                                                .font(.caption2)
+                                                .font(BeanTheme.meta)
                                                 .foregroundStyle(BeanTheme.inkTertiary)
                                         }
                                     }
@@ -499,20 +497,20 @@ struct DiarySections: View {
                 .padding(.top, 7)
             VStack(alignment: .leading, spacing: 4) {
                 Text(item.text)
-                    .font(.subheadline)
+                    .beanSecondaryStyle()
                     .foregroundStyle(BeanTheme.ink)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
                 HStack(spacing: 8) {
                     if showSpeaker, model.library.speakers.showsMarks, let mine = item.mine {
                         Text(mine ? "said by you" : "said by others")
-                            .font(.caption2.weight(.medium))
+                            .font(BeanTheme.meta)
                             .foregroundStyle(BeanTheme.inkSecondary)
                     }
                     let t = item.refs.compactMap { byRef[$0].map(Self.time) }
                     if !t.isEmpty {
                         Text(verbatim: t.joined(separator: " · "))
-                            .font(.caption2.monospacedDigit())
+                            .font(BeanTheme.meta)
                             .foregroundStyle(BeanTheme.inkTertiary)
                     }
                 }

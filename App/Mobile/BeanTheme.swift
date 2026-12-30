@@ -48,17 +48,65 @@ enum BeanTheme {
     /// Double-tap mark / attention highlight (Things 3 Warm Amber Gold)
     static let ochre = dynamic(light: (0.898, 0.643, 0.098), dark: (0.949, 0.729, 0.227))
 
-    // MARK: - Typography (Pure Sans-Serif, Things 3 crispness)
+    // MARK: - Typography (Pure Sans-Serif, 7-level semantic scale)
 
-    static let editorialTitle: Font = .system(size: 32, weight: .bold)
-    static let editorialHeading: Font = .system(.title3, weight: .semibold)
-    static let editorialBody: Font = .system(.body, weight: .regular)
-    static let sectionKicker: Font = .system(.caption2, weight: .semibold)
+    /// Level 1 — primary page title (今天 / 记忆 / 搜索)
+    static let pageTitle: Font = .system(size: 32, weight: .bold)
+    /// Level 2 — hero status, detail title, primary numeric readout
+    static let heroTitle: Font = .system(.title2, weight: .semibold)
+    /// Level 3 — row primary title, recording clock, settings item
+    static let cardTitle: Font = .system(.headline, weight: .semibold)
+    /// Level 4 — long-form reading (transcript, daily narrative, AI summary)
+    static let readingBody: Font = .system(.body, weight: .regular)
+    /// Level 5 — list snippets, helper notes, onboarding copy, todos
+    static let secondaryBody: Font = .system(.subheadline, weight: .regular)
+    /// Level 6 — timestamps, durations, filter pills, device badges (tabular digits)
+    static let meta: Font = .system(.footnote, weight: .medium).monospacedDigit()
+    /// Level 7 — section eyebrow kicker (12pt Semibold for crisp CJK legibility)
+    static let sectionKicker: Font = .system(.caption, weight: .semibold)
+
+    // Two-tier line spacing & restrained tracking
+    static let readingLineSpacing: CGFloat = 5
+    static let secondaryLineSpacing: CGFloat = 3
+    static let pageTitleTracking: CGFloat = -0.4
+    static let heroTitleTracking: CGFloat = -0.3
+    static let kickerTracking: CGFloat = 0.6
+
+    // Compatibility aliases
+    static let editorialTitle: Font = pageTitle
+    static let editorialHeading: Font = heroTitle
+    static let editorialBody: Font = readingBody
 
     // MARK: - Radii & Spacing
 
     static let cardRadius: CGFloat = 16
     static let innerRadius: CGFloat = 12
+}
+
+extension View {
+    func beanPageTitle() -> some View {
+        font(BeanTheme.pageTitle).tracking(BeanTheme.pageTitleTracking)
+    }
+
+    func beanHeroTitle() -> some View {
+        font(BeanTheme.heroTitle).tracking(BeanTheme.heroTitleTracking)
+    }
+
+    func beanReadingStyle() -> some View {
+        font(BeanTheme.readingBody).lineSpacing(BeanTheme.readingLineSpacing)
+    }
+
+    func beanSecondaryStyle() -> some View {
+        font(BeanTheme.secondaryBody).lineSpacing(BeanTheme.secondaryLineSpacing)
+    }
+
+    func beanMetaStyle() -> some View {
+        font(BeanTheme.meta)
+    }
+
+    func beanKickerStyle() -> some View {
+        font(BeanTheme.sectionKicker).tracking(BeanTheme.kickerTracking)
+    }
 }
 
 /// Editorial card container with warm surface, whisper-thin hairline stroke, and restrained shadow.
@@ -104,14 +152,13 @@ struct SectionKicker: View {
     var body: some View {
         HStack(alignment: .firstTextBaseline) {
             Text(title)
-                .font(BeanTheme.sectionKicker)
-                .tracking(0.9)
+                .beanKickerStyle()
                 .textCase(.uppercase)
                 .foregroundStyle(BeanTheme.inkSecondary)
             Spacer()
             if let trailing {
                 Text(verbatim: trailing)
-                    .font(.caption.monospacedDigit())
+                    .font(BeanTheme.meta)
                     .foregroundStyle(BeanTheme.inkTertiary)
             }
         }

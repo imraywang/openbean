@@ -4,6 +4,7 @@ import OpenBeanKit
 import OpenBeanLibrary
 import OpenBeanVoice
 import SwiftUI
+import UIKit
 
 // MARK: - Today Tab (Editorial Daily Canvas & Living Timeline)
 
@@ -13,16 +14,14 @@ struct HeartTab: View {
     @State private var showIntro = false
     @State private var introStep = 0
     @State private var demoApplied = false
-    @Namespace private var zoomNamespace
 
     private var settings: Settings { model.settings }
 
     var body: some View {
         NavigationStack(path: $path) {
-            HeartDayView(model: model, path: $path, zoomNamespace: zoomNamespace)
+            HeartDayView(model: model, path: $path)
                 .navigationDestination(for: ConversationKey.self) { key in
                     ConversationDetailView(library: model.library, key: key)
-                        .navigationTransition(.zoom(sourceID: key, in: zoomNamespace))
                 }
                 .navigationDestination(for: HeartRoute.self) { r in
                     switch r {
@@ -82,7 +81,6 @@ struct DayItem: Identifiable {
 struct HeartDayView: View {
     let model: MobileModel
     @Binding var path: NavigationPath
-    let zoomNamespace: Namespace.ID
 
     @State private var picked: Date?
     @State private var todos = DayTodoState()
@@ -104,6 +102,10 @@ struct HeartDayView: View {
         let convs = Self.conversations(library, day: day)
         let waiting = untranscribed
         let onDevice = isToday ? library.pendingDownloads() : []
+        let liveInAccessory = BottomAccessoryBar.hasLiveHardwareActivity(model: model)
+        let hasFailedSyncRun = library.progress.run.map {
+            $0.isFinished && $0.steps.contains(where: { $0.state == .failed })
+        } ?? false
         let empty = convs.isEmpty && file?.diary == nil && waiting.isEmpty
 
         ScrollView {
@@ -114,14 +116,14 @@ struct HeartDayView: View {
                             .font(.caption.weight(.semibold))
                             .foregroundStyle(BeanTheme.accent)
                         Text("Sample preview — simulated recordings & bean status")
-                            .font(.caption.weight(.medium))
+                            .font(BeanTheme.meta)
                             .foregroundStyle(BeanTheme.ink)
                             .lineLimit(1)
                         Spacer(minLength: 4)
                         Button("Exit") {
                             DemoSessionHost.shared.setDemoMode(false)
                         }
-                        .font(.caption.weight(.semibold))
+                        .font(BeanTheme.meta.weight(.semibold))
                         .foregroundStyle(BeanTheme.accent)
                     }
                     .padding(.horizontal, 12)
@@ -135,10 +137,12 @@ struct HeartDayView: View {
                 weekStrip
 
                 if isToday {
-                    WearableStatusCard(model: model)
+                    if !liveInAccessory || device.bindingRequired {
+                        WearableStatusCard(model: model)
+                    }
                 }
 
-                if isToday, library.progress.run != nil || library.uploads.hasPendingOrRetryable {
+                if isToday && !liveInAccessory && (library.uploads.failedCount > 0 || hasFailedSyncRun) {
                     HeartSyncSection(model: model, onDevice: onDevice.count)
                 }
 
@@ -167,6 +171,7 @@ struct HeartDayView: View {
         .scrollEdgeEffectStyle(.soft, for: .all)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { toolbar }
+        .toolbar(path.isEmpty ? .visible : .hidden, for: .tabBar)
         .simultaneousGesture(swipe)
         .refreshable {
             await model.device.refreshInfo()
@@ -176,27 +181,77 @@ struct HeartDayView: View {
         .task(id: library.notes.diary.key(day)) { todos = TodoFile.read(library.notes.diary.key(day)) }
         .onChange(of: router.todayRequests) { _, _ in picked = nil; path = NavigationPath() }
         .sheet(isPresented: $showDatePicker) {
+            let mondayCalendar: Calendar = {
+                var cal = boundary.calendar
+                cal.firstWeekday = 2
+                return cal
+            }()
+            let memoryDays: Set<CalendarDayKey> = Set(
+                library.recordings
+                    .filter { !$0.isDictation }
+                    .map { CalendarDayKey(date: boundary.day(of: $0.start), calendar: mondayCalendar) }
+            )
             NavigationStack {
-                DatePicker("Jump to day", selection: Binding(get: { day }, set: { d in
-                    let chosen = boundary.day(of: d)
-                    picked = chosen >= today ? nil : chosen
-                    showDatePicker = false
-                }), in: ...today, displayedComponents: .date)
-                .datePickerStyle(.graphical)
-                .tint(BeanTheme.accent)
-                .padding()
+                VStack(spacing: 10) {
+                    EditorialCard(padding: 6) {
+                        MemoryCalendarView(
+                            selectedDay: day,
+                            today: today,
+                            calendar: mondayCalendar,
+                            memoryDays: memoryDays
+                        ) { d in
+                            let chosen = boundary.calendar.startOfDay(for: d)
+                            dayHaptic += 1
+                            picked = chosen >= today ? nil : chosen
+                            showDatePicker = false
+                        }
+                        .frame(maxWidth: .infinity)
+                        .fixedSize(horizontal: false, vertical: true)
+                    }
+
+                    HStack(spacing: 6) {
+                        Circle()
+                            .fill(BeanTheme.accent)
+                            .frame(width: 5.5, height: 5.5)
+                        Text("Days with recordings")
+                            .font(BeanTheme.meta)
+                            .foregroundStyle(BeanTheme.inkSecondary)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.horizontal, 6)
+
+                    Spacer(minLength: 0)
+                }
+                .padding(.horizontal, 16)
+                .padding(.top, 4)
+                .background(BeanTheme.canvas.ignoresSafeArea())
                 .navigationTitle("Jump to day")
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) {
-                        Button("Today") { picked = nil; showDatePicker = false }
+                        Button("Today") {
+                            dayHaptic += 1
+                            picked = nil
+                            showDatePicker = false
+                        }
+                        .foregroundStyle(isToday ? BeanTheme.inkTertiary : BeanTheme.accent)
+                        .disabled(isToday)
                     }
-                    ToolbarItem(placement: .confirmationAction) {
-                        Button("Done") { showDatePicker = false }
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button {
+                            showDatePicker = false
+                        } label: {
+                            Image(systemName: "xmark")
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(BeanTheme.inkSecondary)
+                        }
+                        .accessibilityLabel("Close")
                     }
                 }
             }
-            .presentationDetents([.medium])
+            .presentationDetents([.height(620), .large])
+            .presentationDragIndicator(.visible)
+            .presentationBackground(BeanTheme.canvas)
         }
         .onAppear {
             let back = UserDefaults.standard.integer(forKey: "heartDaysBack")
@@ -210,8 +265,7 @@ struct HeartDayView: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(alignment: .firstTextBaseline) {
                 Text(title)
-                    .font(BeanTheme.editorialTitle)
-                    .tracking(-0.5)
+                    .beanPageTitle()
                     .foregroundStyle(BeanTheme.ink)
                 Spacer()
                 if !isToday {
@@ -219,7 +273,7 @@ struct HeartDayView: View {
                         dayHaptic += 1
                         withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) { picked = nil }
                     }
-                    .font(.caption.weight(.semibold))
+                    .font(BeanTheme.meta.weight(.semibold))
                     .buttonStyle(.glass)
                     .controlSize(.small)
                 }
@@ -232,7 +286,7 @@ struct HeartDayView: View {
                     Text(verbatim: summaryLine(convs.map(\.conversation)))
                 }
             }
-            .font(.subheadline)
+            .font(BeanTheme.meta)
             .foregroundStyle(BeanTheme.inkSecondary)
         }
         .padding(.horizontal, 2)
@@ -261,13 +315,13 @@ struct HeartDayView: View {
                 } label: {
                     VStack(spacing: 5) {
                         Text(verbatim: d.formatted(.dateTime.weekday(.narrow)))
-                            .font(.caption2.weight(.medium))
+                            .font(BeanTheme.sectionKicker)
                             .foregroundStyle(
                                 isFuture ? BeanTheme.inkTertiary.opacity(0.42)
                                 : (selected ? Color.white.opacity(0.78) : BeanTheme.inkTertiary)
                             )
                         Text(verbatim: "\(dayNumber)")
-                            .font(.subheadline.monospacedDigit().weight(selected || isToday ? .bold : .medium))
+                            .font(BeanTheme.secondaryBody.monospacedDigit().weight(selected || isToday ? .bold : .medium))
                             .foregroundStyle(
                                 isFuture ? BeanTheme.inkTertiary.opacity(0.42)
                                 : (selected ? Color.white : (isToday ? BeanTheme.accent : BeanTheme.ink))
@@ -298,8 +352,10 @@ struct HeartDayView: View {
     // MARK: - Toolbar (Living Bean Pill + Calendar + Settings)
 
     @ToolbarContentBuilder private var toolbar: some ToolbarContent {
-        ToolbarItem(placement: .topBarLeading) {
-            MobileBeanToolbarPill(model: model)
+        if BottomAccessoryBar.isSyncing(library) || library.uploads.isRunning {
+            ToolbarItem(placement: .topBarLeading) {
+                SyncToolbarPill(model: model)
+            }
         }
 
         ToolbarItemGroup(placement: .topBarTrailing) {
@@ -325,10 +381,10 @@ struct HeartDayView: View {
                     .foregroundStyle(BeanTheme.ochre)
                 VStack(alignment: .leading, spacing: 2) {
                     Text("\(waiting.count) recordings waiting to transcribe")
-                        .font(.subheadline.weight(.semibold))
+                        .font(BeanTheme.secondaryBody.weight(.semibold))
                         .foregroundStyle(BeanTheme.ink)
                     Text("Tap to turn speech into searchable notes and today's journal.")
-                        .font(.caption)
+                        .font(BeanTheme.meta)
                         .foregroundStyle(BeanTheme.inkSecondary)
                 }
                 Spacer(minLength: 4)
@@ -404,7 +460,7 @@ struct HeartDayView: View {
                                             .font(.caption2)
                                             .foregroundStyle(BeanTheme.ochre)
                                         Text(verbatim: item.wallTime.formatted(date: .omitted, time: .shortened))
-                                            .font(.caption.monospacedDigit().weight(.semibold))
+                                            .font(BeanTheme.meta.weight(.semibold))
                                             .foregroundStyle(BeanTheme.ink)
                                         Spacer()
                                         Image(systemName: "play.fill")
@@ -412,7 +468,7 @@ struct HeartDayView: View {
                                             .foregroundStyle(BeanTheme.inkTertiary)
                                     }
                                     Text(item.quote ?? String(localized: "Double-tap mark"))
-                                        .font(.caption)
+                                        .font(BeanTheme.meta)
                                         .foregroundStyle(BeanTheme.inkSecondary)
                                         .lineLimit(2)
                                         .multilineTextAlignment(.leading)
@@ -441,7 +497,7 @@ struct HeartDayView: View {
                         // Left timeline rail
                         VStack(spacing: 4) {
                             Text(verbatim: item.conversation.wallStart.formatted(date: .omitted, time: .shortened))
-                                .font(.caption2.monospacedDigit().weight(.medium))
+                                .font(BeanTheme.meta)
                                 .foregroundStyle(BeanTheme.inkSecondary)
                                 .frame(width: 48, alignment: .trailing)
                             Circle()
@@ -460,7 +516,6 @@ struct HeartDayView: View {
                             EditorialCard(padding: 16) {
                                 ConversationRow(library: library, recording: item.recording, conversation: item.conversation)
                             }
-                            .matchedTransitionSource(id: item.key, in: zoomNamespace)
                         }
                         .buttonStyle(.plain)
                     }
@@ -475,12 +530,12 @@ struct HeartDayView: View {
         EditorialCard(padding: 22) {
             VStack(alignment: .leading, spacing: 16) {
                 Text(isToday ? "Your day hasn't started yet" : "A quiet day")
-                    .font(BeanTheme.editorialHeading)
+                    .beanHeroTitle()
                     .foregroundStyle(BeanTheme.ink)
 
                 if isToday {
                     Text("You don't need to open this app to record. Just wear your bean:")
-                        .font(.subheadline)
+                        .beanSecondaryStyle()
                         .foregroundStyle(BeanTheme.inkSecondary)
 
                     VStack(alignment: .leading, spacing: 10) {
@@ -490,7 +545,7 @@ struct HeartDayView: View {
                     }
                 } else {
                     Text("No recordings were captured on this day.")
-                        .font(.subheadline)
+                        .beanSecondaryStyle()
                         .foregroundStyle(BeanTheme.inkSecondary)
                 }
 
@@ -500,7 +555,7 @@ struct HeartDayView: View {
                         withAnimation(.spring(response: 0.35, dampingFraction: 0.85)) { picked = prev }
                     } label: {
                         Label("Jump to \(prev.formatted(.dateTime.month().day().weekday(.wide)))", systemImage: "arrow.uturn.backward")
-                            .font(.subheadline.weight(.medium))
+                            .font(BeanTheme.secondaryBody.weight(.medium))
                     }
                     .buttonStyle(.glass)
                     .padding(.top, 2)
@@ -512,12 +567,12 @@ struct HeartDayView: View {
     private func miniHint(step: String, text: LocalizedStringKey) -> some View {
         HStack(alignment: .top, spacing: 10) {
             Text(step)
-                .font(.caption2.monospacedDigit().weight(.bold))
+                .font(BeanTheme.meta.weight(.semibold))
                 .foregroundStyle(BeanTheme.accent)
                 .frame(width: 20, height: 20)
                 .background(BeanTheme.accent.opacity(0.12), in: Circle())
             Text(text)
-                .font(.subheadline)
+                .beanSecondaryStyle()
                 .foregroundStyle(BeanTheme.ink)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -590,14 +645,14 @@ struct ConversationRow: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 6) {
                 Text(verbatim: LibraryStore.clock(conversation.duration))
-                    .font(.caption.monospacedDigit().weight(.medium))
+                    .font(BeanTheme.meta)
                     .foregroundStyle(BeanTheme.inkSecondary)
                 if let n = s?.todos.count, n > 0 {
                     HStack(spacing: 3) {
                         Image(systemName: "checklist").imageScale(.small)
                         Text("\(n)")
                     }
-                    .font(.caption2.monospacedDigit().weight(.semibold))
+                    .font(BeanTheme.meta.weight(.semibold))
                     .foregroundStyle(BeanTheme.accent)
                     .padding(.horizontal, 7)
                     .padding(.vertical, 2)
@@ -610,19 +665,18 @@ struct ConversationRow: View {
             }
 
             Text(verbatim: Self.title(conversation, library: library, recording: recording))
-                .font(.headline)
+                .font(BeanTheme.cardTitle)
                 .foregroundStyle(BeanTheme.ink)
                 .lineLimit(2)
 
             if let lead = s?.summary, !lead.isEmpty {
                 Text(lead)
-                    .font(.subheadline)
+                    .beanSecondaryStyle()
                     .foregroundStyle(BeanTheme.inkSecondary)
-                    .lineSpacing(2)
                     .lineLimit(3)
             } else if conversation.kind == "fragment" {
                 Text("A quick note")
-                    .font(.subheadline)
+                    .beanSecondaryStyle()
                     .foregroundStyle(BeanTheme.inkTertiary)
             }
         }
@@ -653,5 +707,121 @@ enum DemoHeartRun {
             _ = r.markFinishedIfSettled(now: Date().addingTimeInterval(-600))
         }
         p.demoSet(r, expanded: name == "expanded")
+    }
+}
+
+// MARK: - Native UICalendarView with Memory Dots
+
+private struct CalendarDayKey: Hashable {
+    let year: Int
+    let month: Int
+    let day: Int
+
+    init(date: Date, calendar: Calendar) {
+        let c = calendar.dateComponents([.year, .month, .day], from: date)
+        self.year = c.year ?? 0
+        self.month = c.month ?? 0
+        self.day = c.day ?? 0
+    }
+
+    init?(components c: DateComponents) {
+        guard let y = c.year, let m = c.month, let d = c.day else { return nil }
+        self.year = y
+        self.month = m
+        self.day = d
+    }
+
+    var dateComponents: DateComponents {
+        DateComponents(year: year, month: month, day: day)
+    }
+}
+
+private struct MemoryCalendarView: UIViewRepresentable {
+    let selectedDay: Date
+    let today: Date
+    let calendar: Calendar
+    let memoryDays: Set<CalendarDayKey>
+    let onSelect: (Date) -> Void
+
+    func makeCoordinator() -> Coordinator {
+        Coordinator(calendar: calendar, today: today, memoryDays: memoryDays, onSelect: onSelect)
+    }
+
+    func makeUIView(context: Context) -> UICalendarView {
+        let view = UICalendarView()
+        view.calendar = calendar
+        view.locale = .autoupdatingCurrent
+        view.fontDesign = .default
+        view.tintColor = UIColor(BeanTheme.accent)
+        view.backgroundColor = .clear
+        let endOfToday = calendar.date(bySettingHour: 23, minute: 59, second: 59, of: today) ?? today
+        view.availableDateRange = DateInterval(start: .distantPast, end: endOfToday)
+        view.wantsDateDecorations = true
+        view.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        view.delegate = context.coordinator
+
+        let selection = UICalendarSelectionSingleDate(delegate: context.coordinator)
+        let comps = calendar.dateComponents([.era, .year, .month, .day], from: selectedDay)
+        selection.setSelected(comps, animated: false)
+        view.selectionBehavior = selection
+        view.visibleDateComponents = calendar.dateComponents([.era, .year, .month], from: selectedDay)
+        return view
+    }
+
+    func updateUIView(_ view: UICalendarView, context: Context) {
+        let oldMemoryDays = context.coordinator.memoryDays
+        context.coordinator.calendar = calendar
+        context.coordinator.today = today
+        context.coordinator.memoryDays = memoryDays
+        context.coordinator.onSelect = onSelect
+
+        let endOfToday = calendar.date(bySettingHour: 23, minute: 59, second: 59, of: today) ?? today
+        view.tintColor = UIColor(BeanTheme.accent)
+        view.availableDateRange = DateInterval(start: .distantPast, end: endOfToday)
+
+        if let selection = view.selectionBehavior as? UICalendarSelectionSingleDate {
+            let target = calendar.dateComponents([.era, .year, .month, .day], from: selectedDay)
+            if selection.selectedDate?.year != target.year
+                || selection.selectedDate?.month != target.month
+                || selection.selectedDate?.day != target.day {
+                selection.setSelected(target, animated: false)
+            }
+        }
+
+        if oldMemoryDays != memoryDays {
+            let changed = oldMemoryDays.symmetricDifference(memoryDays).map(\.dateComponents)
+            view.reloadDecorations(forDateComponents: changed, animated: false)
+        }
+    }
+
+    final class Coordinator: NSObject, UICalendarViewDelegate, UICalendarSelectionSingleDateDelegate {
+        var calendar: Calendar
+        var today: Date
+        var memoryDays: Set<CalendarDayKey>
+        var onSelect: (Date) -> Void
+
+        init(calendar: Calendar, today: Date, memoryDays: Set<CalendarDayKey>, onSelect: @escaping (Date) -> Void) {
+            self.calendar = calendar
+            self.today = today
+            self.memoryDays = memoryDays
+            self.onSelect = onSelect
+        }
+
+        func calendarView(_ calendarView: UICalendarView, decorationFor dateComponents: DateComponents) -> UICalendarView.Decoration? {
+            guard let key = CalendarDayKey(components: dateComponents), memoryDays.contains(key) else {
+                return nil
+            }
+            return .default(color: UIColor(BeanTheme.accent), size: .small)
+        }
+
+        func dateSelection(_ selection: UICalendarSelectionSingleDate, canSelectDate dateComponents: DateComponents?) -> Bool {
+            guard let dc = dateComponents, let date = calendar.date(from: dc) else { return false }
+            return calendar.startOfDay(for: date) <= calendar.startOfDay(for: today)
+        }
+
+        func dateSelection(_ selection: UICalendarSelectionSingleDate, didSelectDate dateComponents: DateComponents?) {
+            guard let dc = dateComponents, let date = calendar.date(from: dc) else { return }
+            onSelect(date)
+        }
     }
 }

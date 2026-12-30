@@ -76,7 +76,7 @@ struct OnboardingView: View {
                 }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Skip") { finish(connectNow: false) }
-                        .font(.subheadline)
+                        .font(BeanTheme.secondaryBody)
                         .foregroundStyle(BeanTheme.inkSecondary)
                 }
             }
@@ -115,7 +115,7 @@ struct OnboardingView: View {
                     withAnimation(.spring(response: 0.45, dampingFraction: 0.86)) { step += 1 }
                 } label: {
                     Text(step == 0 ? "Get started" : "Continue")
-                        .font(.headline)
+                        .font(BeanTheme.cardTitle)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 8)
                 }
@@ -128,7 +128,7 @@ struct OnboardingView: View {
                         dismiss()
                     } label: {
                         Text("Explore with sample data")
-                            .font(.subheadline.weight(.medium))
+                            .font(BeanTheme.secondaryBody.weight(.medium))
                             .foregroundStyle(BeanTheme.accent)
                     }
                     .buttonStyle(.plain)
@@ -140,7 +140,7 @@ struct OnboardingView: View {
                     finish(connectNow: true)
                 } label: {
                     Text("Begin capturing your day")
-                        .font(.headline)
+                        .font(BeanTheme.cardTitle)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 8)
                 }
@@ -172,20 +172,18 @@ struct OnboardingView: View {
             VStack(spacing: 12) {
                 Text("OPENBEAN")
                     .font(BeanTheme.sectionKicker)
-                    .tracking(2.4)
+                    .tracking(2.0)
                     .foregroundStyle(BeanTheme.accent)
 
                 Text("Your quiet second memory.")
-                    .font(.system(size: 32, weight: .bold))
-                    .tracking(-0.4)
+                    .beanPageTitle()
                     .foregroundStyle(BeanTheme.ink)
                     .multilineTextAlignment(.center)
 
                 Text("Clip on your recorder and live your day. Press once when something matters — drop it back in the case and your diary, moments, and to-dos write themselves.")
-                    .font(.body)
+                    .beanReadingStyle()
                     .foregroundStyle(BeanTheme.inkSecondary)
                     .multilineTextAlignment(.center)
-                    .lineSpacing(4)
                     .padding(.horizontal, 6)
             }
             .frame(maxWidth: .infinity)
@@ -203,7 +201,7 @@ struct OnboardingView: View {
     private func trustPill(icon: String, text: LocalizedStringKey) -> some View {
         HStack(spacing: 6) {
             Image(systemName: icon).font(.caption).foregroundStyle(BeanTheme.inkSecondary)
-            Text(text).font(.caption.weight(.medium)).foregroundStyle(BeanTheme.inkSecondary)
+            Text(text).font(BeanTheme.meta).foregroundStyle(BeanTheme.inkSecondary)
         }
         .padding(.horizontal, 12)
         .padding(.vertical, 7)
@@ -219,10 +217,10 @@ struct OnboardingView: View {
 
             VStack(alignment: .leading, spacing: 6) {
                 Text("Three effortless gestures")
-                    .font(.system(.title, weight: .bold))
+                    .beanPageTitle()
                     .foregroundStyle(BeanTheme.ink)
                 Text("Tap each step to see how your recorder works with OpenBean — no phone needed.")
-                    .font(.subheadline)
+                    .beanSecondaryStyle()
                     .foregroundStyle(BeanTheme.inkSecondary)
             }
 
@@ -253,7 +251,7 @@ struct OnboardingView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    private func gestureCard(index: Int, kicker: String, title: LocalizedStringKey, detail: LocalizedStringKey, tint: Color) -> some View {
+    private func gestureCard(index: Int, kicker: LocalizedStringKey, title: LocalizedStringKey, detail: LocalizedStringKey, tint: Color) -> some View {
         let selected = activeGesture == index
         return Button {
             hapticStep += 1
@@ -268,14 +266,13 @@ struct OnboardingView: View {
                     .padding(.top, 6)
                 VStack(alignment: .leading, spacing: 3) {
                     Text(kicker)
-                        .font(.caption2.weight(.semibold))
-                        .tracking(0.8)
+                        .beanKickerStyle()
                         .foregroundStyle(selected ? tint : BeanTheme.inkTertiary)
                     Text(title)
-                        .font(.headline)
+                        .font(BeanTheme.cardTitle)
                         .foregroundStyle(BeanTheme.ink)
                     Text(detail)
-                        .font(.subheadline)
+                        .beanSecondaryStyle()
                         .foregroundStyle(BeanTheme.inkSecondary)
                         .fixedSize(horizontal: false, vertical: true)
                 }
@@ -304,13 +301,12 @@ struct OnboardingView: View {
 
             VStack(spacing: 8) {
                 Text(device.isReady ? "Your bean is connected" : "Pair your recorder")
-                    .font(.system(.title, weight: .bold))
+                    .beanPageTitle()
                     .foregroundStyle(BeanTheme.ink)
                 Text("Take your bean out of its charging case and hold it near this iPhone. OpenBean connects directly over Bluetooth.")
-                    .font(.subheadline)
+                    .beanSecondaryStyle()
                     .foregroundStyle(BeanTheme.inkSecondary)
                     .multilineTextAlignment(.center)
-                    .lineSpacing(3)
             }
 
             EditorialCard(tint: device.isReady ? BeanTheme.sage : nil, padding: 18) {
@@ -318,8 +314,8 @@ struct OnboardingView: View {
                     HStack(spacing: 12) {
                         BeanHardwareGlyph(mode: device.isReady ? .wearing : (device.state == .searching ? .searching : .disconnected), size: 36)
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(device.deviceName).font(.headline).foregroundStyle(BeanTheme.ink)
-                            Text(connectStatusText).font(.subheadline).foregroundStyle(BeanTheme.inkSecondary)
+                            Text(device.deviceName).font(BeanTheme.cardTitle).foregroundStyle(BeanTheme.ink)
+                            Text(connectStatusText).beanSecondaryStyle().foregroundStyle(BeanTheme.inkSecondary)
                         }
                         Spacer()
                         if device.isReady {
@@ -342,7 +338,7 @@ struct OnboardingView: View {
                                 Label("FW \(info.firmware)", systemImage: "cpu")
                             }
                         }
-                        .font(.caption.monospacedDigit())
+                        .font(BeanTheme.meta)
                         .foregroundStyle(BeanTheme.inkSecondary)
                     }
 
@@ -352,7 +348,7 @@ struct OnboardingView: View {
                             model.connect()
                         } label: {
                             Label("Find my recorder", systemImage: "dot.radiowaves.left.and.right")
-                                .font(.subheadline.weight(.semibold))
+                                .font(BeanTheme.secondaryBody.weight(.semibold))
                                 .frame(maxWidth: .infinity)
                                 .padding(.vertical, 6)
                         }
@@ -362,7 +358,7 @@ struct OnboardingView: View {
             }
 
             Text("Don't have it on you right now? Tap Continue — you can connect anytime from the top of Today.")
-                .font(.caption)
+                .font(BeanTheme.meta)
                 .foregroundStyle(BeanTheme.inkTertiary)
                 .multilineTextAlignment(.center)
         }
@@ -385,12 +381,11 @@ struct OnboardingView: View {
         VStack(alignment: .leading, spacing: 20) {
             VStack(alignment: .leading, spacing: 8) {
                 Text("Where should your audio go?")
-                    .font(.system(.title, weight: .bold))
+                    .beanPageTitle()
                     .foregroundStyle(BeanTheme.ink)
                 Text("Once your bean syncs in its case, OpenBean turns voice into readable notes and a daily diary. You can change this anytime.")
-                    .font(.subheadline)
+                    .beanSecondaryStyle()
                     .foregroundStyle(BeanTheme.inkSecondary)
-                    .lineSpacing(3)
             }
             .padding(.top, 12)
 
@@ -422,9 +417,9 @@ struct OnboardingView: View {
                 VStack(alignment: .leading, spacing: 12) {
                     Toggle(isOn: $enableWebhook) {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("Also upload audio to my server").font(.subheadline.weight(.semibold)).foregroundStyle(BeanTheme.ink)
+                            Text("Also upload audio to my server").font(BeanTheme.secondaryBody.weight(.semibold)).foregroundStyle(BeanTheme.ink)
                             Text("Automatically send each synced recording + metadata to your own webhook.")
-                                .font(.caption).foregroundStyle(BeanTheme.inkSecondary)
+                                .font(BeanTheme.meta).foregroundStyle(BeanTheme.inkSecondary)
                         }
                     }
                     .tint(BeanTheme.accent)
@@ -443,9 +438,9 @@ struct OnboardingView: View {
 
                     Toggle(isOn: $deleteFromRecorder) {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("Auto-clear bean after sync").font(.subheadline.weight(.semibold)).foregroundStyle(BeanTheme.ink)
+                            Text("Auto-clear bean after sync").font(BeanTheme.secondaryBody.weight(.semibold)).foregroundStyle(BeanTheme.ink)
                             Text("Frees storage on the recorder once safely synced and processed.")
-                                .font(.caption).foregroundStyle(BeanTheme.inkSecondary)
+                                .font(BeanTheme.meta).foregroundStyle(BeanTheme.inkSecondary)
                         }
                     }
                     .tint(BeanTheme.accent)
@@ -454,7 +449,7 @@ struct OnboardingView: View {
 
             Label("Keep Bluetooth on and leave OpenBean open in the app switcher so iOS can wake it whenever the bean returns to its case.",
                   systemImage: "bell.badge")
-                .font(.caption)
+                .font(BeanTheme.meta)
                 .foregroundStyle(BeanTheme.inkSecondary)
                 .padding(.horizontal, 4)
         }
@@ -471,10 +466,10 @@ struct OnboardingView: View {
                     .frame(width: 28)
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(spacing: 8) {
-                        Text(title).font(.headline).foregroundStyle(BeanTheme.ink)
+                        Text(title).font(BeanTheme.cardTitle).foregroundStyle(BeanTheme.ink)
                         if let badge {
                             Text(badge)
-                                .font(.caption2.weight(.semibold))
+                                .font(BeanTheme.meta.weight(.semibold))
                                 .foregroundStyle(BeanTheme.accent)
                                 .padding(.horizontal, 7)
                                 .padding(.vertical, 2)
@@ -482,7 +477,7 @@ struct OnboardingView: View {
                         }
                     }
                     Text(detail)
-                        .font(.subheadline)
+                        .beanSecondaryStyle()
                         .foregroundStyle(BeanTheme.inkSecondary)
                         .multilineTextAlignment(.leading)
                 }
