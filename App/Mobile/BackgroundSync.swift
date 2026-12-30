@@ -108,6 +108,7 @@ final class BackgroundSync {
         case .active:
             logLaunchKind(firstForegroundAfter: Date().timeIntervalSince(launchedAt))
             Log.write("回到前台")
+            model.device.upgradeToForegroundConnectIfWaiting()
             send(.becameActive(work: work()))
         default:
             break
@@ -240,6 +241,7 @@ final class BackgroundSync {
         let fm = FileManager.default
         return m.library.recordings
             .filter { $0.downloaded && !$0.transcribed && !$0.isDictation && !$0.audioRemoved
+                && m.library.transcribing[$0.id] == nil
                 && fm.fileExists(atPath: m.library.audioURL($0.id).path) }
             .sorted { $0.start < $1.start }
             .map(\.id)

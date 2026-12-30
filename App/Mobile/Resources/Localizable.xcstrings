@@ -1022,6 +1022,16 @@
         }
       }
     },
+    "Bean #%@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "录音豆 #%@"
+          }
+        }
+      }
+    },
     "Bean %lld%%": {
       "localizations": {
         "zh-Hans": {
@@ -1112,12 +1122,32 @@
         }
       }
     },
+    "Bluetooth connection is paused so another device can use your bean.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "蓝牙连接已暂停，可将录音豆交给其他设备使用。"
+          }
+        }
+      }
+    },
     "Bluetooth is off": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "蓝牙已关闭"
+          }
+        }
+      }
+    },
+    "Bluetooth is paused so your Mac or another device can use this bean.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "蓝牙连接已暂停，可交给 Mac 或其他设备使用。"
           }
         }
       }
@@ -1602,6 +1632,26 @@
         }
       }
     },
+    "Connected · Ready": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已连接 · 就绪"
+          }
+        }
+      }
+    },
+    "Connected · Ready to capture": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已连接 · 随时可录"
+          }
+        }
+      }
+    },
     "Connected. Endpoint and key look ready.": {
       "localizations": {
         "zh-Hans": {
@@ -1658,6 +1708,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "连接日志"
+          }
+        }
+      }
+    },
+    "Connection paused": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已暂停连接"
           }
         }
       }
@@ -3682,6 +3742,16 @@
         }
       }
     },
+    "My beans": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我的录音豆"
+          }
+        }
+      }
+    },
     "My to-dos": {
       "localizations": {
         "zh-Hans": {
@@ -3708,6 +3778,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "人名、产品名、行话。OpenBean 不用大模型，把转写里同音写错的词改成这里的写法；长篇转写里只有三个字以上的词条按读音纠正。总被听错的词，把它听成的写法加上，例如 Claude Code 听成「cloud code」。写摘要时也会用到这份词表。"
+          }
+        }
+      }
+    },
+    "Nearby beans": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "附近的录音豆"
           }
         }
       }
@@ -3768,6 +3848,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "还没有整理用的模型，请在设置里选一个。"
+          }
+        }
+      }
+    },
+    "No nearby beans found. Take a bean out of its case or press the case button.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "附近未发现录音豆。请将录音豆取出或轻按充电盒按键。"
           }
         }
       }
@@ -4472,12 +4562,52 @@
         }
       }
     },
+    "Pause bean connection (hand off to another device)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂停连接录音豆（交给其他设备使用）"
+          }
+        }
+      }
+    },
+    "Pause connection": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂停连接"
+          }
+        }
+      }
+    },
+    "Paused": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已暂停"
+          }
+        }
+      }
+    },
     "Paused for voice typing": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "让给语音输入，稍后继续"
+          }
+        }
+      }
+    },
+    "Paused so another device can connect.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已暂停，可交给其他设备使用。"
           }
         }
       }
@@ -5262,6 +5392,16 @@
         }
       }
     },
+    "Rename bean": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重命名录音豆"
+          }
+        }
+      }
+    },
     "Rename recording": {
       "localizations": {
         "zh-Hans": {
@@ -5318,6 +5458,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在充电盒中休息"
+          }
+        }
+      }
+    },
+    "Resume": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢复"
+          }
+        }
+      }
+    },
+    "Resume bean connection": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢复连接录音豆"
+          }
+        }
+      }
+    },
+    "Resume connection": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢复连接"
           }
         }
       }
@@ -5418,6 +5588,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "已保存。已有的转写正在后台更新。"
+          }
+        }
+      }
+    },
+    "Scan again": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新搜索"
+          }
+        }
+      }
+    },
+    "Scan nearby": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "扫描附近"
+          }
+        }
+      }
+    },
+    "Scanning nearby…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在扫描附近…"
           }
         }
       }
@@ -6028,6 +6228,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "摘要"
+          }
+        }
+      }
+    },
+    "Switch bean": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切换录音豆"
+          }
+        }
+      }
+    },
+    "Switch bean…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切换录音豆…"
+          }
+        }
+      }
+    },
+    "Switch to %@ to download this recording.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请切换到「%@」后再下载这条录音。"
           }
         }
       }
@@ -8208,6 +8438,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "这个服务"
+          }
+        }
+      }
+    },
+    "your selected bean. Use Switch bean if you want to connect to another nearby recorder.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前选中的录音豆。如需连接附近另一颗录音豆，请点击「切换录音豆」。"
           }
         }
       }

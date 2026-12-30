@@ -89,7 +89,7 @@ struct OnboardingView: View {
     private func page<C: View>(@ViewBuilder _ content: () -> C) -> some View {
         ScrollView {
             content()
-                .frame(maxWidth: .infinity, alignment: .leading)
+                .frame(maxWidth: .infinity, alignment: .center)
                 .padding(.horizontal, 24)
                 .padding(.top, 8)
                 .padding(.bottom, 120)
@@ -166,6 +166,7 @@ struct OnboardingView: View {
     private var welcomePage: some View {
         VStack(spacing: 26) {
             BeanPhysicalStage(stage: .hero)
+                .frame(maxWidth: .infinity)
                 .padding(.top, 20)
 
             VStack(spacing: 12) {
@@ -187,6 +188,7 @@ struct OnboardingView: View {
                     .lineSpacing(4)
                     .padding(.horizontal, 6)
             }
+            .frame(maxWidth: .infinity)
 
             // Quiet trust strip
             HStack(spacing: 18) {
@@ -195,6 +197,7 @@ struct OnboardingView: View {
             }
             .padding(.top, 6)
         }
+        .frame(maxWidth: .infinity)
     }
 
     private func trustPill(icon: String, text: LocalizedStringKey) -> some View {
@@ -247,6 +250,7 @@ struct OnboardingView: View {
                 )
             }
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private func gestureCard(index: Int, kicker: String, title: LocalizedStringKey, detail: LocalizedStringKey, tint: Color) -> some View {
@@ -296,6 +300,7 @@ struct OnboardingView: View {
         let device = model.device
         return VStack(spacing: 22) {
             BeanPhysicalStage(stage: device.isReady ? .wear : .hero)
+                .frame(maxWidth: .infinity)
 
             VStack(spacing: 8) {
                 Text(device.isReady ? "Your bean is connected" : "Pair your recorder")
@@ -361,6 +366,7 @@ struct OnboardingView: View {
                 .foregroundStyle(BeanTheme.inkTertiary)
                 .multilineTextAlignment(.center)
         }
+        .frame(maxWidth: .infinity)
     }
 
     private var connectStatusText: String {
@@ -452,6 +458,7 @@ struct OnboardingView: View {
                 .foregroundStyle(BeanTheme.inkSecondary)
                 .padding(.horizontal, 4)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private func choiceCard(selected: Bool, icon: String, badge: String?, title: LocalizedStringKey,

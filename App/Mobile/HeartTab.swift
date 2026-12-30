@@ -325,8 +325,16 @@ struct HeartDayView: View {
         }
     }
 
+    private var isWifiSyncing: Bool {
+        if library.wifiRunning { return true }
+        if case .wifi = library.sync { return true }
+        return false
+    }
+
     private var toolbarDotColor: Color {
         if device.bindingRequired { return BeanTheme.ochre }
+        if isWifiSyncing { return BeanTheme.accent }
+        if device.connectionPaused { return BeanTheme.inkTertiary }
         if !device.isReady { return BeanTheme.inkTertiary }
         if device.isRecording { return BeanTheme.signal }
         if device.isInCase == true { return BeanTheme.slate }
@@ -335,6 +343,10 @@ struct HeartDayView: View {
 
     private var toolbarBeanLabel: String {
         if device.bindingRequired { return String(localized: "Key needed") }
+        if isWifiSyncing {
+            return library.wifiProgress.map { "Wi‑Fi \($0.percent)%" } ?? "Wi‑Fi"
+        }
+        if device.connectionPaused { return String(localized: "Paused") }
         if !device.isReady { return String(localized: "Bean") }
         if let b = device.battery ?? device.info?.micBattery { return "\(b)%" }
         return String(localized: "Connected")

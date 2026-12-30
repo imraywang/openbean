@@ -389,6 +389,22 @@ struct MenuBarPopoverView: View {
                 .help("Settings (⌘,)")
 
                 Button {
+                    if device.connectionPaused {
+                        device.resumeConnection()
+                    } else {
+                        device.pauseConnection()
+                    }
+                } label: {
+                    Image(systemName: device.connectionPaused ? "play.fill" : "pause.fill")
+                        .foregroundStyle(device.connectionPaused ? MacBeanTheme.accent : MacBeanTheme.ink)
+                        .frame(width: 18, height: 18)
+                }
+                .buttonStyle(.glass)
+                .macPointerCursor()
+                .disabled(!device.connectionPaused && device.activity == .syncing)
+                .help(device.connectionPaused ? "Resume bean connection" : "Pause bean connection (hand off to another device)")
+
+                Button {
                     NSApp.terminate(nil)
                 } label: {
                     Image(systemName: "power")
@@ -405,6 +421,7 @@ struct MenuBarPopoverView: View {
 
     private var statusLabel: String {
         if device.bindingRequired { return String(localized: "Binding needed") }
+        if device.connectionPaused { return String(localized: "Paused") }
         if isRecording { return String(localized: "Recording") }
         if isDictating { return String(localized: "Voice typing") }
         switch device.state {
@@ -420,6 +437,7 @@ struct MenuBarPopoverView: View {
 
     private var statusTint: Color {
         if device.bindingRequired { return MacBeanTheme.ochre }
+        if device.connectionPaused { return MacBeanTheme.inkTertiary }
         if isRecording { return MacBeanTheme.signal }
         if isDictating { return MacBeanTheme.accent }
         switch device.state {

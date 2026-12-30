@@ -139,6 +139,10 @@ struct BottomAccessoryBar: View {
                     Text("\(Int(f * 100))%")
                         .font(.caption.monospacedDigit().weight(.semibold))
                         .foregroundStyle(BeanTheme.slate)
+                } else if let p = library.wifiProgress, !isInline {
+                    Text("\(p.percent)%")
+                        .font(.caption.monospacedDigit().weight(.semibold))
+                        .foregroundStyle(BeanTheme.accent)
                 }
             }
             .contentShape(Rectangle())
@@ -147,6 +151,9 @@ struct BottomAccessoryBar: View {
     }
 
     private var inlineSyncLabel: String {
+        if let p = library.wifiProgress {
+            return String(localized: "Wi‑Fi \(p.index + 1)/\(p.count) · \(p.percent)%")
+        }
         if case let .downloading(_, done, total, f, _) = library.sync {
             return String(localized: "Syncing \(done + 1)/\(total) · \(Int(f * 100))%")
         }

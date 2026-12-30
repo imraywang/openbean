@@ -89,7 +89,183 @@ final class DeviceController {
     private var loggedLevels: (recorder: Int?, chargingCase: Int?) = (nil, nil)
     private var loggedCharging: (recorder: Bool, chargingCase: Bool)?
 
+    private static let pausedKey = "connectionPaused"
+    private(set) var connectionPaused: Bool = Flavor.defaults.bool(forKey: "connectionPaused")
     private let lastDeviceFile = AppPaths.support.appendingPathComponent("last-device.txt")
+    private let beansFile = AppPaths.support.appendingPathComponent("beans.json")
+    private(set) var knownBeans: [KnownBean] = []
+    private(set) var activeSerial: String?
+    private(set) var activePeripheralID: UUID?
+    private(set) var nearbyBeans: [NearbyBean] = []
+    private(set) var scanningNearby = false
+    @ObservationIgnored private var lastLoggedInfoHex = ""
+
+    init() {
+        if let d = try? Data(contentsOf: beansFile),
+           let list = try? JSONDecoder().decode([KnownBean].self, from: d) {
+            knownBeans = list.sorted { $0.lastSeen > $1.lastSeen }
+        }
+        if let saved = (try? String(contentsOf: lastDeviceFile, encoding: .utf8))?
+            .trimmingCharacters(in: .whitespacesAndNewlines),
+           let uuid = UUID(uuidString: saved) {
+            activePeripheralID = uuid
+            if let match = knownBeans.first(where: { $0.peripheralID == uuid.uuidString }) {
+                activeSerial = match.serial
+                if knownBeans.count >= 2 || (match.customName?.isEmpty == false) {
+                    deviceName = match.displayName
+                }
+            }
+        }
+    }
+
+    var activeBean: KnownBean? {
+        knownBean(serial: info?.serial.isEmpty == false ? info?.serial : activeSerial)
+    }
+
+    func knownBean(serial: String?) -> KnownBean? {
+        guard let serial = serial?.lowercased(), !serial.isEmpty else { return nil }
+        return knownBeans.first { $0.serial == serial }
+    }
+
+    /// Short origin badge shown on recordings only when the user has 2+ paired beans.
+    func beanBadge(for serial: String?) -> String? {
+        guard knownBeans.count >= 2, let serial = serial?.lowercased(), !serial.isEmpty else { return nil }
+        return knownBean(serial: serial)?.compactBadge ?? "#\(String(serial.suffix(4)).uppercased())"
+    }
+
+    private func saveKnownBeans() {
+        do {
+            try FileManager.default.createDirectory(at: beansFile.deletingLastPathComponent(), withIntermediateDirectories: true)
+            let d = try JSONEncoder().encode(knownBeans)
+            try d.write(to: beansFile, options: .atomic)
+        } catch {
+            Log.write("保存录音豆列表失败：\(error)")
+        }
+    }
+
+    private func registerConnectedBean(_ i: DeviceInfo, peripheralID: UUID?) {
+        let sn = i.serial.lowercased()
+        guard !sn.isEmpty else { return }
+        if let idx = knownBeans.firstIndex(where: { $0.serial == sn }) {
+            if let pid = peripheralID { knownBeans[idx].peripheralID = pid.uuidString }
+            if let c = i.deviceColor { knownBeans[idx].colorRaw = c.rawValue }
+            if i.totalKB > 0 { knownBeans[idx].totalKB = i.totalKB }
+            if !i.firmware.isEmpty { knownBeans[idx].firmware = i.firmware }
+            knownBeans[idx].lastSeen = Date()
+        } else {
+            knownBeans.append(KnownBean(
+                serial: sn,
+                peripheralID: peripheralID?.uuidString,
+                customName: nil,
+                colorRaw: i.deviceColor?.rawValue,
+                totalKB: i.totalKB > 0 ? i.totalKB : nil,
+                firmware: i.firmware.isEmpty ? nil : i.firmware,
+                lastSeen: Date()
+            ))
+        }
+        knownBeans.sort { $0.lastSeen > $1.lastSeen }
+        activeSerial = sn
+        if let bean = knownBean(serial: sn) {
+            if knownBeans.count >= 2 || (bean.customName?.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty == false) {
+                deviceName = bean.displayName
+            } else {
+                deviceName = Self.cleanDisplayName(nil)
+            }
+        }
+        saveKnownBeans()
+    }
+
+    func renameBean(serial: String, to name: String) {
+        let sn = serial.lowercased()
+        guard let idx = knownBeans.firstIndex(where: { $0.serial == sn }) else { return }
+        let trimmed = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        knownBeans[idx].customName = trimmed.isEmpty ? nil : trimmed
+        if activeSerial == sn {
+            let bean = knownBeans[idx]
+            deviceName = (knownBeans.count >= 2 || bean.customName != nil) ? bean.displayName : Self.cleanDisplayName(nil)
+        }
+        saveKnownBeans()
+    }
+
+    private func logRawDeviceInfo(_ i: DeviceInfo) {
+        guard !i.rawHex.isEmpty, i.rawHex != lastLoggedInfoHex else { return }
+        lastLoggedInfoHex = i.rawHex
+        Log.write("01/01 raw=\(i.rawHex) connectStatus=\(i.connectStatus) micBat=\(i.micBattery ?? -1) micChg=\(i.rawChargingByte) caseBat=\(i.caseBattery ?? -1) caseChg=\(i.caseCharging ? 1 : 0) sn=\(i.serial) totalKB=\(i.totalKB)")
+    }
+
+    func scanNearbyBeans(seconds: Double = 4) async {
+        guard !scanningNearby else { return }
+        scanningNearby = true
+        defer { scanningNearby = false }
+        try? await link.waitPoweredOn()
+        let found = await link.scan(seconds: seconds, services: nil)
+        nearbyBeans = found.filter(\.serviceMatch).map { d in
+            let known = knownBeans.first { $0.peripheralID == d.peripheral.identifier.uuidString }
+            return NearbyBean(
+                id: d.peripheral.identifier,
+                advertisedName: Self.cleanDisplayName(d.name),
+                rssi: d.rssi,
+                color: d.color,
+                mac: d.mac,
+                bound: d.bound,
+                known: known
+            )
+        }
+    }
+
+    func switchToKnownBean(_ bean: KnownBean) {
+        guard let idStr = bean.peripheralID, let uuid = UUID(uuidString: idStr) else { return }
+        switchToBean(peripheralID: uuid)
+    }
+
+    func switchToBean(peripheralID: UUID) {
+        Log.write("切换目标录音豆 → \(peripheralID.uuidString)")
+        try? peripheralID.uuidString.write(to: lastDeviceFile, atomically: true, encoding: .utf8)
+        if connectionPaused {
+            connectionPaused = false
+            Flavor.defaults.set(false, forKey: Self.pausedKey)
+        }
+        intentionalDropUntil = Date().addingTimeInterval(3)
+        poller?.cancel()
+        poller = nil
+        loop?.cancel()
+        loop = nil
+        session = nil
+        info = nil
+        battery = nil
+        caseBattery = nil
+        isInCase = nil
+        caseCharging = nil
+        isRecording = false
+        recordingStartedAt = nil
+        activeRecordingFileId = nil
+        activity = .idle
+        problem = nil
+        bindingRequired = false
+        lastLoggedInfoHex = ""
+        activePeripheralID = peripheralID
+        if let match = knownBeans.first(where: { $0.peripheralID == peripheralID.uuidString }) {
+            activeSerial = match.serial
+            deviceName = match.displayName
+        } else {
+            activeSerial = nil
+            deviceName = Self.cleanDisplayName(nil)
+        }
+        #if os(iOS)
+        awaitingInfiniteDirect = false
+        attempt = 0
+        link.cancelConnect()
+        #else
+        link.dropConnection()
+        #endif
+        link.disconnect()
+        state = .connecting
+        loop = Task {
+            try? await Task.sleep(nanoseconds: 350_000_000)
+            guard !Task.isCancelled, !connectionPaused, !holdReconnect else { return }
+            await connectLoop()
+        }
+    }
 
     #if DEMO || DEBUG || os(iOS)
     var isReady: Bool { state == .ready && (session != nil || Flavor.isFake || relinking) }
@@ -99,7 +275,6 @@ final class DeviceController {
     #endif
 
     func start() {
-        guard loop == nil else { return }
         link.sync {
             link.onDisconnect = { [weak self] in
                 Task { @MainActor in self?.lostConnection() }
@@ -108,7 +283,80 @@ final class DeviceController {
             link.logHandler = { Log.write("BLE：\($0)") }
             #endif
         }
+        if connectionPaused {
+            state = .idle
+            Log.write("蓝牙连接已暂停，跳过自动连接")
+            return
+        }
+        guard loop == nil else { return }
         loop = Task { await connectLoop() }
+    }
+
+    /// 暂停蓝牙连接并停止自动重连，方便把录音豆交给另一台设备使用（本地录音库、转写、MCP 等照常可用）
+    func pauseConnection() {
+        guard !connectionPaused else { return }
+        connectionPaused = true
+        Flavor.defaults.set(true, forKey: Self.pausedKey)
+        Log.write("用户暂停蓝牙连接（可交给其他设备使用）")
+        intentionalDropUntil = Date().addingTimeInterval(3)
+        poller?.cancel()
+        poller = nil
+        loop?.cancel()
+        loop = nil
+        session = nil
+        isRecording = false
+        recordingStartedAt = nil
+        activeRecordingFileId = nil
+        activity = .idle
+        problem = nil
+        state = .idle
+        #if os(iOS)
+        link.cancelConnect()
+        #endif
+        link.disconnect()
+    }
+
+    /// 恢复蓝牙连接与自动重连
+    func resumeConnection() {
+        guard connectionPaused else { return }
+        connectionPaused = false
+        Flavor.defaults.set(false, forKey: Self.pausedKey)
+        Log.write("用户恢复蓝牙连接")
+        link.sync {
+            link.onDisconnect = { [weak self] in
+                Task { @MainActor in self?.lostConnection() }
+            }
+            #if os(iOS)
+            link.logHandler = { Log.write("BLE：\($0)") }
+            #endif
+        }
+        problem = nil
+        state = .searching
+        loop?.cancel()
+        loop = Task { await connectLoop() }
+    }
+
+    /// 主动重新搜索并连接（清掉可能卡死的挂起连接，从第 0 次前台策略重新开始）
+    func reconnectNow() {
+        guard !connectionPaused, !holdReconnect, !isReady else { return }
+        Log.write("主动重新搜索并连接录音豆")
+        loop?.cancel()
+        loop = nil
+        #if os(iOS)
+        awaitingInfiniteDirect = false
+        attempt = 0
+        link.cancelConnect()
+        #else
+        link.dropConnection()
+        #endif
+        problem = nil
+        state = .searching
+        loop = Task {
+            // 给 CoreBluetooth 一点时间处理 cancelPeripheralConnection，避免残留 .connecting 状态
+            try? await Task.sleep(nanoseconds: 300_000_000)
+            guard !Task.isCancelled, !connectionPaused, !holdReconnect else { return }
+            await connectLoop()
+        }
     }
 
     /// 忘掉这台设备：下次重新扫描
@@ -125,6 +373,17 @@ final class DeviceController {
     }
 
     private func lostConnection() {
+        if connectionPaused {
+            session = nil
+            isRecording = false
+            recordingStartedAt = nil
+            activeRecordingFileId = nil
+            activity = .idle
+            state = .idle
+            loop?.cancel()
+            loop = nil
+            return
+        }
         if let until = intentionalDropUntil, Date() < until {
             // 旁听结束后我们自己断的：不算掉线，重连由 relinkToStopStream 自己做
             intentionalDropUntil = nil
@@ -140,7 +399,7 @@ final class DeviceController {
         }
         Log.write(holdReconnect ? "连接断开（Wi‑Fi 传输中，先不重连）" : "连接断开，准备重连")
         let hadSession = (session != nil)
-        let wasOutOfCase = (isInCase == false)
+        let wasOutOfCase = (isInCase == false) && ((battery ?? 0) < 100 || isRecording)
         if hadSession {
             lastSeenAt = Date()
             Log.write("battery event=disconnect recorder=\(Self.field(battery))")
@@ -173,7 +432,7 @@ final class DeviceController {
     func resumeReconnect() {
         guard holdReconnect else { return }
         holdReconnect = false
-        guard session == nil, loop == nil else { return }
+        guard !connectionPaused, session == nil, loop == nil else { return }
         Log.write("Wi‑Fi 传输结束，重连蓝牙")
         loop = Task { await connectLoop() }
     }
@@ -213,6 +472,15 @@ final class DeviceController {
     #if os(iOS)
     /// 这一轮连接循环里第几次尝试（决定 iOS 的直连限不限时，见 ConnectPlan）
     @ObservationIgnored private var attempt = 0
+    /// 当前正在跑后台无限期直连（timeout == nil）：App 切回前台时应打断并改为前台直连+扫描
+    @ObservationIgnored private var awaitingInfiniteDirect = false
+
+    /// App 回到前台时调用：如果冷启动或后台阶段挂着无限期直连且仍未连上，立刻切回前台限时直连（超时自动降级全扫描）
+    func upgradeToForegroundConnectIfWaiting() {
+        guard awaitingInfiniteDirect, !isReady, !connectionPaused, !holdReconnect else { return }
+        Log.write("回到前台：打断后台无限期直连，改为前台直连与扫描")
+        reconnectNow()
+    }
 
     /// iOS 版的连接：按 ConnectPlan 来。认识的设备挂一个（后台、或前台第一次之后）不超时的 connect，辅助扫描只扫录音豆的服务；
     /// 系统恢复时交还的设备优先。返回连上的设备名（扫描新连上时）
@@ -227,9 +495,12 @@ final class DeviceController {
              + "\(background ? "后台" : "前台")，第 \(attempt + 1) 次）：\(plan)")
         if case let .direct(timeout, scanAssist, fallbackScan) = plan, let p = target {
             if !quiet { state = timeout == nil ? .searching : .connecting }
+            activePeripheralID = p.identifier
             let t0 = Date()
+            awaitingInfiniteDirect = (timeout == nil)
+            defer { awaitingInfiniteDirect = false }
             do {
-                try await link.connect(p, timeout: timeout, scanAssist: scanAssist, scanServices: [UUIDs.service])
+                try await link.connect(p, timeout: timeout, scanAssist: scanAssist, scanServices: background ? [UUIDs.service] : nil)
                 Log.write(String(format: "直连成功，用了 %.1f 秒", Date().timeIntervalSince(t0)))
             } catch {
                 guard fallbackScan else { throw error }
@@ -244,11 +515,22 @@ final class DeviceController {
             if case let .scan(s, only) = plan { seconds = s; servicesOnly = only } else { seconds = 6; servicesOnly = background }
             step("扫描 \(Int(seconds)) 秒\(servicesOnly ? "（只扫录音豆的服务）" : "")")
             let found = await link.scan(seconds: seconds, services: servicesOnly ? [UUIDs.service] : nil)
+            let matches = found.filter(\.serviceMatch)
             step("扫描到 \(found.count) 个：" + found.map { "\($0.name.isEmpty ? "?" : $0.name) rssi=\($0.rssi) 服务\($0.serviceMatch ? "匹配" : "不匹配")\($0.bound.map { $0 ? " 已绑定" : " 未绑定" } ?? "")" }.joined(separator: "；"))
-            guard let d = found.first(where: \.serviceMatch) else {
+            let chosen: Discovered?
+            if let saved, let exact = matches.first(where: { $0.peripheral.identifier == saved }) {
+                chosen = exact
+            } else if saved != nil, knownBeans.count >= 2, !matches.isEmpty {
+                step("已锁定目标录音豆，跳过附近其他 \(matches.count) 颗：" + matches.map(\.peripheral.identifier.uuidString).joined(separator: "，"))
+                throw LinkError.missing(String(localized: "your selected bean. Use Switch bean if you want to connect to another nearby recorder."))
+            } else {
+                chosen = matches.first
+            }
+            guard let d = chosen else {
                 throw LinkError.missing(String(localized: "recorder. Take it out of the case or press the case button to wake it."))
             }
             if !quiet { state = .connecting }
+            activePeripheralID = d.peripheral.identifier
             step("连接 \(d.name)（\(d.peripheral.identifier.uuidString)）")
             try await link.connect(d.peripheral)
             step("GATT 连上，通知已打开")
@@ -266,11 +548,12 @@ final class DeviceController {
         #else
         if !quiet { state = .searching }
         step("开始（上次的设备：\((try? String(contentsOf: lastDeviceFile, encoding: .utf8))?.trimmingCharacters(in: .whitespacesAndNewlines) ?? "无")）")
-        var target = (try? String(contentsOf: lastDeviceFile, encoding: .utf8))
+        let savedMac = (try? String(contentsOf: lastDeviceFile, encoding: .utf8))
             .flatMap { UUID(uuidString: $0.trimmingCharacters(in: .whitespacesAndNewlines)) }
-            .flatMap { link.retrieve($0) }
+        var target = savedMac.flatMap { link.retrieve($0) }
         if let p = target {
             if !quiet { state = .connecting }
+            activePeripheralID = p.identifier
             Log.write("按上次的设备直连")
             let t0 = Date()
             do {
@@ -284,11 +567,22 @@ final class DeviceController {
         if target == nil {
             step("扫描 6 秒")
             let found = await link.scan(seconds: 6)
+            let matches = found.filter(\.serviceMatch)
             step("扫描到 \(found.count) 个：" + found.map { "\($0.name.isEmpty ? "?" : $0.name) rssi=\($0.rssi) 服务\($0.serviceMatch ? "匹配" : "不匹配")\($0.bound.map { $0 ? " 已绑定" : " 未绑定" } ?? "")" }.joined(separator: "；"))
-            guard let d = found.first(where: \.serviceMatch) else {
+            let chosen: Discovered?
+            if let savedMac, let exact = matches.first(where: { $0.peripheral.identifier == savedMac }) {
+                chosen = exact
+            } else if savedMac != nil, knownBeans.count >= 2, !matches.isEmpty {
+                step("已锁定目标录音豆，跳过附近其他 \(matches.count) 颗：" + matches.map(\.peripheral.identifier.uuidString).joined(separator: "，"))
+                throw LinkError.missing(String(localized: "your selected bean. Use Switch bean if you want to connect to another nearby recorder."))
+            } else {
+                chosen = matches.first
+            }
+            guard let d = chosen else {
                 throw LinkError.missing(String(localized: "recorder. Take it out of the case or press the case button to wake it."))
             }
             if !quiet { state = .connecting }
+            activePeripheralID = d.peripheral.identifier
             step("连接 \(d.name)（\(d.peripheral.identifier.uuidString)）")
             try await link.connect(d.peripheral)
             step("GATT 连上，通知已打开")
@@ -303,6 +597,8 @@ final class DeviceController {
         step(info.map { "设备信息：固件 \($0.firmware) 电量 \(Self.field($0.micBattery)) 在录音 \(Self.field($0.recording))" } ?? "设备信息：没读到")
         applyInfo(info)
         if let i = info {
+            logRawDeviceInfo(i)
+            registerConnectedBean(i, peripheralID: activePeripheralID)
             loggedLevels = (i.micBattery, i.caseBattery)
             loggedCharging = (i.micCharging, i.caseCharging)
             Log.write("battery event=connect recorder=\(Self.field(i.micBattery)) case=\(Self.field(i.caseBattery)) "
@@ -511,6 +807,8 @@ final class DeviceController {
                 consecutiveInfoFailures = 0
                 let wasRecording = isRecording
                 info = i
+                logRawDeviceInfo(i)
+                registerConnectedBean(i, peripheralID: activePeripheralID)
                 applyInfo(i)
                 if let rec = i.recording, wasRecording && !rec {
                     Log.write("轮询发现录音已结束，触发文件列表刷新")

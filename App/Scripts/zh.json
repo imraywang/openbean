@@ -352,6 +352,8 @@
   "Connected and ready": "已连接，就绪",
   "Connected to %@": "已连接 %@",
   "Connected · %@": "已连接 · %@",
+  "Connected · Ready": "已连接 · 就绪",
+  "Connected · Ready to capture": "已连接 · 随时可录",
   "Connected · syncing": "已连接 · 正在同步",
   "Connected · voice typing": "已连接 · 正在语音输入",
   "Connected, but the API key was rejected": "已连上，但 API Key 被拒绝",

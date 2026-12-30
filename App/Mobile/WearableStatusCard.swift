@@ -31,10 +31,11 @@ struct WearableStatusCard: View {
 
     private var glyphMode: BeanHardwareGlyph.Mode {
         if device.bindingRequired { return .attention }
+        if isActivelySyncing { return .syncing }
+        if device.connectionPaused { return .disconnected }
         if !started || device.state == .idle { return .disconnected }
         if !device.isReady { return .searching }
         if device.isRecording { return .recording }
-        if isActivelySyncing { return .syncing }
         if device.isInCase == true { return .inCase }
         return .wearing
     }
@@ -119,6 +120,10 @@ struct WearableStatusCard: View {
             Text(uploads.isRunning ? "Uploading audio" : "Processing recordings")
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(BeanTheme.ink)
+        } else if device.connectionPaused {
+            Text("Connection paused")
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(BeanTheme.ink)
         } else if !started || device.state == .idle {
             Text("Connect your recorder")
                 .font(.subheadline.weight(.semibold))
@@ -132,7 +137,7 @@ struct WearableStatusCard: View {
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(BeanTheme.ink)
         } else {
-            Text("Wearing · Ready")
+            Text("Connected · Ready")
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(BeanTheme.ink)
         }
@@ -161,6 +166,9 @@ struct WearableStatusCard: View {
         if let p = library.transcribing.values.first {
             let mode = model.settings.transcriptionEngine == .cloudAPI ? String(localized: "Cloud") : String(localized: "On-device")
             return String(localized: "\(mode) transcription · \(Int(p * 100))%")
+        }
+        if device.connectionPaused {
+            return String(localized: "Paused so another device can connect.")
         }
         if !started || device.state == .idle {
             return String(localized: "Take it out of its case to start 24/7 capture.")
@@ -202,6 +210,14 @@ struct WearableStatusCard: View {
         } else if isActivelySyncing || uploads.isRunning || !library.transcribing.isEmpty {
             ProgressView()
                 .controlSize(.small)
+        } else if device.connectionPaused {
+            Button("Resume") {
+                hapticCount += 1
+                device.resumeConnection()
+            }
+            .buttonStyle(.glassProminent)
+            .tint(BeanTheme.accent)
+            .controlSize(.small)
         } else if !started || device.state == .idle {
             Button("Connect") {
                 hapticCount += 1
@@ -267,6 +283,12 @@ struct WearableStatusCard: View {
                         .controlSize(.mini)
                     }
                 }
+            }
+        } else if case .wifi = library.sync {
+            if let p = library.wifiProgress {
+                ProgressView(value: Double(p.percent) / 100.0).tint(BeanTheme.accent)
+            } else {
+                ProgressView().tint(BeanTheme.accent)
             }
         } else if let p = uploads.progress.values.first {
             ProgressView(value: p).tint(BeanTheme.teal)

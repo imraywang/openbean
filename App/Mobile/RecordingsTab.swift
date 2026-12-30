@@ -509,6 +509,15 @@ struct RecordingRow: View {
                     Text(verbatim: "·")
                     Image(systemName: "waveform.slash").imageScale(.small)
                 }
+                if let badge = library.device.beanBadge(for: recording.deviceSerial) {
+                    Text(verbatim: "·")
+                    Text(badge)
+                        .font(.caption2.weight(.medium))
+                        .foregroundStyle(BeanTheme.inkSecondary)
+                        .padding(.horizontal, 6)
+                        .padding(.vertical, 1.5)
+                        .background(BeanTheme.well, in: Capsule())
+                }
             }
             .font(.caption.monospacedDigit())
             .foregroundStyle(BeanTheme.inkTertiary)

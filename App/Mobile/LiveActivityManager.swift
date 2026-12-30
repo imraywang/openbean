@@ -90,11 +90,17 @@ final class LiveActivityManager {
             )
         }
         if m.library.wifiRunning {
+            let wp = m.library.wifiProgress
+            let detail: String = {
+                if case let .wifi(msg) = m.library.sync { return msg }
+                return String(localized: "Fast syncing over Wi‑Fi…")
+            }()
             return .init(
                 phase: .syncing,
                 startedAt: Date(),
-                progress: 0.4,
-                detail: String(localized: "Fast syncing over Wi‑Fi…")
+                progress: wp.map { Double($0.percent) / 100.0 } ?? 0.15,
+                detail: detail,
+                pendingCount: wp.map { max(0, $0.count - $0.index) } ?? 0
             )
         }
         if m.library.uploads.isRunning {

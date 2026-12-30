@@ -210,7 +210,11 @@ final class MobileModel {
             device.demoApply(state: .ready, info: DemoData.info(battery: 76, charging: false, caseBattery: 88, recording: false), activity: .idle)
             return
         }
-        device.start()
+        if device.connectionPaused {
+            device.resumeConnection()
+        } else {
+            device.start()
+        }
         if settings.transcriptionEngine == .onDevice {
             downloadSpeechModelIfNeeded()
         }

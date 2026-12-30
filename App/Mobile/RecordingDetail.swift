@@ -153,6 +153,9 @@ struct RecordingDetail: View {
                     .font(.subheadline).foregroundStyle(.secondary)
                 FlowLayout(spacing: 6) {
                     SourceBadge(source: r.recordingSource)
+                    if let badge = library.device.beanBadge(for: r.deviceSerial) {
+                        Chip(text: Text(badge), icon: "mic")
+                    }
                     StatusBadge(library: library, recording: r, heart: heart)
                     UploadBadge(uploads: library.uploads, id: r.id)
                     if r.audioRemoved { Chip(text: Text("Transcript only"), icon: "waveform.slash") }
@@ -175,11 +178,18 @@ struct RecordingDetail: View {
                 .font(.callout).foregroundStyle(.secondary)
             }
             if !r.downloaded {
-                Label(DeviceWord.pick(heart, "This recording is still on your Heart bean.", "This recording is still on your recorder."),
-                      systemImage: "arrow.down.circle")
+                let belongs = library.belongsToActiveDevice(r)
+                let badge = library.device.beanBadge(for: r.deviceSerial)
+                Label(
+                    belongs
+                        ? (heart ? String(localized: "This recording is still on your Heart bean.")
+                                 : String(localized: "This recording is still on your recorder."))
+                        : String(localized: "Switch to \(badge ?? String(localized: "its recorder")) to download this recording."),
+                    systemImage: "arrow.down.circle"
+                )
                     .foregroundStyle(.secondary)
                 Button("Download over Bluetooth") { Task { await library.syncAll(ids: [r.id]) } }
-                    .disabled(Flavor.isFake || !library.recorderIdle)
+                    .disabled(Flavor.isFake || !library.recorderIdle || !belongs)
                 Text("About \(SyncStatusText.minutes(library.downloadSeconds(r))) over Bluetooth.")
                     .font(.caption).foregroundStyle(.secondary)
             }

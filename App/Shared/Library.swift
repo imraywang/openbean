@@ -31,6 +31,8 @@ struct Recording: Codable, Identifiable, Hashable {
     var audioDeletedAt: Date?
     /// 「认出我的声音」扫过这条没有、结果如何（没开过这个功能的录音没有）
     var speakerScan: SpeakerScan?
+    /// 来源录音豆的序列号（小写；旧录音没有）
+    var deviceSerial: String?
 
     var recordingSource: RecordingSource { source ?? .normal }
     var audioRemoved: Bool { audioDeletedAt != nil }
@@ -133,7 +135,7 @@ final class LibraryStore {
     var selection: UInt32?
     private var peaksCache: [UInt32: [Float]] = [:]
 
-    private let device: DeviceController
+    let device: DeviceController
     let settings: Settings
     /// 摘要和知识库笔记
     let notes: NoteService
@@ -526,23 +528,40 @@ final class LibraryStore {
     @ObservationIgnored private var lastListed = Date.distantPast
     @ObservationIgnored private var quietListing = false
 
+    var activeDeviceSerial: String? {
+        let s = device.info?.serial.isEmpty == false ? device.info?.serial : device.activeSerial
+        return (s?.isEmpty == false) ? s?.lowercased() : nil
+    }
+
+    /// 这条录音是否属于当前连接的录音豆（旧录音没有序列号时：单豆默认属于，多豆不误删/误抢）
+    func belongsToActiveDevice(_ r: Recording) -> Bool {
+        guard let active = activeDeviceSerial else { return true }
+        if let rs = r.deviceSerial?.lowercased(), !rs.isEmpty { return rs == active }
+        return device.knownBeans.count <= 1
+    }
+
     private func merge(_ files: [RecordingFile]) {
         // 续航统计：离线录的音只能事后从列表里知道（新出现或变长的文件各写一行，见 DeviceFileLog）
         let known = Dictionary(recordings.map { ($0.id, $0.durationMs) }, uniquingKeysWith: { a, _ in a })
         DeviceFileLog.lines(known: known, files: files, recorder: device.battery).forEach(Log.write)
+        let currentSerial = activeDeviceSerial
         let ids = Set(files.map(\.id))
         for f in files {
             if let i = recordings.firstIndex(where: { $0.id == f.id }) {
                 recordings[i].onDevice = true
                 recordings[i].durationMs = f.durationMs
                 recordings[i].end = f.endTime.map { Date(timeIntervalSince1970: TimeInterval($0)) }
+                if let currentSerial { recordings[i].deviceSerial = currentSerial }
             } else {
                 recordings.append(Recording(id: f.id, start: f.startDate ?? Date(), end: f.endTime.map { Date(timeIntervalSince1970: TimeInterval($0)) },
-                                            durationMs: f.durationMs, title: nil, onDevice: true))
+                                            durationMs: f.durationMs, title: nil, onDevice: true, deviceSerial: currentSerial))
             }
         }
         for i in recordings.indices where !ids.contains(recordings[i].id) {
-            recordings[i].onDevice = false
+            // 只清除当前这颗录音豆（或未标记归属的旧记录）的 onDevice 标记，不误删另一颗豆子上的待同步记录
+            if currentSerial == nil || recordings[i].deviceSerial == nil || recordings[i].deviceSerial?.lowercased() == currentSerial {
+                recordings[i].onDevice = false
+            }
         }
         // 设备上和本机都没有的条目（例如启动听写后很快取消）去掉
         recordings.removeAll { !$0.onDevice && !$0.downloaded }
@@ -882,7 +901,7 @@ final class LibraryStore {
     /// 录音豆上还没下载的录音（短的先下）
     func pendingDownloads(ids: [UInt32]? = nil) -> [Recording] {
         recordings.filter { r in
-            r.onDevice && !r.downloaded && r.durationMs > 0 && (ids?.contains(r.id) ?? !r.isDictation)
+            r.onDevice && !r.downloaded && r.durationMs > 0 && belongsToActiveDevice(r) && (ids?.contains(r.id) ?? !r.isDictation)
         }.sorted { $0.durationMs < $1.durationMs }
     }
 
@@ -911,7 +930,7 @@ final class LibraryStore {
 
     /// 右键菜单里要不要出现「从录音豆删除」：只是粗判，真正的检查在 deleteFromRecorder 里
     func mayDeleteFromRecorder(_ r: Recording) -> Bool {
-        r.onDevice && r.downloaded && FileManager.default.fileExists(atPath: audioURL(r.id).path)
+        r.onDevice && r.downloaded && belongsToActiveDevice(r) && FileManager.default.fileExists(atPath: audioURL(r.id).path)
     }
 
     /// 连接空闲（没在同步、听写、删除）
@@ -1117,7 +1136,7 @@ final class LibraryStore {
     /// 以前留在录音豆上的语音输入文件：资料库标了语音输入、设备上还在、没下载。
     /// 这些没法证明是 App 新建的（可能续写过），只在用户确认后手动清理。
     var leftoverDictationFiles: [Recording] {
-        recordings.filter { DictationDeletePolicy.isLeftover(isDictation: $0.isDictation, onRecorder: $0.onDevice, downloaded: $0.downloaded) }
+        recordings.filter { belongsToActiveDevice($0) && DictationDeletePolicy.isLeftover(isDictation: $0.isDictation, onRecorder: $0.onDevice, downloaded: $0.downloaded) }
     }
 
     /// 逐条删除旧的语音输入文件，返回成功和失败的条数。调用前要先让用户确认。
@@ -1151,7 +1170,13 @@ final class LibraryStore {
     // MARK: Wi‑Fi 快速同步
 
     /// 正在经 Wi‑Fi 同步（加入热点到离开热点）：自动同步、手动蓝牙同步都不插进来
+    struct WifiTransferProgress: Equatable, Sendable {
+        var index: Int
+        var count: Int
+        var percent: Int
+    }
     private(set) var wifiRunning = false
+    private(set) var wifiProgress: WifiTransferProgress?
     /// App 要停（iOS 切到后台、锁屏）：停在当前文件，已收的留着
     @ObservationIgnored private var wifiCancel = false
 
@@ -1160,15 +1185,17 @@ final class LibraryStore {
     /// 每个文件下完马上保存；被打断时已收的片留在临时文件里，之后蓝牙或 Wi‑Fi 都从那里接着下
     func syncViaWifi(ids: [UInt32]) async {
         guard !wifiRunning, !syncRunning else { return }
-        let targets = recordings.filter { ids.contains($0.id) && $0.onDevice && !$0.downloaded }
+        let targets = recordings.filter { ids.contains($0.id) && $0.onDevice && !$0.downloaded && belongsToActiveDevice($0) }
         guard !targets.isEmpty, device.beginSync(), let s = device.session else { return }
         // Mac 在这里查 Wi‑Fi 接口名（和拆分前一样，在请求开热点之前）
         let joiner = WifiPlatform.makeJoiner()
         wifiRunning = true
+        wifiProgress = nil
         wifiCancel = false
         device.pauseReconnect()
         defer {
             wifiRunning = false
+            wifiProgress = nil
             device.endSync()
             device.resumeReconnect()
         }
@@ -1218,11 +1245,20 @@ final class LibraryStore {
         }, shouldCancel: { [weak self] in
             await MainActor.run { self?.wifiCancel ?? true }
         }, step: { [weak self] st in
-            await MainActor.run { self?.sync = .wifi(WifiPlatform.text(st, heart: heart)) }
+            await MainActor.run {
+                guard let self else { return }
+                if case let .downloading(index, count, percent) = st {
+                    self.wifiProgress = WifiTransferProgress(index: index, count: count, percent: percent)
+                } else {
+                    self.wifiProgress = nil
+                }
+                self.sync = .wifi(WifiPlatform.text(st, heart: heart))
+            }
         }, fileDone: { [weak self] id, result, spool in
             _ = await self?.finishDownload(result, spool: spool, id: id, via: "Wi‑Fi")
         })
         wifiRunning = false
+        wifiProgress = nil
         device.resumeReconnect()
         let leftAt = Date()
         if let failure = report.failure {

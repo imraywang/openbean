@@ -434,6 +434,14 @@ struct RecordingRow: View {
                             .foregroundStyle(MacBeanTheme.ochre)
                             .help("\(markCount) marked moments")
                     }
+                    if let badge = AppModel.shared.device.beanBadge(for: recording.deviceSerial) {
+                        Text(badge)
+                            .font(.system(size: 10, weight: .medium))
+                            .foregroundStyle(MacBeanTheme.inkSecondary)
+                            .padding(.horizontal, 5)
+                            .padding(.vertical, 1)
+                            .background(Capsule().fill(MacBeanTheme.well))
+                    }
                     if let uploadStatus {
                         uploadIcon(uploadStatus)
                     }
@@ -800,6 +808,7 @@ struct RecordingDetail: View {
             ? recording.start.formatted(date: .complete, time: .shortened)
             : recording.start.formatted(.dateTime.weekday(.wide))
         var parts = [when, LibraryStore.clock(recording.duration)]
+        if let badge = library.device.beanBadge(for: recording.deviceSerial) { parts.append(badge) }
         if library.transcribing[recording.id] != nil { parts.append(String(localized: "Transcribing…")) }
         else if !recording.downloaded { parts.append(String(localized: "On your bean")) }
         else if !recording.transcribed { parts.append(String(localized: "Not transcribed")) }

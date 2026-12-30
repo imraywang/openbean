@@ -150,6 +150,7 @@ struct MacBeanHardwareGlyph: View {
         virtualMic: VirtualMicController? = nil
     ) -> Mode {
         if device.bindingRequired { return .attention }
+        if device.connectionPaused { return .disconnected }
         let virtualMicOnly = virtualMic?.isActive == true && virtualMic?.listeningIn == false
         let userRecording = (device.isRecording || device.info?.recording == true) && !virtualMicOnly
         if dictation?.phase == .listening || dictation?.phase == .starting || userRecording {

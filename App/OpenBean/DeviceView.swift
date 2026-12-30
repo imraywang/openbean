@@ -17,6 +17,7 @@ struct DeviceView: View {
     @State private var confirmForget = false
     @State private var showFindBean = false
     @State private var showBinding = false
+    @State private var showBeanSwitcher = false
 
     private var heart: Bool { settings.mode.callsDeviceHeartBean }
     private var finish: MacBeanFinish { MacBeanFinish(color: device.info?.deviceColor) }
@@ -71,6 +72,9 @@ struct DeviceView: View {
         .sheet(isPresented: $showBinding) {
             MacBindingSheet(device: device)
         }
+        .sheet(isPresented: $showBeanSwitcher) {
+            MacBeanSwitcherSheet(device: device)
+        }
         .task { await device.refreshInfo() }
         .confirmationDialog("Forget this bean?", isPresented: $confirmForget) {
             Button("Forget", role: .destructive) { device.forget() }
@@ -92,6 +96,14 @@ struct DeviceView: View {
                         if device.info?.deviceColor == .black || device.info?.deviceColor == .white {
                             Text(finish.label)
                                 .font(.caption)
+                                .foregroundStyle(MacBeanTheme.inkTertiary)
+                                .padding(.horizontal, 8)
+                                .padding(.vertical, 3)
+                                .background(Capsule().fill(MacBeanTheme.well))
+                        }
+                        if let cap = device.activeBean?.capacityLabel {
+                            Text(cap)
+                                .font(.caption.monospacedDigit())
                                 .foregroundStyle(MacBeanTheme.inkTertiary)
                                 .padding(.horizontal, 8)
                                 .padding(.vertical, 3)
@@ -130,6 +142,36 @@ struct DeviceView: View {
                         .buttonStyle(.bordered)
                         .controlSize(.regular)
                         .disabled(!device.isReady || device.activity != .idle)
+                        .macPointerCursor()
+
+                        if device.connectionPaused {
+                            Button {
+                                device.resumeConnection()
+                            } label: {
+                                Label("Resume connection", systemImage: "play.fill")
+                            }
+                            .buttonStyle(.borderedProminent)
+                            .controlSize(.regular)
+                            .macPointerCursor()
+                        } else {
+                            Button {
+                                device.pauseConnection()
+                            } label: {
+                                Label("Pause connection", systemImage: "pause.fill")
+                            }
+                            .buttonStyle(.bordered)
+                            .controlSize(.regular)
+                            .disabled(device.activity == .syncing)
+                            .macPointerCursor()
+                        }
+
+                        Button {
+                            showBeanSwitcher = true
+                        } label: {
+                            Label("Switch bean…", systemImage: "arrow.left.arrow.right")
+                        }
+                        .buttonStyle(.bordered)
+                        .controlSize(.regular)
                         .macPointerCursor()
 
                         if isRecording {
@@ -355,6 +397,7 @@ struct DeviceView: View {
 
     private var stateLabel: String {
         if device.bindingRequired { return String(localized: "Binding needed") }
+        if device.connectionPaused { return String(localized: "Paused") }
         if isRecording { return String(localized: "Recording") }
         switch device.state {
         case .ready:
@@ -371,6 +414,7 @@ struct DeviceView: View {
 
     private var stateTint: Color {
         if device.bindingRequired { return MacBeanTheme.ochre }
+        if device.connectionPaused { return MacBeanTheme.inkTertiary }
         if isRecording { return MacBeanTheme.signal }
         switch device.state {
         case .ready:
@@ -384,6 +428,9 @@ struct DeviceView: View {
     }
 
     private var stateText: String {
+        if device.connectionPaused {
+            return String(localized: "Bluetooth connection is paused so another device can use your bean.")
+        }
         switch device.state {
         case .ready:
             if isRecording { return String(localized: "Capturing audio directly on the bean.") }
@@ -489,6 +536,134 @@ private struct RecorderSettingsSectionsInline: View {
                 }
             }
             .tint(MacBeanTheme.accent)
+        }
+    }
+}
+
+private struct MacBeanSwitcherSheet: View {
+    let device: DeviceController
+    @Environment(\.dismiss) private var dismiss
+    @State private var renaming: KnownBean?
+    @State private var renameDraft = ""
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack {
+                Text("Switch bean").font(.title3.weight(.semibold))
+                Spacer()
+                Button {
+                    Task { await device.scanNearbyBeans() }
+                } label: {
+                    Label("Scan nearby", systemImage: "arrow.clockwise")
+                }
+                .disabled(device.scanningNearby)
+                .controlSize(.small)
+                Button("Done") { dismiss() }
+                    .keyboardShortcut(.defaultAction)
+            }
+
+            if !device.knownBeans.isEmpty {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("My beans").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                    ForEach(device.knownBeans) { bean in
+                        let isActive = bean.serial == device.activeSerial
+                        HStack(spacing: 10) {
+                            Button {
+                                device.switchToKnownBean(bean)
+                                dismiss()
+                            } label: {
+                                HStack(spacing: 10) {
+                                    MacBeanHardwareGlyph(
+                                        mode: isActive && device.isReady ? .wearing : .disconnected,
+                                        size: 32,
+                                        finish: MacBeanFinish(color: bean.color)
+                                    )
+                                    VStack(alignment: .leading, spacing: 1) {
+                                        Text(bean.displayName).font(.callout.weight(.semibold)).foregroundStyle(MacBeanTheme.ink)
+                                        Text("#\(bean.shortSerial)" + (bean.firmware.map { " · FW \($0)" } ?? ""))
+                                            .font(.caption2.monospacedDigit())
+                                            .foregroundStyle(.secondary)
+                                    }
+                                    Spacer()
+                                    if isActive {
+                                        Image(systemName: device.isReady ? "checkmark.circle.fill" : "circle.dotted")
+                                            .foregroundStyle(device.isReady ? MacBeanTheme.accent : .secondary)
+                                    }
+                                }
+                                .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                            .macPointerCursor()
+
+                            Button {
+                                renameDraft = bean.customName ?? ""
+                                renaming = bean
+                            } label: {
+                                Image(systemName: "pencil").font(.caption).foregroundStyle(.secondary)
+                            }
+                            .buttonStyle(.plain)
+                            .help("Rename bean")
+                            .macPointerCursor()
+                        }
+                        .padding(10)
+                        .background(RoundedRectangle(cornerRadius: 10, style: .continuous).fill(MacBeanTheme.surface))
+                        .overlay(RoundedRectangle(cornerRadius: 10, style: .continuous).strokeBorder(MacBeanTheme.hairline, lineWidth: 0.75))
+                    }
+                }
+            }
+
+            VStack(alignment: .leading, spacing: 6) {
+                Text("Nearby beans").font(.caption.weight(.semibold)).foregroundStyle(.secondary)
+                if device.scanningNearby {
+                    HStack(spacing: 8) {
+                        ProgressView().controlSize(.small)
+                        Text("Scanning nearby…").font(.caption).foregroundStyle(.secondary)
+                    }
+                } else if device.nearbyBeans.isEmpty {
+                    Text("No nearby beans found. Take a bean out of its case or press the case button.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                } else {
+                    ForEach(device.nearbyBeans) { nb in
+                        Button {
+                            device.switchToBean(peripheralID: nb.id)
+                            dismiss()
+                        } label: {
+                            HStack(spacing: 10) {
+                                MacBeanHardwareGlyph(
+                                    mode: nb.id == device.activePeripheralID && device.isReady ? .wearing : .disconnected,
+                                    size: 28,
+                                    finish: MacBeanFinish(color: nb.color)
+                                )
+                                Text(nb.known?.displayName ?? nb.advertisedName).font(.callout)
+                                Spacer()
+                                Text("\(nb.rssi) dBm").font(.caption2.monospacedDigit()).foregroundStyle(.secondary)
+                            }
+                            .padding(8)
+                            .background(RoundedRectangle(cornerRadius: 9, style: .continuous).fill(MacBeanTheme.well.opacity(0.6)))
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .macPointerCursor()
+                    }
+                }
+            }
+        }
+        .padding(20)
+        .frame(width: 400)
+        .alert("Rename bean", isPresented: Binding(
+            get: { renaming != nil },
+            set: { if !$0 { renaming = nil } }
+        )) {
+            TextField(renaming?.capacityLabel ?? String(localized: "Bean"), text: $renameDraft)
+            Button("Cancel", role: .cancel) { renaming = nil }
+            Button("Save") {
+                if let b = renaming { device.renameBean(serial: b.serial, to: renameDraft) }
+                renaming = nil
+            }
+        }
+        .task {
+            await device.scanNearbyBeans()
         }
     }
 }

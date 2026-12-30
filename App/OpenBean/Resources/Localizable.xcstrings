@@ -572,12 +572,42 @@
         }
       }
     },
+    "AI engine": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI 引擎"
+          }
+        }
+      }
+    },
     "AI service": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "AI 服务"
+          }
+        }
+      }
+    },
+    "AI summaries & polishing": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI 整理与摘要"
+          }
+        }
+      }
+    },
+    "API account has insufficient credit.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API 账户余额或额度不足。"
           }
         }
       }
@@ -772,6 +802,16 @@
         }
       }
     },
+    "Advanced": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高级选项"
+          }
+        }
+      }
+    },
     "After each sync": {
       "localizations": {
         "zh-Hans": {
@@ -952,6 +992,16 @@
         }
       }
     },
+    "Apple Intelligence (On-device)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple 智能（本机端侧）"
+          }
+        }
+      }
+    },
     "Asking the recorder to start its Wi‑Fi…": {
       "localizations": {
         "zh-Hans": {
@@ -1032,6 +1082,16 @@
         }
       }
     },
+    "Auto": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动"
+          }
+        }
+      }
+    },
     "Auto power-off is disabled for dependable all-day recording.": {
       "localizations": {
         "zh-Hans": {
@@ -1088,6 +1148,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "有应用使用麦克风时自动开启"
+          }
+        }
+      }
+    },
+    "Auto-summarize each recording": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动为每条录音生成摘要"
           }
         }
       }
@@ -1152,6 +1222,16 @@
         }
       }
     },
+    "Balanced (4,000 tokens)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "均衡（4,000 token）"
+          }
+        }
+      }
+    },
     "Battery": {
       "localizations": {
         "zh-Hans": {
@@ -1178,6 +1258,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "录音豆"
+          }
+        }
+      }
+    },
+    "Bean #%@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "录音豆 #%@"
           }
         }
       }
@@ -1292,12 +1382,32 @@
         }
       }
     },
+    "Bluetooth connection is paused so another device can use your bean.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "蓝牙连接已暂停，可将录音豆交给其他设备使用。"
+          }
+        }
+      }
+    },
     "Bluetooth is off": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "蓝牙已关闭"
+          }
+        }
+      }
+    },
+    "Bluetooth is paused so your Mac or another device can use this bean.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "蓝牙连接已暂停，可交给 Mac 或其他设备使用。"
           }
         }
       }
@@ -1572,6 +1682,16 @@
         }
       }
     },
+    "Choose how OpenBean summarizes and polishes transcripts. You can change this anytime in Settings.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择 OpenBean 用什么方式生成摘要和 AI 成稿，之后随时可在「设置」里更改。"
+          }
+        }
+      }
+    },
     "Choose…": {
       "localizations": {
         "zh-Hans": {
@@ -1742,6 +1862,16 @@
         }
       }
     },
+    "Click to rename this speaker": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点击重命名这位说话人"
+          }
+        }
+      }
+    },
     "Click, then press the keys. Use ⌘, ⌥ or ⌃ with a key, or an F key on its own. Esc cancels.": {
       "localizations": {
         "zh-Hans": {
@@ -1782,6 +1912,16 @@
         }
       }
     },
+    "Cloud": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "云端"
+          }
+        }
+      }
+    },
     "Cloud transcription": {
       "localizations": {
         "zh-Hans": {
@@ -1792,12 +1932,62 @@
         }
       }
     },
+    "Cloud transcription API…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "云端转写 API…"
+          }
+        }
+      }
+    },
+    "Compact (2,000 tokens)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "紧凑（2,000 token）"
+          }
+        }
+      }
+    },
     "Configured for this bean": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "已为当前录音豆配置"
+          }
+        }
+      }
+    },
+    "Connect & continue": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连接并继续"
+          }
+        }
+      }
+    },
+    "Connect AI to recap today": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连接 AI，自动整理今天的重点与待办"
+          }
+        }
+      }
+    },
+    "Connect an AI engine": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连接 AI 引擎"
           }
         }
       }
@@ -2002,6 +2192,26 @@
         }
       }
     },
+    "Connection paused": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已暂停连接"
+          }
+        }
+      }
+    },
+    "Connection timed out.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连接超时。"
+          }
+        }
+      }
+    },
     "Continue": {
       "localizations": {
         "zh-Hans": {
@@ -2172,6 +2382,26 @@
         }
       }
     },
+    "Could not connect to server.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法连接到服务器。"
+          }
+        }
+      }
+    },
+    "Could not find host.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "找不到该服务器域名。"
+          }
+        }
+      }
+    },
     "Couldn't check whether the recorder is recording. Try again in a moment.": {
       "localizations": {
         "zh-Hans": {
@@ -2272,6 +2502,16 @@
         }
       }
     },
+    "Custom OpenAI-compatible…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自定义 OpenAI 兼容服务…"
+          }
+        }
+      }
+    },
     "Custom endpoint": {
       "localizations": {
         "zh-Hans": {
@@ -2328,6 +2568,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "今日手记"
+          }
+        }
+      }
+    },
+    "Daily recap in Today": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在「今天」生成每日回顾"
           }
         }
       }
@@ -2622,6 +2872,16 @@
         }
       }
     },
+    "Deletes the downloaded files from this Mac and switches back to SenseVoice.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "删除本机已下载的模型文件，并切回 SenseVoice。"
+          }
+        }
+      }
+    },
     "Deletes the voiceprint and the marks on every sentence, and turns this off. It can learn your voice again later.": {
       "localizations": {
         "zh-Hans": {
@@ -2648,6 +2908,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "详情"
+          }
+        }
+      }
+    },
+    "Detected on this Mac": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在本机探测到"
+          }
+        }
+      }
+    },
+    "Detected on this Mac:": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在本机探测到："
           }
         }
       }
@@ -2872,6 +3152,16 @@
         }
       }
     },
+    "Downloading %@… %lld%%": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在下载 %@… %lld%%"
+          }
+        }
+      }
+    },
     "Downloading %lld of %lld over Wi‑Fi… %lld%%": {
       "localizations": {
         "zh-Hans": {
@@ -3012,6 +3302,16 @@
         }
       }
     },
+    "Enter a valid server address first.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请先填写有效的服务地址。"
+          }
+        }
+      }
+    },
     "Every recording on this Mac has a transcript.": {
       "localizations": {
         "zh-Hans": {
@@ -3062,6 +3362,16 @@
         }
       }
     },
+    "Extra large (16,000 tokens)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "超大（16,000 token）"
+          }
+        }
+      }
+    },
     "Failed": {
       "localizations": {
         "zh-Hans": {
@@ -3078,6 +3388,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "失败：%lld"
+          }
+        }
+      }
+    },
+    "Fast & compact (~240 MB) · Great for Mandarin, English, Cantonese, Japanese & Korean": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "轻量快速（约 240 MB）· 适合普通话、英文、粤语、日语和韩语"
           }
         }
       }
@@ -3392,6 +3712,16 @@
         }
       }
     },
+    "Groups each recording into Speaker 1, Speaker 2, and so on using the same 28 MB local voice model.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "复用同一个 28 MB 本机声纹模型，将录音自动标注为说话人 1、说话人 2 等。"
+          }
+        }
+      }
+    },
     "Has to-dos": {
       "localizations": {
         "zh-Hans": {
@@ -3482,6 +3812,16 @@
         }
       }
     },
+    "Hide filler words when reading": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "阅读时隐藏语气词与口吃"
+          }
+        }
+      }
+    },
     "Hide list": {
       "localizations": {
         "zh-Hans": {
@@ -3498,6 +3838,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "阅读和复制时隐藏语气词与口吃，原文始终完整保留。"
+          }
+        }
+      }
+    },
+    "High accuracy · Accents & meetings (776 MB)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "高精度 · 强口音与会议（776 MB）"
+          }
+        }
+      }
+    },
+    "Higher Chinese accuracy (~776 MB) · Stronger on accents & noisy meetings": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中文精度更高（约 776 MB）· 口音与嘈杂会议场景更稳"
           }
         }
       }
@@ -3548,6 +3908,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "使用方法"
+          }
+        }
+      }
+    },
+    "Identify speakers": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "识别说话人"
+          }
+        }
+      }
+    },
+    "Identifying speakers…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在识别说话人…"
           }
         }
       }
@@ -3678,6 +4058,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "智能"
+          }
+        }
+      }
+    },
+    "Invalid server address.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务地址无效。"
           }
         }
       }
@@ -3872,12 +4262,32 @@
         }
       }
     },
+    "Labels each turn as Speaker 1, Speaker 2, and so on. Click any label in a transcript to rename it.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自动标注说话人 1、说话人 2 等；在转写页点击任意标签即可重命名。"
+          }
+        }
+      }
+    },
     "Language (optional)": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "语言（可选）"
+          }
+        }
+      }
+    },
+    "Large (8,000 tokens)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "较大（8,000 token）"
           }
         }
       }
@@ -4052,6 +4462,16 @@
         }
       }
     },
+    "Live captions always use lightweight SenseVoice. Larger models apply when transcribing synced recordings.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "实时字幕固定使用轻量的 SenseVoice；更大的模型用于已同步录音的离线转写。"
+          }
+        }
+      }
+    },
     "Loading on-device speech model…": {
       "localizations": {
         "zh-Hans": {
@@ -4068,6 +4488,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "上传完成前，本机音频会始终保留。"
+          }
+        }
+      }
+    },
+    "Local model (Ollama / LM Studio)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本地模型（Ollama / LM Studio）"
+          }
+        }
+      }
+    },
+    "Local server is unreachable.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本地服务无法连接。"
+          }
+        }
+      }
+    },
+    "Long-recording chunk size": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "长录音分块大小"
           }
         }
       }
@@ -4162,6 +4612,16 @@
         }
       }
     },
+    "Me": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我"
+          }
+        }
+      }
+    },
     "Meet Heart mode": {
       "localizations": {
         "zh-Hans": {
@@ -4242,6 +4702,26 @@
         }
       }
     },
+    "Model not found on server.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器上找不到该模型。"
+          }
+        }
+      }
+    },
+    "Model not found. Try: %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "找不到该模型，可尝试：%@"
+          }
+        }
+      }
+    },
     "More": {
       "localizations": {
         "zh-Hans": {
@@ -4272,12 +4752,42 @@
         }
       }
     },
+    "Multilingual powerhouse (~1.04 GB) · Best for mixed accents & 99 languages": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "多语种强力模型（约 1.04 GB）· 适合口音混杂及 99 种语言"
+          }
+        }
+      }
+    },
+    "Multilingual · 99 languages (1.04 GB)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "多语种 · 99 种语言（1.04 GB）"
+          }
+        }
+      }
+    },
     "Must stay inside the notes folder or one level above it; using the default for now.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "只能在笔记文件夹里，或它的上一级里；现在先用默认的文件夹。"
+          }
+        }
+      }
+    },
+    "My beans": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我的录音豆"
           }
         }
       }
@@ -4308,6 +4818,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "人名、产品名和常用术语，OpenBean 会自动纠正拼写。"
+          }
+        }
+      }
+    },
+    "Nearby beans": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "附近的录音豆"
           }
         }
       }
@@ -4372,6 +4892,16 @@
         }
       }
     },
+    "No internet connection.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前无网络连接。"
+          }
+        }
+      }
+    },
     "No marked moments": {
       "localizations": {
         "zh-Hans": {
@@ -4432,6 +4962,16 @@
         }
       }
     },
+    "No nearby beans found. Take a bean out of its case or press the case button.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "附近未发现录音豆。请将录音豆取出或轻按充电盒按键。"
+          }
+        }
+      }
+    },
     "No recordings": {
       "localizations": {
         "zh-Hans": {
@@ -4488,6 +5028,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "今天还没有录音"
+          }
+        }
+      }
+    },
+    "No running Ollama / LM Studio model detected yet.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂未探测到运行中的 Ollama / LM Studio 模型。"
           }
         }
       }
@@ -4628,6 +5178,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "未完成"
+          }
+        }
+      }
+    },
+    "Not downloaded (%@)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未下载（%@）"
           }
         }
       }
@@ -4778,6 +5338,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "关闭"
+          }
+        }
+      }
+    },
+    "Off (Copy to AI manually)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭（仅手动复制给 AI）"
           }
         }
       }
@@ -5322,6 +5892,16 @@
         }
       }
     },
+    "Or use a cloud API": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "或连接云端 API"
+          }
+        }
+      }
+    },
     "Original": {
       "localizations": {
         "zh-Hans": {
@@ -5432,6 +6012,16 @@
         }
       }
     },
+    "Paste your API key": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "粘贴你的 API Key"
+          }
+        }
+      }
+    },
     "Pause": {
       "localizations": {
         "zh-Hans": {
@@ -5462,12 +6052,52 @@
         }
       }
     },
+    "Pause bean connection (hand off to another device)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂停连接录音豆（交给其他设备使用）"
+          }
+        }
+      }
+    },
+    "Pause connection": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂停连接"
+          }
+        }
+      }
+    },
+    "Paused": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已暂停"
+          }
+        }
+      }
+    },
     "Paused for voice typing": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "让给语音输入，稍后继续"
+          }
+        }
+      }
+    },
+    "Paused so another device can connect.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已暂停，可交给其他设备使用。"
           }
         }
       }
@@ -5618,6 +6248,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "播放速度"
+          }
+        }
+      }
+    },
+    "Polish draft": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AI 成稿"
+          }
+        }
+      }
+    },
+    "Polished": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "成稿"
+          }
+        }
+      }
+    },
+    "Polished with %@ · Original transcript & timestamps are unchanged.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "由 %@ 整理成稿 · 原始转写和时间戳未做修改。"
           }
         }
       }
@@ -5822,12 +6482,32 @@
         }
       }
     },
+    "Private, free, and instant. No API key needed.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "私密、免费、即开即用，无需 API Key。"
+          }
+        }
+      }
+    },
     "Provider": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "服务商"
+          }
+        }
+      }
+    },
+    "Public addresses must use https://.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "公网地址必须使用 https://。"
           }
         }
       }
@@ -5922,6 +6602,16 @@
         }
       }
     },
+    "Re-polish": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新成稿"
+          }
+        }
+      }
+    },
     "Ready": {
       "localizations": {
         "zh-Hans": {
@@ -5938,6 +6628,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "随时可以开始全天候录音。"
+          }
+        }
+      }
+    },
+    "Ready on this Mac": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已在本机就绪"
+          }
+        }
+      }
+    },
+    "Ready on this Mac — no API key needed.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已在这台 Mac 上就绪，无需 API Key。"
           }
         }
       }
@@ -5998,6 +6708,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "认出我的声音"
+          }
+        }
+      }
+    },
+    "Recognition model": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "识别模型"
           }
         }
       }
@@ -6342,12 +7062,32 @@
         }
       }
     },
+    "Remove %@?": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除 %@？"
+          }
+        }
+      }
+    },
     "Remove key": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "移除密钥"
+          }
+        }
+      }
+    },
+    "Remove model": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除模型"
           }
         }
       }
@@ -6382,6 +7122,16 @@
         }
       }
     },
+    "Removes fillers and repeats while keeping the original transcript intact.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "阅读和复制时隐藏语气词与重复，原文始终完整保留。"
+          }
+        }
+      }
+    },
     "Removes only temporary files created while streaming to your Mac microphone.": {
       "localizations": {
         "zh-Hans": {
@@ -6408,6 +7158,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "重命名"
+          }
+        }
+      }
+    },
+    "Rename bean": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重命名录音豆"
+          }
+        }
+      }
+    },
+    "Rename speaker": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重命名说话人"
           }
         }
       }
@@ -6442,12 +7212,42 @@
         }
       }
     },
+    "Resume": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢复"
+          }
+        }
+      }
+    },
     "Resume Playback": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "继续播放"
+          }
+        }
+      }
+    },
+    "Resume bean connection": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢复连接录音豆"
+          }
+        }
+      }
+    },
+    "Resume connection": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "恢复连接"
           }
         }
       }
@@ -6602,6 +7402,56 @@
         }
       }
     },
+    "Scan": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新扫描"
+          }
+        }
+      }
+    },
+    "Scan nearby": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "扫描附近"
+          }
+        }
+      }
+    },
+    "Scanning local models…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在扫描本机模型…"
+          }
+        }
+      }
+    },
+    "Scanning local servers…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在扫描本机模型服务…"
+          }
+        }
+      }
+    },
+    "Scanning nearby…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "正在扫描附近…"
+          }
+        }
+      }
+    },
     "Search": {
       "localizations": {
         "zh-Hans": {
@@ -6672,6 +7522,16 @@
         }
       }
     },
+    "Secure connection failed.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安全连接失败。"
+          }
+        }
+      }
+    },
     "Select OpenBean Microphone in Doubao, WeType, or any voice app.": {
       "localizations": {
         "zh-Hans": {
@@ -6722,6 +7582,16 @@
         }
       }
     },
+    "Sends synced audio to your chosen cloud API.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将已同步的音频发送到所选云端转写服务。"
+          }
+        }
+      }
+    },
     "SenseVoice and voice activity models are ready": {
       "localizations": {
         "zh-Hans": {
@@ -6738,6 +7608,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "SenseVoice 在本机把语音转成带标点的文字。只需下载一次，约 240 MB。"
+          }
+        }
+      }
+    },
+    "Separate speakers": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "区分说话人"
           }
         }
       }
@@ -6768,6 +7648,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "服务地址"
+          }
+        }
+      }
+    },
+    "Server address points to this device.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务地址指向了当前设备。"
+          }
+        }
+      }
+    },
+    "Server error (HTTP %lld).": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务器错误（HTTP %lld）。"
           }
         }
       }
@@ -6992,6 +7892,16 @@
         }
       }
     },
+    "Skip — copy for my AI": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂不连接，直接复制给 AI"
+          }
+        }
+      }
+    },
     "Skipped: LLM service not reachable": {
       "localizations": {
         "zh-Hans": {
@@ -7018,6 +7928,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "源代码和协议文档"
+          }
+        }
+      }
+    },
+    "Speaker %lld": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "说话人 %lld"
+          }
+        }
+      }
+    },
+    "Speakers": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "说话人"
           }
         }
       }
@@ -7068,6 +7998,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "语音识别完全在此 Mac 本机离线运行。"
+          }
+        }
+      }
+    },
+    "Speech to text": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "语音转文字"
+          }
+        }
+      }
+    },
+    "Standard · Fast & offline (240 MB)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "标准 · 轻量离线（240 MB）"
           }
         }
       }
@@ -7332,6 +8282,16 @@
         }
       }
     },
+    "Summaries are written by Apple Intelligence on this Mac. Nothing leaves this Mac.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "摘要与成稿由这台 Mac 上的 Apple 智能本地生成，内容不会离开设备。"
+          }
+        }
+      }
+    },
     "Summaries are written by Apple's on-device model. Nothing leaves this iPhone.": {
       "localizations": {
         "zh-Hans": {
@@ -7408,6 +8368,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "摘要"
+          }
+        }
+      }
+    },
+    "Switch bean": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切换录音豆"
+          }
+        }
+      }
+    },
+    "Switch bean…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切换录音豆…"
+          }
+        }
+      }
+    },
+    "Switch recognition model…": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "切换识别模型…"
+          }
+        }
+      }
+    },
+    "Switch to %@ to download this recording.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请切换到「%@」后再下载这条录音。"
           }
         }
       }
@@ -7872,6 +8872,16 @@
         }
       }
     },
+    "The API key was rejected.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "API Key 无效或被拒绝。"
+          }
+        }
+      }
+    },
     "The LLM service did not answer: %@": {
       "localizations": {
         "zh-Hans": {
@@ -8222,6 +9232,16 @@
         }
       }
     },
+    "This recording is too short to polish.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这段录音太短，暂不需要整理成稿。"
+          }
+        }
+      }
+    },
     "This recording is too short to summarise.": {
       "localizations": {
         "zh-Hans": {
@@ -8482,6 +9502,16 @@
         }
       }
     },
+    "Too many requests. Try again shortly.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请求过于频繁，请稍后重试。"
+          }
+        }
+      }
+    },
     "Transcribe": {
       "localizations": {
         "zh-Hans": {
@@ -8498,6 +9528,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "重新转写"
+          }
+        }
+      }
+    },
+    "Transcribe again (%@)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新转写（%@）"
           }
         }
       }
@@ -8612,6 +9652,16 @@
         }
       }
     },
+    "Transcription mode": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "转写方式"
+          }
+        }
+      }
+    },
     "Transcripts and summaries are always kept.": {
       "localizations": {
         "zh-Hans": {
@@ -8632,12 +9682,32 @@
         }
       }
     },
+    "Transcripts are sent to %@ on your local network. Audio never leaves this Mac.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "转写文本将发送到局域网内的 %@，音频始终留在这台 Mac 上。"
+          }
+        }
+      }
+    },
     "Transcripts are sent to %@ on your local network. Audio never leaves this iPhone.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "转写文字会发送给局域网里的 %@，音频不会离开手机。"
+          }
+        }
+      }
+    },
+    "Transcripts are sent to %@ to write summaries. Audio never leaves this Mac.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅将转写文本发送到 %@ 生成摘要，音频始终留在这台 Mac 上。"
           }
         }
       }
@@ -8832,6 +9902,16 @@
         }
       }
     },
+    "Unexpected response (HTTP %lld).": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "服务返回异常（HTTP %lld）。"
+          }
+        }
+      }
+    },
     "Uninstall": {
       "localizations": {
         "zh-Hans": {
@@ -8968,6 +10048,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "上传中…"
+          }
+        }
+      }
+    },
+    "Use Apple Intelligence (On-device)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用 Apple 智能（本机端侧）"
           }
         }
       }
@@ -9262,6 +10352,16 @@
         }
       }
     },
+    "Works with Ollama, LM Studio, DeepSeek, Qwen, Kimi, or OpenAI. Local models like Qwen 27B run reliably on Auto (4,000 tokens) with thinking disabled and automatic chunk resume. API keys stay in Keychain.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "支持 Ollama、LM Studio、DeepSeek、Qwen、Kimi 或 OpenAI。本地大模型（如 Qwen 27B）在「自动」（4,000 token）下会自动关闭思考并支持分块断点续跑。API Key 保存在钥匙串中。"
+          }
+        }
+      }
+    },
     "Wrapping up…": {
       "localizations": {
         "zh-Hans": {
@@ -9378,6 +10478,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "可以先跳过，文字就只显示在 OpenBean 里。"
+          }
+        }
+      }
+    },
+    "You can still use “Copy for AI” on any recording or day to paste into ChatGPT or any assistant.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭后仍可在任意录音或「今天」页一键「复制给 AI」，粘贴到常用对话工具。"
           }
         }
       }
@@ -9612,6 +10722,16 @@
         }
       }
     },
+    "your selected bean. Use Switch bean if you want to connect to another nearby recorder.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "当前选中的录音豆。如需连接附近另一颗录音豆，请点击「切换录音豆」。"
+          }
+        }
+      }
+    },
     "zh / en": {
       "localizations": {
         "zh-Hans": {
@@ -9658,916 +10778,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "⚠︎ %@"
-          }
-        }
-      }
-    },
-    "Long-recording chunk size": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "长录音分块大小"
-          }
-        }
-      }
-    },
-    "Auto": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "自动"
-          }
-        }
-      }
-    },
-    "Compact (2,000 tokens)": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "紧凑（2,000 token）"
-          }
-        }
-      }
-    },
-    "Balanced (4,000 tokens)": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "均衡（4,000 token）"
-          }
-        }
-      }
-    },
-    "Large (8,000 tokens)": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "较大（8,000 token）"
-          }
-        }
-      }
-    },
-    "Extra large (16,000 tokens)": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "超大（16,000 token）"
-          }
-        }
-      }
-    },
-    "Works with Ollama, LM Studio, DeepSeek, Qwen, Kimi, or OpenAI. Local models like Qwen 27B run reliably on Auto (4,000 tokens) with thinking disabled and automatic chunk resume. API keys stay in Keychain.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "支持 Ollama、LM Studio、DeepSeek、Qwen、Kimi 或 OpenAI。本地大模型（如 Qwen 27B）在「自动」（4,000 token）下会自动关闭思考并支持分块断点续跑。API Key 保存在钥匙串中。"
-          }
-        }
-      }
-    },
-    "Live captions always use lightweight SenseVoice. Larger models apply when transcribing synced recordings.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "实时字幕固定使用轻量的 SenseVoice；更大的模型用于已同步录音的离线转写。"
-          }
-        }
-      }
-    },
-    "Recognition model": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "识别模型"
-          }
-        }
-      }
-    },
-    "Not downloaded (%@)": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "未下载（%@）"
-          }
-        }
-      }
-    },
-    "Downloading %@… %lld%%": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "正在下载 %@… %lld%%"
-          }
-        }
-      }
-    },
-    "Ready on this Mac": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已在本机就绪"
-          }
-        }
-      }
-    },
-    "Remove %@?": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "移除 %@？"
-          }
-        }
-      }
-    },
-    "Remove model": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "移除模型"
-          }
-        }
-      }
-    },
-    "Deletes the downloaded files from this Mac and switches back to SenseVoice.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "删除本机已下载的模型文件，并切回 SenseVoice。"
-          }
-        }
-      }
-    },
-    "Separate speakers": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "区分说话人"
-          }
-        }
-      }
-    },
-    "Groups each recording into Speaker 1, Speaker 2, and so on using the same 28 MB local voice model.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "复用同一个 28 MB 本机声纹模型，将录音自动标注为说话人 1、说话人 2 等。"
-          }
-        }
-      }
-    },
-    "Identify speakers": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "识别说话人"
-          }
-        }
-      }
-    },
-    "Identifying speakers…": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "正在识别说话人…"
-          }
-        }
-      }
-    },
-    "Me": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "我"
-          }
-        }
-      }
-    },
-    "Speaker %lld": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "说话人 %lld"
-          }
-        }
-      }
-    },
-    "Click to rename this speaker": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "点击重命名这位说话人"
-          }
-        }
-      }
-    },
-    "Rename speaker": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "重命名说话人"
-          }
-        }
-      }
-    },
-    "Transcribe again (%@)": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "重新转写（%@）"
-          }
-        }
-      }
-    },
-    "Cloud": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "云端"
-          }
-        }
-      }
-    },
-    "Polished": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "成稿"
-          }
-        }
-      }
-    },
-    "Polish draft": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AI 成稿"
-          }
-        }
-      }
-    },
-    "Re-polish": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "重新成稿"
-          }
-        }
-      }
-    },
-    "Polished with %@ · Original transcript & timestamps are unchanged.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "由 %@ 整理成稿 · 原始转写和时间戳未做修改。"
-          }
-        }
-      }
-    },
-    "This recording is too short to polish.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "这段录音太短，暂不需要整理成稿。"
-          }
-        }
-      }
-    },
-    "Fast & compact (~240 MB) · Great for Mandarin, English, Cantonese, Japanese & Korean": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "轻量快速（约 240 MB）· 适合普通话、英文、粤语、日语和韩语"
-          }
-        }
-      }
-    },
-    "Higher Chinese accuracy (~776 MB) · Stronger on accents & noisy meetings": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "中文精度更高（约 776 MB）· 口音与嘈杂会议场景更稳"
-          }
-        }
-      }
-    },
-    "Multilingual powerhouse (~1.04 GB) · Best for mixed accents & 99 languages": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "多语种强力模型（约 1.04 GB）· 适合口音混杂及 99 种语言"
-          }
-        }
-      }
-    },
-    "Speech to text": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "语音转文字"
-          }
-        }
-      }
-    },
-    "Transcription mode": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "转写方式"
-          }
-        }
-      }
-    },
-    "Standard · Fast & offline (240 MB)": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "标准 · 轻量离线（240 MB）"
-          }
-        }
-      }
-    },
-    "High accuracy · Accents & meetings (776 MB)": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "高精度 · 强口音与会议（776 MB）"
-          }
-        }
-      }
-    },
-    "Multilingual · 99 languages (1.04 GB)": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "多语种 · 99 种语言（1.04 GB）"
-          }
-        }
-      }
-    },
-    "Cloud transcription API…": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "云端转写 API…"
-          }
-        }
-      }
-    },
-    "Sends synced audio to your chosen cloud API.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "将已同步的音频发送到所选云端转写服务。"
-          }
-        }
-      }
-    },
-    "Hide filler words when reading": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "阅读时隐藏语气词与口吃"
-          }
-        }
-      }
-    },
-    "Removes fillers and repeats while keeping the original transcript intact.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "阅读和复制时隐藏语气词与重复，原文始终完整保留。"
-          }
-        }
-      }
-    },
-    "Speakers": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "说话人"
-          }
-        }
-      }
-    },
-    "Labels each turn as Speaker 1, Speaker 2, and so on. Click any label in a transcript to rename it.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "自动标注说话人 1、说话人 2 等；在转写页点击任意标签即可重命名。"
-          }
-        }
-      }
-    },
-    "AI summaries & polishing": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AI 整理与摘要"
-          }
-        }
-      }
-    },
-    "AI engine": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "AI 引擎"
-          }
-        }
-      }
-    },
-    "Apple Intelligence (On-device)": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple 智能（本机端侧）"
-          }
-        }
-      }
-    },
-    "Local model (Ollama / LM Studio)": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "本地模型（Ollama / LM Studio）"
-          }
-        }
-      }
-    },
-    "Custom OpenAI-compatible…": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "自定义 OpenAI 兼容服务…"
-          }
-        }
-      }
-    },
-    "Off (Copy to AI manually)": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "关闭（仅手动复制给 AI）"
-          }
-        }
-      }
-    },
-    "Daily recap in Today": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在「今天」生成每日回顾"
-          }
-        }
-      }
-    },
-    "Auto-summarize each recording": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "自动为每条录音生成摘要"
-          }
-        }
-      }
-    },
-    "Advanced": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "高级选项"
-          }
-        }
-      }
-    },
-    "Ready on this Mac — no API key needed.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已在这台 Mac 上就绪，无需 API Key。"
-          }
-        }
-      }
-    },
-    "You can still use “Copy for AI” on any recording or day to paste into ChatGPT or any assistant.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "关闭后仍可在任意录音或「今天」页一键「复制给 AI」，粘贴到常用对话工具。"
-          }
-        }
-      }
-    },
-    "Scanning local servers…": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "正在扫描本机模型服务…"
-          }
-        }
-      }
-    },
-    "Scanning local models…": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "正在扫描本机模型…"
-          }
-        }
-      }
-    },
-    "No running Ollama / LM Studio model detected yet.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "暂未探测到运行中的 Ollama / LM Studio 模型。"
-          }
-        }
-      }
-    },
-    "Detected on this Mac:": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在本机探测到："
-          }
-        }
-      }
-    },
-    "Detected on this Mac": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在本机探测到"
-          }
-        }
-      }
-    },
-    "Scan": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "重新扫描"
-          }
-        }
-      }
-    },
-    "Paste your API key": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "粘贴你的 API Key"
-          }
-        }
-      }
-    },
-    "Enter a valid server address first.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "请先填写有效的服务地址。"
-          }
-        }
-      }
-    },
-    "Connect an AI engine": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "连接 AI 引擎"
-          }
-        }
-      }
-    },
-    "Choose how OpenBean summarizes and polishes transcripts. You can change this anytime in Settings.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "选择 OpenBean 用什么方式生成摘要和 AI 成稿，之后随时可在「设置」里更改。"
-          }
-        }
-      }
-    },
-    "Use Apple Intelligence (On-device)": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "使用 Apple 智能（本机端侧）"
-          }
-        }
-      }
-    },
-    "Private, free, and instant. No API key needed.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "私密、免费、即开即用，无需 API Key。"
-          }
-        }
-      }
-    },
-    "Or use a cloud API": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "或连接云端 API"
-          }
-        }
-      }
-    },
-    "Skip — copy for my AI": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "暂不连接，直接复制给 AI"
-          }
-        }
-      }
-    },
-    "Connect & continue": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "连接并继续"
-          }
-        }
-      }
-    },
-    "Switch recognition model…": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "切换识别模型…"
-          }
-        }
-      }
-    },
-    "Connect AI to recap today": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "连接 AI，自动整理今天的重点与待办"
-          }
-        }
-      }
-    },
-    "Invalid server address.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "服务地址无效。"
-          }
-        }
-      }
-    },
-    "Server address points to this device.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "服务地址指向了当前设备。"
-          }
-        }
-      }
-    },
-    "Public addresses must use https://.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "公网地址必须使用 https://。"
-          }
-        }
-      }
-    },
-    "The API key was rejected.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "API Key 无效或被拒绝。"
-          }
-        }
-      }
-    },
-    "API account has insufficient credit.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "API 账户余额或额度不足。"
-          }
-        }
-      }
-    },
-    "Too many requests. Try again shortly.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "请求过于频繁，请稍后重试。"
-          }
-        }
-      }
-    },
-    "Model not found on server.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "服务器上找不到该模型。"
-          }
-        }
-      }
-    },
-    "Model not found. Try: %@": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "找不到该模型，可尝试：%@"
-          }
-        }
-      }
-    },
-    "No internet connection.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "当前无网络连接。"
-          }
-        }
-      }
-    },
-    "Local server is unreachable.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "本地服务无法连接。"
-          }
-        }
-      }
-    },
-    "Could not find host.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "找不到该服务器域名。"
-          }
-        }
-      }
-    },
-    "Could not connect to server.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "无法连接到服务器。"
-          }
-        }
-      }
-    },
-    "Connection timed out.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "连接超时。"
-          }
-        }
-      }
-    },
-    "Secure connection failed.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "安全连接失败。"
-          }
-        }
-      }
-    },
-    "Server error (HTTP %lld).": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "服务器错误（HTTP %lld）。"
-          }
-        }
-      }
-    },
-    "Unexpected response (HTTP %lld).": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "服务返回异常（HTTP %lld）。"
-          }
-        }
-      }
-    },
-    "Summaries are written by Apple Intelligence on this Mac. Nothing leaves this Mac.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "摘要与成稿由这台 Mac 上的 Apple 智能本地生成，内容不会离开设备。"
-          }
-        }
-      }
-    },
-    "Transcripts are sent to %@ to write summaries. Audio never leaves this Mac.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "仅将转写文本发送到 %@ 生成摘要，音频始终留在这台 Mac 上。"
-          }
-        }
-      }
-    },
-    "Transcripts are sent to %@ on your local network. Audio never leaves this Mac.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "转写文本将发送到局域网内的 %@，音频始终留在这台 Mac 上。"
           }
         }
       }

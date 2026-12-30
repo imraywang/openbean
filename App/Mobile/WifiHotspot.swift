@@ -9,14 +9,14 @@ import UIKit
 
 // 经 Wi‑Fi 同步的 iOS 部分（流程本身两端共用：OpenBeanKit 的 WifiSyncFlow；Mac 的部分在 App/OpenBean/WifiSync.swift）。
 //
-// 加入热点：NEHotspotConfiguration，joinOnce（不存进系统的网络列表）。系统第一次会弹「加入网络」的确认。
-// 按苹果文档，joinOnce 的热点在这些情况下会被系统断开、配置删掉：App 在后台超过 15 秒、设备睡眠、App 退出 / 崩溃、
-// 用户或别的 App 连了别的 Wi‑Fi。所以：
+// 加入热点：NEHotspotConfiguration，config.joinOnce = false（原厂 App 在同一台 iPhone 上实测稳定；配置在 leave() 里删掉，
+// 若中途 App 被强杀则在下次启动时由 cleanUpLeftovers() 清理）。系统第一次会弹「加入网络」的确认。
+// 行为：
 // - 只在前台由用户发起（后台自动同步一律走蓝牙；apply 在后台会报 applicationIsNotInForeground）
 // - 传输期间不让屏幕自动锁（isIdleTimerDisabled），免得设备睡眠把热点断掉
-// - App 切到后台或锁屏：马上停下当前文件（已收的片留在临时文件里），申请一点后台时间收尾、离开热点，
-//   剩下的交给蓝牙续传（录音豆关热点后蓝牙重连，自动同步按连续前缀带 offset 接着下）。
-//   不尝试「做完当前文件」：一个几小时的文件经 Wi‑Fi 也要一两分钟，远超 15 秒
+// - App 切到后台时先向系统申请一段后台时间（grace window）继续传输，短时间切出去再切回来可以无感继续；
+//   只有后台剩余时间快用完（≤ 8 秒）或系统触发到期回调时，才优雅停下当前文件（已收的片留在临时文件里）、
+//   关闭 WebSocket 并删掉热点配置，剩下的交给蓝牙续传（录音豆关热点后蓝牙重连，自动同步按连续前缀带 offset 接着下）。
 //
 // 加入后的确认：apply 成功不等于已经连上（苹果文档原话），所以再看 Wi‑Fi 接口（en0）有没有拿到和设备同网段的地址；
 // 再用 Network 框架只走 Wi‑Fi 地连一下设备端口：第一次会弹「本地网络」权限，用户没点之前系统可能先拒绝，这里等着它
@@ -75,34 +75,83 @@ enum WifiPlatform {
         }
     }
 
-    /// 传输期间：屏幕不自动锁；App 切到后台（含锁屏）时调用 `onCancel`，并申请后台时间收尾（离开热点）。
+    /// 传输期间：屏幕不自动锁；App 切到后台时先申请后台宽限时间继续传输（短时间切回前台可无感继续），
+    /// 仅当后台剩余时间不足（≤ 8 秒）或系统强制到期时才调用 `onCancel` 优雅收尾并切回蓝牙续传。
     /// 返回结束时调用的闭包
     static func hold(onCancel: @escaping () -> Void) -> () -> Void {
         let app = UIApplication.shared
         let idleBefore = app.isIdleTimerDisabled
         app.isIdleTimerDisabled = true
         var task: UIBackgroundTaskIdentifier = .invalid
-        let observer = NotificationCenter.default.addObserver(forName: UIApplication.didEnterBackgroundNotification,
-                                                              object: nil, queue: .main) { _ in
-            MainActor.assumeIsolated {
-                Log.write("Wi‑Fi 同步：App 进入后台，停下当前文件（已收的留着），收尾后交给蓝牙")
-                if task == .invalid {
-                    task = app.beginBackgroundTask(withName: "Wi‑Fi sync wrap-up") {
-                        Log.write("Wi‑Fi 同步：后台时间用完")
-                        app.endBackgroundTask(task)
-                        task = .invalid
-                    }
-                }
-                onCancel()
+        var graceTask: Task<Void, Never>?
+        var cancelled = false
+
+        let endBackgroundTask: () -> Void = {
+            if task != .invalid {
+                app.endBackgroundTask(task)
+                task = .invalid
             }
         }
+
+        let triggerCancel: (String) -> Void = { reason in
+            guard !cancelled else { return }
+            cancelled = true
+            Log.write(reason)
+            onCancel()
+        }
+
+        let enterBgObserver = NotificationCenter.default.addObserver(
+            forName: UIApplication.didEnterBackgroundNotification,
+            object: nil,
+            queue: .main
+        ) { _ in
+            MainActor.assumeIsolated {
+                guard !cancelled else { return }
+                Log.write("Wi‑Fi 同步：App 进入后台，申请后台时间继续传输（切回前台可无感继续）")
+                if task == .invalid {
+                    task = app.beginBackgroundTask(withName: "Wi-Fi sync background grace") {
+                        triggerCancel("Wi‑Fi 同步：后台时间到期，停下当前文件并收尾")
+                        endBackgroundTask()
+                    }
+                }
+                graceTask?.cancel()
+                graceTask = Task { @MainActor in
+                    while !Task.isCancelled && !cancelled {
+                        let remaining = app.backgroundTimeRemaining
+                        if remaining != .greatestFiniteMagnitude && remaining <= 8 {
+                            triggerCancel(String(format: "Wi‑Fi 同步：后台剩余时间不足（%.1f 秒），优雅收尾并切回蓝牙续传", remaining))
+                            break
+                        }
+                        try? await Task.sleep(nanoseconds: 500_000_000)
+                    }
+                }
+            }
+        }
+
+        let enterFgObserver = NotificationCenter.default.addObserver(
+            forName: UIApplication.willEnterForegroundNotification,
+            object: nil,
+            queue: .main
+        ) { _ in
+            MainActor.assumeIsolated {
+                graceTask?.cancel()
+                graceTask = nil
+                if task != .invalid && !cancelled {
+                    Log.write("Wi‑Fi 同步：回到前台，继续 Wi‑Fi 传输")
+                    endBackgroundTask()
+                }
+            }
+        }
+
         return {
-            NotificationCenter.default.removeObserver(observer)
+            NotificationCenter.default.removeObserver(enterBgObserver)
+            NotificationCenter.default.removeObserver(enterFgObserver)
+            graceTask?.cancel()
+            graceTask = nil
             app.isIdleTimerDisabled = idleBefore
             if task != .invalid {
                 Log.write(String(format: "Wi‑Fi 同步：后台收尾完成（后台时间还剩 %.0f 秒）", min(app.backgroundTimeRemaining, 9999)))
-                app.endBackgroundTask(task)
-                task = .invalid
+                endBackgroundTask()
             }
         }
     }

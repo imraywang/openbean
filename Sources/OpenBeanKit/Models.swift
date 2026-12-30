@@ -25,8 +25,11 @@ public enum DeviceColor: Equatable, Sendable {
 }
 
 public struct DeviceInfo: CustomStringConvertible {
+    public var connectStatus: UInt8 = 0
     public var micBattery: Int?
+    public var rawChargingByte: UInt8 = 0
     public var micCharging = false
+    public var rawHex = ""
     public var firmware = ""
     public var serial = ""
     public var totalKB: UInt32 = 0
@@ -52,6 +55,7 @@ public struct DeviceInfo: CustomStringConvertible {
     /// 从整帧解析，字段从第 9 字节开始。
     public init?(frame raw: [UInt8]) {
         guard raw.count >= 20 else { return nil }
+        rawHex = raw.map { String(format: "%02X", $0) }.joined()
         let end = raw.count - 1 // 校验字节不算
         var o = 9
         func u8() -> UInt8? { guard o < end else { return nil }; defer { o += 1 }; return raw[o] }
@@ -59,9 +63,11 @@ public struct DeviceInfo: CustomStringConvertible {
         func ascii(_ b: [UInt8]) -> String {
             String(decoding: b.prefix { $0 != 0 }, as: UTF8.self).trimmingCharacters(in: .whitespaces)
         }
-        _ = u8() // connectStatus
+        connectStatus = u8() ?? 0
         micBattery = u8().flatMap(Self.battery)
-        micCharging = u8() == 1
+        let chg = u8() ?? 0
+        rawChargingByte = chg
+        micCharging = chg == 1
         firmware = ascii(take(5))
         serial = ascii(take(16)).lowercased()
         guard o + 8 <= end else { return }
@@ -87,6 +93,16 @@ public struct DeviceInfo: CustomStringConvertible {
     /// When the bean is out of the case, `caseCharging` in `01/01` may remain stale.
     public var isCaseActivelyCharging: Bool {
         micCharging && caseCharging
+    }
+
+    public static func capacityLabel(totalKB: UInt32) -> String? {
+        guard totalKB > 0 else { return nil }
+        if totalKB >= 45_000_000 { return "64 GB" }
+        if totalKB >= 20_000_000 { return "32 GB" }
+        if totalKB >= 10_000_000 { return "16 GB" }
+        if totalKB >= 5_000_000 { return "8 GB" }
+        let gb = Double(totalKB) / 1_048_576.0
+        return gb >= 1 ? String(format: "%.0f GB", gb.rounded()) : String(format: "%.0f MB", Double(totalKB) / 1024.0)
     }
 
     public var description: String {

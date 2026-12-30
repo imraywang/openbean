@@ -16,6 +16,7 @@ struct BeanSheetView: View {
     @State private var confirmWifi: Bool?
     @State private var showBinding = false
     @State private var showFindBean = false
+    @State private var showBeanSwitcher = false
     @State private var hapticCount = 0
     @Bindable private var router = MobileRouter.shared
 
@@ -26,8 +27,10 @@ struct BeanSheetView: View {
     private var pending: [Recording] { library.pendingDownloads() }
 
     private var stage: BeanPhysicalStage.Stage {
+        if isActivelySyncing { return .dock }
+        if device.connectionPaused { return .hero }
         if device.isReady && device.isRecording { return .record }
-        if device.isReady && (device.isInCase == true || isActivelySyncing) { return .dock }
+        if device.isReady && device.isInCase == true { return .dock }
         if device.isReady { return .wear }
         return .hero
     }
@@ -77,6 +80,9 @@ struct BeanSheetView: View {
                 FindBeanView(model: model)
                     .presentationDragIndicator(.visible)
             }
+            .sheet(isPresented: $showBeanSwitcher) {
+                BeanSwitcherSheet(model: model)
+            }
             .onAppear {
                 if router.promptWifiSync {
                     router.promptWifiSync = false
@@ -113,6 +119,15 @@ struct BeanSheetView: View {
             BeanPhysicalStage(stage: stage, finish: BeanFinish(color: device.info?.deviceColor))
 
             VStack(spacing: 5) {
+                if let bean = device.activeBean,
+                   device.knownBeans.count >= 2 || (bean.customName?.isEmpty == false) {
+                    Text("\(bean.displayName) · #\(bean.shortSerial)")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(BeanTheme.inkSecondary)
+                        .padding(.horizontal, 10)
+                        .padding(.vertical, 3)
+                        .background(BeanTheme.well, in: Capsule())
+                }
                 Text(heroHeadline)
                     .font(.system(size: 24, weight: .bold))
                     .tracking(-0.3)
@@ -142,7 +157,19 @@ struct BeanSheetView: View {
 
     @ViewBuilder
     private var primaryActionButton: some View {
-        if !started || device.state == .idle {
+        if device.connectionPaused {
+            Button {
+                hapticCount += 1
+                device.resumeConnection()
+            } label: {
+                Label("Resume connection", systemImage: "play.fill")
+                    .font(.subheadline.weight(.semibold))
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 6)
+            }
+            .buttonStyle(.glassProminent)
+            .tint(BeanTheme.accent)
+        } else if !started || device.state == .idle {
             Button {
                 hapticCount += 1
                 model.connect()
@@ -207,21 +234,40 @@ struct BeanSheetView: View {
                     .buttonStyle(.glass)
                 }
             }
+        } else if !device.isReady && !isActivelySyncing {
+            Button {
+                hapticCount += 1
+                device.reconnectNow()
+            } label: {
+                Label("Scan again", systemImage: "arrow.clockwise")
+                    .font(.subheadline.weight(.semibold))
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 6)
+            }
+            .buttonStyle(.glass)
         }
     }
 
     private var heroHeadline: String {
+        if isActivelySyncing { return library.wifiRunning ? String(localized: "Fast syncing over Wi‑Fi") : String(localized: "Syncing from case") }
+        if device.connectionPaused { return String(localized: "Connection paused") }
         if !started || device.state == .idle { return String(localized: "Ready to pair") }
         if !device.isReady {
             return device.state == .connecting ? String(localized: "Connecting…") : String(localized: "Looking for your bean…")
         }
         if device.isRecording { return String(localized: "Recording now") }
-        if isActivelySyncing { return library.wifiRunning ? String(localized: "Fast syncing over Wi‑Fi") : String(localized: "Syncing from case") }
         if device.isInCase == true { return String(localized: "Resting in charging case") }
-        return String(localized: "On you · Ready to capture")
+        return String(localized: "Connected · Ready to capture")
     }
 
     private var heroSubheadline: String {
+        if isActivelySyncing {
+            if case let .wifi(msg) = library.sync { return msg }
+            return String(localized: "Audio is transferring safely and will be transcribed automatically.")
+        }
+        if device.connectionPaused {
+            return String(localized: "Bluetooth is paused so your Mac or another device can use this bean.")
+        }
         if !started || device.state == .idle {
             return String(localized: "Take your bean out of the case and keep it nearby.")
         }
@@ -230,9 +276,6 @@ struct BeanSheetView: View {
         }
         if device.isRecording {
             return String(localized: "Double-tap the top of the bean anytime to bookmark a key moment.")
-        }
-        if isActivelySyncing {
-            return String(localized: "Audio is transferring safely and will be transcribed automatically.")
         }
         if device.isInCase == true {
             return pending.isEmpty
@@ -489,7 +532,14 @@ struct BeanSheetView: View {
                             }
                         }
                     } else if case let .wifi(msg) = library.sync {
-                        Label(msg, systemImage: "wifi").font(.subheadline)
+                        VStack(alignment: .leading, spacing: 6) {
+                            Label(msg, systemImage: "wifi").font(.subheadline.weight(.medium))
+                            if let p = library.wifiProgress {
+                                ProgressView(value: Double(p.percent) / 100.0).tint(BeanTheme.accent)
+                            } else {
+                                ProgressView().tint(BeanTheme.accent)
+                            }
+                        }
                     } else if case let .failed(why) = library.sync {
                         Label(why, systemImage: "exclamationmark.triangle").font(.caption).foregroundStyle(BeanTheme.signal)
                     }
@@ -534,7 +584,7 @@ struct BeanSheetView: View {
     // MARK: - On-Bean Recordings
 
     private var onBeanRecordingsCard: some View {
-        let onDevice = library.recordings.filter { $0.onDevice && !$0.isDictation }
+        let onDevice = library.recordings.filter { $0.onDevice && !$0.isDictation && library.belongsToActiveDevice($0) }
         return VStack(alignment: .leading, spacing: 8) {
             SectionKicker(title: "On recorder", trailing: onDevice.isEmpty ? nil : "\(onDevice.count)")
             EditorialCard(padding: 16) {
@@ -588,6 +638,26 @@ struct BeanSheetView: View {
 
                     Divider().padding(.leading, 48)
 
+                    Button { showBeanSwitcher = true } label: {
+                        HStack {
+                            Label("Switch bean", systemImage: "arrow.left.arrow.right")
+                                .foregroundStyle(BeanTheme.ink)
+                            Spacer()
+                            if device.knownBeans.count >= 2 {
+                                Text("\(device.knownBeans.count)")
+                                    .font(.caption.monospacedDigit())
+                                    .foregroundStyle(BeanTheme.inkSecondary)
+                            }
+                            Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(BeanTheme.inkTertiary)
+                        }
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 14)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+
+                    Divider().padding(.leading, 48)
+
                     Button { showBinding = true } label: {
                         HStack {
                             Label("Firmware binding key", systemImage: "key")
@@ -621,6 +691,30 @@ struct BeanSheetView: View {
                     .buttonStyle(.plain)
 
                     if started, !Flavor.isDemo {
+                        Divider().padding(.leading, 48)
+                        Button {
+                            hapticCount += 1
+                            if device.connectionPaused {
+                                device.resumeConnection()
+                            } else {
+                                device.pauseConnection()
+                            }
+                        } label: {
+                            HStack {
+                                Label(
+                                    device.connectionPaused ? "Resume connection" : "Pause connection",
+                                    systemImage: device.connectionPaused ? "play.circle" : "pause.circle"
+                                )
+                                .foregroundStyle(device.connectionPaused ? BeanTheme.accent : BeanTheme.ink)
+                                Spacer()
+                            }
+                            .padding(.horizontal, 16)
+                            .padding(.vertical, 14)
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .disabled(!device.connectionPaused && isActivelySyncing)
+
                         Divider().padding(.leading, 48)
                         Button(role: .destructive) { confirmForget = true } label: {
                             HStack {

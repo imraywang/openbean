@@ -481,6 +481,7 @@ struct DeviceFooter: View {
 
     static func status(_ device: DeviceController, _ library: LibraryStore, virtualMic: VirtualMicController? = nil) -> String {
         if device.bindingRequired { return String(localized: "Bind needed") }
+        if device.connectionPaused { return String(localized: "Paused") }
         let virtualMicOnly = virtualMic?.isActive == true && virtualMic?.listeningIn == false
         let userRecording = (device.isRecording || device.info?.recording == true) && !virtualMicOnly
         if userRecording {
