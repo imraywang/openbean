@@ -11,6 +11,7 @@ struct RecordingsTab: View {
     @State private var query = ""
     @State private var source = SourceFilter.all
     @State private var status = StatusFilter.all
+    @State private var selectedBeanSerial: String? = nil
     @State private var path = NavigationPath()
     @State private var selecting = false
     @State private var selection = Set<UInt32>()
@@ -28,6 +29,7 @@ struct RecordingsTab: View {
     private var results: [(recording: Recording, hit: SearchHit?)] {
         library.recordings.compactMap { r in
             guard library.includes(r, in: .all), source.includes(r), library.includes(r, status: status) else { return nil }
+            if let sn = selectedBeanSerial, r.deviceSerial?.lowercased() != sn { return nil }
             guard searching else { return (r, nil) }
             guard let hit = library.search(r, query) else { return nil }
             return (r, hit)
@@ -53,6 +55,9 @@ struct RecordingsTab: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     editorialHeader
+                    if library.device.knownBeans.count >= 2 {
+                        beanFilterStrip
+                    }
                     filterStrip
                     if shownResults.isEmpty && silentItems.isEmpty {
                         emptyCard
@@ -147,6 +152,44 @@ struct RecordingsTab: View {
                 .foregroundStyle(BeanTheme.inkSecondary)
         }
         .padding(.horizontal, 2)
+    }
+
+    private var beanFilterStrip: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                beanFilterPill(title: String(localized: "All beans"), active: selectedBeanSerial == nil) {
+                    selectedBeanSerial = nil
+                }
+                ForEach(library.device.knownBeans) { bean in
+                    let sn = bean.serial.lowercased()
+                    beanFilterPill(title: bean.displayName, active: selectedBeanSerial == sn) {
+                        selectedBeanSerial = sn
+                    }
+                }
+            }
+            .padding(.horizontal, 2)
+        }
+        .scrollClipDisabled()
+    }
+
+    private func beanFilterPill(title: String, active: Bool, action: @escaping () -> Void) -> some View {
+        Button {
+            filterHaptic += 1
+            withAnimation(.spring(response: 0.3, dampingFraction: 0.85)) { action() }
+        } label: {
+            Text(title)
+                .font(.caption.weight(active ? .semibold : .medium))
+                .foregroundStyle(active ? Color.white : BeanTheme.inkSecondary)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 6.5)
+                .background(active ? BeanTheme.accent : BeanTheme.surface, in: Capsule())
+                .overlay {
+                    if !active {
+                        Capsule().strokeBorder(BeanTheme.hairline.opacity(0.75), lineWidth: 0.5)
+                    }
+                }
+        }
+        .buttonStyle(.plain)
     }
 
     private var filterStrip: some View {
@@ -266,10 +309,7 @@ struct RecordingsTab: View {
             }
         } else {
             ToolbarItem(placement: .topBarLeading) {
-                Button { router.showBeanSheet = true } label: {
-                    Image(systemName: "circle.circle")
-                }
-                .accessibilityLabel("Open recorder details")
+                MobileBeanToolbarPill(model: MobileModel.shared)
             }
             ToolbarItem(placement: .topBarTrailing) {
                 Menu {
@@ -337,10 +377,13 @@ struct RecordingsTab: View {
                     .font(.subheadline)
                     .foregroundStyle(BeanTheme.inkSecondary)
                     .multilineTextAlignment(.center)
-                if status != .all {
-                    Button("Show all recordings") { status = .all }
-                        .buttonStyle(.glass)
-                        .padding(.top, 4)
+                if status != .all || selectedBeanSerial != nil {
+                    Button("Show all recordings") {
+                        status = .all
+                        selectedBeanSerial = nil
+                    }
+                    .buttonStyle(.glass)
+                    .padding(.top, 4)
                 }
             }
             .frame(maxWidth: .infinity)

@@ -622,6 +622,16 @@
         }
       }
     },
+    "All beans": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部录音豆"
+          }
+        }
+      }
+    },
     "All done": {
       "localizations": {
         "zh-Hans": {
@@ -1522,6 +1532,16 @@
         }
       }
     },
+    "Configure AI model": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "配置 AI 模型"
+          }
+        }
+      }
+    },
     "Connect": {
       "localizations": {
         "zh-Hans": {
@@ -1548,6 +1568,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "连接 AI 引擎"
+          }
+        }
+      }
+    },
+    "Connect an AI model to generate your daily review.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连接 AI 模型，自动生成每日回顾与待办。"
           }
         }
       }
@@ -4932,6 +4962,16 @@
         }
       }
     },
+    "Quick setup AI": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "快速配置 AI"
+          }
+        }
+      }
+    },
     "Qwen": {
       "localizations": {
         "zh-Hans": {
@@ -5748,6 +5788,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "去设置"
+          }
+        }
+      }
+    },
+    "Set up AI": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "配置 AI"
           }
         }
       }

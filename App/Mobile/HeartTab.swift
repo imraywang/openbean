@@ -103,7 +103,7 @@ struct HeartDayView: View {
         let file = library.notes.diary.day(day)
         let convs = Self.conversations(library, day: day)
         let waiting = untranscribed
-        let onDevice = isToday ? library.recordings.filter { $0.onDevice && !$0.downloaded && !$0.isDictation } : []
+        let onDevice = isToday ? library.pendingDownloads() : []
         let empty = convs.isEmpty && file?.diary == nil && waiting.isEmpty
 
         ScrollView {
@@ -168,7 +168,10 @@ struct HeartDayView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar { toolbar }
         .simultaneousGesture(swipe)
-        .refreshable { await model.device.refreshInfo() }
+        .refreshable {
+            await model.device.refreshInfo()
+            if model.device.isReady { await model.library.refreshDeviceList() }
+        }
         .sensoryFeedback(.selection, trigger: dayHaptic)
         .task(id: library.notes.diary.key(day)) { todos = TodoFile.read(library.notes.diary.key(day)) }
         .onChange(of: router.todayRequests) { _, _ in picked = nil; path = NavigationPath() }
@@ -296,20 +299,7 @@ struct HeartDayView: View {
 
     @ToolbarContentBuilder private var toolbar: some ToolbarContent {
         ToolbarItem(placement: .topBarLeading) {
-            Button {
-                router.showBeanSheet = true
-            } label: {
-                HStack(spacing: 6) {
-                    Circle()
-                        .fill(toolbarDotColor)
-                        .frame(width: 7, height: 7)
-                    Text(toolbarBeanLabel)
-                        .font(.caption.monospacedDigit().weight(.semibold))
-                        .foregroundStyle(BeanTheme.ink)
-                }
-                .padding(.horizontal, 4)
-            }
-            .accessibilityLabel("Open recorder details")
+            MobileBeanToolbarPill(model: model)
         }
 
         ToolbarItemGroup(placement: .topBarTrailing) {
@@ -323,33 +313,6 @@ struct HeartDayView: View {
             }
             .accessibilityLabel("Settings")
         }
-    }
-
-    private var isWifiSyncing: Bool {
-        if library.wifiRunning { return true }
-        if case .wifi = library.sync { return true }
-        return false
-    }
-
-    private var toolbarDotColor: Color {
-        if device.bindingRequired { return BeanTheme.ochre }
-        if isWifiSyncing { return BeanTheme.accent }
-        if device.connectionPaused { return BeanTheme.inkTertiary }
-        if !device.isReady { return BeanTheme.inkTertiary }
-        if device.isRecording { return BeanTheme.signal }
-        if device.isInCase == true { return BeanTheme.slate }
-        return BeanTheme.sage
-    }
-
-    private var toolbarBeanLabel: String {
-        if device.bindingRequired { return String(localized: "Key needed") }
-        if isWifiSyncing {
-            return library.wifiProgress.map { "Wi‑Fi \($0.percent)%" } ?? "Wi‑Fi"
-        }
-        if device.connectionPaused { return String(localized: "Paused") }
-        if !device.isReady { return String(localized: "Bean") }
-        if let b = device.battery ?? device.info?.micBattery { return "\(b)%" }
-        return String(localized: "Connected")
     }
 
     // MARK: - Waiting Transcription Banner

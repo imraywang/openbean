@@ -359,3 +359,63 @@ struct WearableStatusCard: View {
         return items
     }
 }
+
+/// Shared live hardware status pill for navigation toolbars (Today & Memories).
+struct MobileBeanToolbarPill: View {
+    let model: MobileModel
+    @Bindable private var router = MobileRouter.shared
+
+    private var device: DeviceController { model.device }
+    private var library: LibraryStore { model.library }
+
+    private var isWifiSyncing: Bool {
+        if library.wifiRunning { return true }
+        if case .wifi = library.sync { return true }
+        return false
+    }
+
+    private var dotColor: Color {
+        if device.bindingRequired { return BeanTheme.ochre }
+        if isWifiSyncing { return BeanTheme.accent }
+        if device.connectionPaused { return BeanTheme.inkTertiary }
+        if !device.isReady { return BeanTheme.inkTertiary }
+        if device.isRecording { return BeanTheme.signal }
+        if device.isInCase == true { return BeanTheme.slate }
+        return BeanTheme.sage
+    }
+
+    private var label: String {
+        if device.bindingRequired { return String(localized: "Key needed") }
+        if isWifiSyncing {
+            return library.wifiProgress.map { "Wi‑Fi \($0.percent)%" } ?? "Wi‑Fi"
+        }
+        if device.connectionPaused { return String(localized: "Paused") }
+        if !device.isReady { return String(localized: "Bean") }
+        let activeBadge: String? = device.knownBeans.count >= 2
+            ? device.activeSerial.flatMap { device.knownBean(serial: $0)?.compactBadge }
+            : nil
+        if let b = device.battery ?? device.info?.micBattery {
+            if let badge = activeBadge { return "\(badge) · \(b)%" }
+            return "\(b)%"
+        }
+        return activeBadge ?? String(localized: "Connected")
+    }
+
+    var body: some View {
+        Button {
+            router.showBeanSheet = true
+        } label: {
+            HStack(spacing: 6) {
+                Circle()
+                    .fill(dotColor)
+                    .frame(width: 7, height: 7)
+                Text(label)
+                    .font(.caption.monospacedDigit().weight(.semibold))
+                    .foregroundStyle(BeanTheme.ink)
+                    .lineLimit(1)
+            }
+            .padding(.horizontal, 4)
+        }
+        .accessibilityLabel("Open recorder details")
+    }
+}

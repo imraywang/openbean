@@ -8,6 +8,7 @@ struct KnownBean: Codable, Identifiable, Equatable, Hashable, Sendable {
     var serial: String
     var id: String { serial }
     var peripheralID: String?
+    var bleMac: String? = nil
     var customName: String?
     var colorRaw: UInt8?
     var totalKB: UInt32?

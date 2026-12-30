@@ -111,6 +111,7 @@ final class DiaryService {
     /// 给这条录音还没有段摘要的段写段摘要（force：全部重写）。全部写完返回 true；服务不可用或出错返回 false（写日志）
     @discardableResult
     func summarizeConversations(_ id: UInt32, force: Bool, labelsNewer: Bool = false) async -> Bool {
+        guard notes?.backend != nil else { return false }
         do { try await summarize(id, force: force, labelsNewer: labelsNewer); return true } catch {
             if let deferred = error as? Deferred {
                 Log.write("段摘要 \(id)：上次的回复不能用，\(deferred.text)")
@@ -242,7 +243,7 @@ final class DiaryService {
 
     /// 启动、打开开关时：今天和昨天（排进队列；先等切段补算跑完）
     func catchUp() {
-        guard settings.mode.writesDiary, let notes, let library else { return }
+        guard settings.mode.writesDiary, let notes, notes.backend != nil, let library else { return }
         let today = boundary.day(of: Date())
         let keys = [key(boundary.day(today, offsetBy: -1)), key(today)]
         notes.enqueue { [weak self] in
@@ -314,6 +315,10 @@ final class DiaryService {
             missing.insert(key)
             revision += 1
             return .written
+        }
+        guard notes.backend != nil else {
+            problems[key] = nil
+            return .serviceUnavailable
         }
         // 先把段摘要补齐；没补齐就不写（不写半成品）。手动写这天时，标签比摘要新的段也重写（只这一天的段）
         let stale = force ? Set(included.filter { labelsNewer($0.0, $0.1) }.map(\.0.id)) : []

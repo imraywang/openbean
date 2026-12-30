@@ -320,6 +320,25 @@ struct DiarySections: View {
                             Text("Too little was said on this day for a full journal; your captured moments are listed below.")
                                 .font(.subheadline)
                                 .foregroundStyle(BeanTheme.inkSecondary)
+                        } else if model.library.notes.backend == nil, !conversations.isEmpty {
+                            HStack(spacing: 12) {
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text("Connect an AI model to generate your daily review.")
+                                        .font(.subheadline)
+                                        .foregroundStyle(BeanTheme.inkSecondary)
+                                    if copiedDayForAI {
+                                        Label("Copied for AI", systemImage: "checkmark")
+                                            .font(.caption)
+                                            .foregroundStyle(BeanTheme.sage)
+                                    }
+                                }
+                                Spacer(minLength: 8)
+                                Button("Set up AI") {
+                                    showingAISetup = true
+                                }
+                                .buttonStyle(.glass)
+                                .controlSize(.small)
+                            }
                         } else if let p = diaryService.problem(day) {
                             VStack(alignment: .leading, spacing: 10) {
                                 Label(Self.problemText(p), systemImage: "exclamationmark.triangle")

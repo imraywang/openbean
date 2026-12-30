@@ -12,6 +12,7 @@ struct MobileSettingsTab: View {
     @Environment(\.dismiss) private var dismiss
     @State private var path: [SettingsRoute] = SettingsRoute.initial
     @State private var availability = OnDeviceLLM.availability
+    @State private var showQuickAISetup = false
     @Environment(\.scenePhase) private var phase
 
     var body: some View {
@@ -36,6 +37,15 @@ struct MobileSettingsTab: View {
                 Section {
                     NavigationLink(value: SettingsRoute.model) {
                         LabeledContent("Model", value: modelSummary)
+                    }
+                    if settings.llmBackend == nil {
+                        Button {
+                            showQuickAISetup = true
+                        } label: {
+                            Label("Quick setup AI", systemImage: "sparkles")
+                                .font(.subheadline.weight(.medium))
+                                .foregroundStyle(BeanTheme.accent)
+                        }
                     }
                     if settings.llmChoice == .none {
                         Label(availability.isAvailable ? String(localized: "Choose a model to turn on summaries.")
@@ -154,6 +164,11 @@ struct MobileSettingsTab: View {
             }
             .onAppear { availability = OnDeviceLLM.availability }
             .onChange(of: phase) { _, p in if p == .active { availability = OnDeviceLLM.availability } }
+            .sheet(isPresented: $showQuickAISetup) {
+                MobileQuickAISetupSheet(settings: model.settings, onConfigured: {
+                    model.library.notes.diary.catchUp()
+                })
+            }
         }
     }
 

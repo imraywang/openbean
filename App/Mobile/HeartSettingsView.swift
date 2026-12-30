@@ -37,21 +37,11 @@ struct HeartSettingsView: View {
             Group {
                 Section {
                     serviceRow
-                    Button("Change in Settings") { MobileRouter.shared.showSettingsSheet = true }
+                    NavigationLink("Configure AI model") { ModelChoiceView(model: model) }
                 } header: {
                     Text("LLM service")
                 } footer: {
                     Text("Recordings are still synced and transcribed without it; the diary and conversation summaries are written once it's reachable.")
-                }
-
-                Section {
-                    Picker("A day starts at", selection: $settings.dayStartHour) {
-                        ForEach(0..<7) { h in Text(verbatim: Self.hour(h)).tag(h) }
-                    }
-                } header: {
-                    Text("Each day")
-                } footer: {
-                    Text("With 4:00 AM, a conversation at 2 AM still counts as the day before.")
                 }
 
                 Section {
