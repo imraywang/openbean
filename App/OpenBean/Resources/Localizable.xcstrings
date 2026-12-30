@@ -22,16 +22,6 @@
         }
       }
     },
-    " · battery %lld%%": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": " · 电量 %lld%%"
-          }
-        }
-      }
-    },
     "%.1f s": {
       "localizations": {
         "zh-Hans": {
@@ -58,6 +48,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%.1f 秒 · 定稿"
+          }
+        }
+      }
+    },
+    "%@ (%@)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (%@)"
           }
         }
       }
@@ -102,6 +102,16 @@
         }
       }
     },
+    "%@ · %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@"
+          }
+        }
+      }
+    },
     "%@ – %@": {
       "localizations": {
         "zh-Hans": {
@@ -118,16 +128,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@，%@"
-          }
-        }
-      }
-    },
-    "%@, charging": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@，充电中"
           }
         }
       }
@@ -158,6 +158,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld 字 · %@"
+          }
+        }
+      }
+    },
+    "%lld dBm": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld dBm"
           }
         }
       }
@@ -262,16 +272,6 @@
         }
       }
     },
-    "%lld new recordings are on the recorder. Sync them once it connects.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "开放豆上有 %lld 条新录音，连上后就能同步。"
-          }
-        }
-      }
-    },
     "%lld new recordings are waiting on the bean.": {
       "localizations": {
         "zh-Hans": {
@@ -293,16 +293,6 @@
       }
     },
     "%lld new recordings on the bean": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "开放豆上有 %lld 条新录音"
-          }
-        }
-      }
-    },
-    "%lld new recordings on the recorder": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
@@ -338,16 +328,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "%lld / %lld"
-          }
-        }
-      }
-    },
-    "%lld of %lld done": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已完成 %1$lld / %2$lld"
           }
         }
       }
@@ -542,26 +522,6 @@
         }
       }
     },
-    "A soft tick when the bar turns into a microphone": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "悬浮条变成麦克风时轻响一声"
-          }
-        }
-      }
-    },
-    "A too-short phrase pause chops sentences and hurts accuracy. Restart OpenBean after changing it.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "定稿停顿太短会把句子切碎、降低准确率。修改后需要重启 OpenBean。"
-          }
-        }
-      }
-    },
     "AI Assistants (MCP)": {
       "localizations": {
         "zh-Hans": {
@@ -622,16 +582,6 @@
         }
       }
     },
-    "About": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "关于"
-          }
-        }
-      }
-    },
     "About %@ over Bluetooth": {
       "localizations": {
         "zh-Hans": {
@@ -648,46 +598,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "经蓝牙大约要 %@。"
-          }
-        }
-      }
-    },
-    "About %@ over Bluetooth. Use Sync in the toolbar.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "蓝牙约需 %@，用工具栏里的「同步」。"
-          }
-        }
-      }
-    },
-    "About 100× faster than Bluetooth. Your Mac joins the recorder's own Wi‑Fi and is offline for about a minute, then reconnects to your usual network.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "比蓝牙快约 100 倍。Mac 会临时加入开放豆自己的 Wi‑Fi，断网约一分钟，之后自动连回原来的网络。"
-          }
-        }
-      }
-    },
-    "About this recorder": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "设备信息"
-          }
-        }
-      }
-    },
-    "Accessibility permission granted": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "辅助功能已授权"
           }
         }
       }
@@ -822,16 +732,6 @@
         }
       }
     },
-    "Agents": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Agent"
-          }
-        }
-      }
-    },
     "All": {
       "localizations": {
         "zh-Hans": {
@@ -878,26 +778,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "允许 AI 助手读取完整转写"
-          }
-        }
-      }
-    },
-    "Allow typing into other apps": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "允许打字到其他 App"
-          }
-        }
-      }
-    },
-    "Allowed": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已允许"
           }
         }
       }
@@ -982,22 +862,22 @@
         }
       }
     },
-    "Any OpenAI-compatible service works: llama.cpp (llama-server), Ollama or LM Studio on this Mac, or cloud services such as DeepSeek, Qwen, Kimi and OpenAI. The API key is kept in your keychain.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "支持任何 OpenAI 兼容服务：本机的 llama.cpp（llama-server）、Ollama、LM Studio，或 DeepSeek、通义千问、Kimi、OpenAI 等云端服务。API Key 保存在钥匙串里。"
-          }
-        }
-      }
-    },
     "Apple Intelligence (On-device)": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "Apple 智能（本机端侧）"
+          }
+        }
+      }
+    },
+    "Apple Intelligence is still preparing the on-device model.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apple 智能仍在准备本机模型。"
           }
         }
       }
@@ -1232,16 +1112,6 @@
         }
       }
     },
-    "Battery": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "电量"
-          }
-        }
-      }
-    },
     "Battery, storage, diagnostics, and find my bean": {
       "localizations": {
         "zh-Hans": {
@@ -1402,16 +1272,6 @@
         }
       }
     },
-    "Bluetooth is paused so your Mac or another device can use this bean.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "蓝牙连接已暂停，可交给 Mac 或其他设备使用。"
-          }
-        }
-      }
-    },
     "Browse Memories": {
       "localizations": {
         "zh-Hans": {
@@ -1532,16 +1392,6 @@
         }
       }
     },
-    "Check for Updates…": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "检查更新…"
-          }
-        }
-      }
-    },
     "Check now": {
       "localizations": {
         "zh-Hans": {
@@ -1558,16 +1408,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "检查大模型服务"
-          }
-        }
-      }
-    },
-    "Check the recorder for new recordings": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "检查开放豆上有没有新录音"
           }
         }
       }
@@ -1687,7 +1527,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "选择 OpenBean 用什么方式生成摘要和 AI 成稿，之后随时可在「设置」里更改。"
+            "value": "选择 OpenBean 生成摘要与整理成稿的方式，随时可在「设置」中更改。"
           }
         }
       }
@@ -1732,42 +1572,12 @@
         }
       }
     },
-    "Clean up each sentence with an LLM": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "用大模型逐句润色"
-          }
-        }
-      }
-    },
     "Clean up filler words": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "隐藏语气词与重复"
-          }
-        }
-      }
-    },
-    "Clean up with an LLM": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "用大模型润色"
-          }
-        }
-      }
-    },
-    "Clean-up": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "润色"
           }
         }
       }
@@ -1848,16 +1658,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "点击任意一句即可从此处播放。⚑ 表示你在开放豆上双击标记的时刻。"
-          }
-        }
-      }
-    },
-    "Click in the box, press the recorder's button, wait for “Listening”, then speak. Press the button again to finish. The keyboard shortcut %@ does the same.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "点一下下面的输入框，按开放豆的按键，看到「正在听」后开始说话，说完再按一下结束。快捷键 %@ 也可以。"
           }
         }
       }
@@ -2112,36 +1912,6 @@
         }
       }
     },
-    "Connected · %@": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已连接 · %@"
-          }
-        }
-      }
-    },
-    "Connected · syncing": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已连接 · 正在同步"
-          }
-        }
-      }
-    },
-    "Connected · voice typing": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已连接 · 正在语音输入"
-          }
-        }
-      }
-    },
     "Connected, but the API key was rejected": {
       "localizations": {
         "zh-Hans": {
@@ -2188,16 +1958,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "连接失败：%@"
-          }
-        }
-      }
-    },
-    "Connection paused": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已暂停连接"
           }
         }
       }
@@ -2272,16 +2032,6 @@
         }
       }
     },
-    "Copy Claude Code command": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "拷贝 Claude Code 命令"
-          }
-        }
-      }
-    },
     "Copy MCP Config (JSON)": {
       "localizations": {
         "zh-Hans": {
@@ -2318,16 +2068,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "复制本周给 AI"
-          }
-        }
-      }
-    },
-    "Copy configuration": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "拷贝配置"
           }
         }
       }
@@ -2418,16 +2158,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "连不上开放豆"
-          }
-        }
-      }
-    },
-    "Couldn't delete from the recorder": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "没能从开放豆删除"
           }
         }
       }
@@ -2652,16 +2382,6 @@
         }
       }
     },
-    "Delete": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "删除"
-          }
-        }
-      }
-    },
     "Delete %lld voice-typing files (%@ in total) from the recorder?": {
       "localizations": {
         "zh-Hans": {
@@ -2722,16 +2442,6 @@
         }
       }
     },
-    "Delete from recorder…": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "从开放豆删除…"
-          }
-        }
-      }
-    },
     "Delete local copy": {
       "localizations": {
         "zh-Hans": {
@@ -2768,16 +2478,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "同步并转写完成后，从开放豆删除这条录音"
-          }
-        }
-      }
-    },
-    "Delete this recording from the recorder?": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "从开放豆删除这条录音？"
           }
         }
       }
@@ -3252,32 +2952,12 @@
         }
       }
     },
-    "Edit personal word list…": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "编辑个人词表…"
-          }
-        }
-      }
-    },
     "Edit word list…": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "编辑词表…"
-          }
-        }
-      }
-    },
-    "End a phrase after a pause of": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "停顿多久定稿一句"
           }
         }
       }
@@ -3392,16 +3072,6 @@
         }
       }
     },
-    "Fast & compact (~240 MB) · Great for Mandarin, English, Cantonese, Japanese & Korean": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "轻量快速（约 240 MB）· 适合普通话、英文、粤语、日语和韩语"
-          }
-        }
-      }
-    },
     "Field notes": {
       "localizations": {
         "zh-Hans": {
@@ -3482,12 +3152,12 @@
         }
       }
     },
-    "For agents (MCP)": {
+    "Follow System": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "给 agent 用（MCP）"
+            "value": "跟随系统"
           }
         }
       }
@@ -3528,26 +3198,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "忽略此开放豆…"
-          }
-        }
-      }
-    },
-    "Forget this recorder?": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "忘记这颗开放豆？"
-          }
-        }
-      }
-    },
-    "Forget this recorder…": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "忘记这颗开放豆…"
           }
         }
       }
@@ -3712,26 +3362,6 @@
         }
       }
     },
-    "Groups each recording into Speaker 1, Speaker 2, and so on using the same 28 MB local voice model.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "复用同一个 28 MB 本机声纹模型，将录音自动标注为说话人 1、说话人 2 等。"
-          }
-        }
-      }
-    },
-    "Has to-dos": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "有待办"
-          }
-        }
-      }
-    },
     "Health & hardware": {
       "localizations": {
         "zh-Hans": {
@@ -3822,16 +3452,6 @@
         }
       }
     },
-    "Hide list": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "隐藏列表"
-          }
-        }
-      }
-    },
     "Hides fillers and repeats while keeping the original transcript intact.": {
       "localizations": {
         "zh-Hans": {
@@ -3852,16 +3472,6 @@
         }
       }
     },
-    "Higher Chinese accuracy (~776 MB) · Stronger on accents & noisy meetings": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "中文精度更高（约 776 MB）· 口音与嘈杂会议场景更稳"
-          }
-        }
-      }
-    },
     "Highlights": {
       "localizations": {
         "zh-Hans": {
@@ -3878,16 +3488,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "记录已关闭，新的语音输入不会保存在这里。"
-          }
-        }
-      }
-    },
-    "History is off. Turn it on in Settings to keep new voice typing here.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "记录已关闭。在设置里打开后，新的语音输入会保存在这里。"
           }
         }
       }
@@ -4142,16 +3742,6 @@
         }
       }
     },
-    "Keep voice typing history on this Mac": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在本机保存语音输入记录"
-          }
-        }
-      }
-    },
     "Keep your bean connected to your Mac, then select **OpenBean Microphone** in System Settings → Sound → Input or inside Doubao, WeType, Zoom, or any voice app. Your bean streams automatically whenever an app listens.": {
       "localizations": {
         "zh-Hans": {
@@ -4222,16 +3812,6 @@
         }
       }
     },
-    "Keyboard shortcut": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "快捷键"
-          }
-        }
-      }
-    },
     "LLM service connected": {
       "localizations": {
         "zh-Hans": {
@@ -4268,6 +3848,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "自动标注说话人 1、说话人 2 等；在转写页点击任意标签即可重命名。"
+          }
+        }
+      }
+    },
+    "Language": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "语言"
           }
         }
       }
@@ -4348,36 +3938,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "允许 Agent（MCP）读取心力模式录音的原文"
-          }
-        }
-      }
-    },
-    "Let your own AI agent (Claude Code, Claude Desktop, Cursor…) read your recordings: list them by date, read summaries and transcripts, and search what was said.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "让你自己的 AI agent（Claude Code、Claude Desktop、Cursor 等）读取你的录音：按日期列出、读摘要和转写、搜索说过的话。"
-          }
-        }
-      }
-    },
-    "Library": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "录音库"
-          }
-        }
-      }
-    },
-    "Library folder": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "录音库文件夹"
           }
         }
       }
@@ -4523,16 +4083,6 @@
       }
     },
     "Looking for your bean…": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "正在寻找开放豆…"
-          }
-        }
-      }
-    },
-    "Looking for your recorder…": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
@@ -4692,16 +4242,6 @@
         }
       }
     },
-    "Model name": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "模型名"
-          }
-        }
-      }
-    },
     "Model not found on server.": {
       "localizations": {
         "zh-Hans": {
@@ -4748,16 +4288,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "慢慢靠近，观察信号环是否增强。"
-          }
-        }
-      }
-    },
-    "Multilingual powerhouse (~1.04 GB) · Best for mixed accents & 99 languages": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "多语种强力模型（约 1.04 GB）· 适合口音混杂及 99 种语言"
           }
         }
       }
@@ -4832,52 +4362,12 @@
         }
       }
     },
-    "Needs Accessibility permission": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "需要辅助功能权限"
-          }
-        }
-      }
-    },
-    "Needs Accessibility permission. When off, the text is copied to the clipboard.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "需要辅助功能权限；关掉则只拷贝到剪贴板。"
-          }
-        }
-      }
-    },
     "Needs the voice model (28 MB).": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "需要声纹模型（28 MB）。"
-          }
-        }
-      }
-    },
-    "New paragraph after a pause of": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "停顿多久换段"
-          }
-        }
-      }
-    },
-    "Next day": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "后一天"
           }
         }
       }
@@ -4972,62 +4462,12 @@
         }
       }
     },
-    "No recordings": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "没有录音"
-          }
-        }
-      }
-    },
-    "No recordings are waiting on the recorder.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "开放豆上没有等着同步的录音。"
-          }
-        }
-      }
-    },
     "No recordings are waiting on your bean.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "开放豆上没有待同步的录音。"
-          }
-        }
-      }
-    },
-    "No recordings on this day": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "这一天没有录音"
-          }
-        }
-      }
-    },
-    "No recordings yet": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "还没有录音"
-          }
-        }
-      }
-    },
-    "No recordings yet today": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "今天还没有录音"
           }
         }
       }
@@ -5142,16 +4582,6 @@
         }
       }
     },
-    "Not connected · OpenBean keeps trying": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "未连接 · OpenBean 正在重试"
-          }
-        }
-      }
-    },
     "Not connected · OpenBean keeps trying automatically.": {
       "localizations": {
         "zh-Hans": {
@@ -5218,16 +4648,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "连不上：%@"
-          }
-        }
-      }
-    },
-    "Not recording": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "未在录音"
           }
         }
       }
@@ -5392,32 +4812,12 @@
         }
       }
     },
-    "On recorder": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在开放豆上"
-          }
-        }
-      }
-    },
     "On your bean": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "仍在开放豆上"
-          }
-        }
-      }
-    },
-    "On your recorder": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在开放豆上"
           }
         }
       }
@@ -5468,16 +4868,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "每条录音一个 Markdown 文件，包含摘要和转写，例如放进 Obsidian 知识库。音频仍留在录音库里。"
-          }
-        }
-      }
-    },
-    "One term per line: names, product names, jargon. OpenBean fixes same-sounding names and spelling to these without an LLM, in voice typing and in library transcripts (where only terms of three or more characters are fixed by sound); clean-up prefers them too. For a word it keeps mishearing, add what it hears after an equals sign: Claude Code = cloud code, 克劳德 code": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "每行一个词：人名、产品名、术语。不用大模型也会把读音相同的错字和英文写法改成这些词，语音输入和录音库的转写都用（转写里只按读音纠正三个字以上的词）；润色时也优先用它们。总被认错的词，在等号后面写上它被认成的样子：Claude Code = cloud code, 克劳德 code"
           }
         }
       }
@@ -5632,16 +5022,6 @@
         }
       }
     },
-    "Open System Settings": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "打开系统设置"
-          }
-        }
-      }
-    },
     "Open Today": {
       "localizations": {
         "zh-Hans": {
@@ -5668,16 +5048,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "在 OpenBean 中打开今天"
-          }
-        }
-      }
-    },
-    "Open in Library": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在录音库里打开"
           }
         }
       }
@@ -5792,16 +5162,6 @@
         }
       }
     },
-    "OpenBean disconnects and searches again. Nothing on the recorder changes.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OpenBean 会断开并重新搜索，开放豆上的内容不会有任何改动。"
-          }
-        }
-      }
-    },
     "OpenBean disconnects and searches again. Nothing on your bean changes.": {
       "localizations": {
         "zh-Hans": {
@@ -5838,16 +5198,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "OpenBean 会一直重试。一分钟后还连不上，就把开放豆放回充电盒再拿出来。"
-          }
-        }
-      }
-    },
-    "OpenBean never pairs, unbinds, resets or updates the recorder. It deletes a recording from the recorder only when you ask and that recording is safely on this Mac, or, after voice typing, the file it created for that dictation (see Settings).": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OpenBean 不会对开放豆做配对、解绑、恢复出厂或固件升级；只在你要求、且录音已经完整保存在这台 Mac 上时删除开放豆上的录音，或在语音输入结束后删掉它为这次语音输入新建的文件（见设置）。"
           }
         }
       }
@@ -5932,16 +5282,6 @@
         }
       }
     },
-    "Output": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "输出"
-          }
-        }
-      }
-    },
     "Over Bluetooth when the bean connects or returns to its case": {
       "localizations": {
         "zh-Hans": {
@@ -5998,16 +5338,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "粘贴 d3200-auth.json 内容（含 \"accountId\" 和 \"bindingKeyHex\"）。"
-          }
-        }
-      }
-    },
-    "Paste the configuration into your agent's mcpServers settings (Claude Desktop: Settings → Developer → Edit Config), or run the command in Terminal for Claude Code. Read-only: it can't change, delete or record anything, and can't reach audio or voice typing. It runs only while an agent starts it. The transcripts and summaries it reads go to the agent you connect and the model behind it.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "把配置粘贴到 agent 的 mcpServers 设置里（Claude Desktop：设置 → 开发者 → 编辑配置）；Claude Code 则在终端里运行上面这行命令。只读：不能修改、删除或录音，也读不到音频和语音输入记录。只在 agent 启动它时运行。它读到的转写和摘要会交给你连接的那个 agent 和它背后的模型。"
           }
         }
       }
@@ -6088,26 +5418,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "让给语音输入，稍后继续"
-          }
-        }
-      }
-    },
-    "Paused so another device can connect.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已暂停，可交给其他设备使用。"
-          }
-        }
-      }
-    },
-    "Pauses and layout": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "停顿与排版"
           }
         }
       }
@@ -6212,16 +5522,6 @@
         }
       }
     },
-    "Play a sound when it's ready to listen": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "可以开始说话时提示一声"
-          }
-        }
-      }
-    },
     "Playback": {
       "localizations": {
         "zh-Hans": {
@@ -6267,7 +5567,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "成稿"
+            "value": "AI 成稿"
           }
         }
       }
@@ -6277,7 +5577,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "由 %@ 整理成稿 · 原始转写和时间戳未做修改。"
+            "value": "由 %@ 整理 · 原始转写与时间戳未做改动。"
           }
         }
       }
@@ -6362,36 +5662,6 @@
         }
       }
     },
-    "Press the recorder's button and speak; the text is typed where your cursor is.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "按开放豆的按键说话，文字会打进光标所在的位置。"
-          }
-        }
-      }
-    },
-    "Press the recorder's button to type with your voice": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "按开放豆按键，用说话代替打字"
-          }
-        }
-      }
-    },
-    "Press the recorder's button, speak, then press it again. The text goes where your cursor is.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "按一下开放豆的按键说话，再按一下结束，文字会打到光标所在的位置。"
-          }
-        }
-      }
-    },
     "Press the shortcut…": {
       "localizations": {
         "zh-Hans": {
@@ -6432,32 +5702,12 @@
         }
       }
     },
-    "Previous day": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "前一天"
-          }
-        }
-      }
-    },
     "Previous day (⌘←)": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "前一天（⌘←）"
-          }
-        }
-      }
-    },
-    "Previous day with recordings: %@": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "上一个有录音的日子：%@"
           }
         }
       }
@@ -6487,7 +5737,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "私密、免费、即开即用，无需 API Key。"
+            "value": "私密、免费、开箱即用，无需 API Key。"
           }
         }
       }
@@ -6607,7 +5857,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "重新成稿"
+            "value": "重新整理成稿"
           }
         }
       }
@@ -6792,36 +6042,6 @@
         }
       }
     },
-    "Recorder button": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "开放豆按键"
-          }
-        }
-      }
-    },
-    "Recorder connected": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "开放豆已连接"
-          }
-        }
-      }
-    },
-    "Recorder details": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "开放豆详情"
-          }
-        }
-      }
-    },
     "Recorder firmware": {
       "localizations": {
         "zh-Hans": {
@@ -6942,26 +6162,6 @@
         }
       }
     },
-    "Recordings from the recorder show up here by day after you sync them.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "开放豆上录的音同步之后，会按天出现在这里。"
-          }
-        }
-      }
-    },
-    "Recordings made on the recorder come to this Mac and are transcribed here.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "开放豆上的录音会同步到这台 Mac，并在这里转成文字。"
-          }
-        }
-      }
-    },
     "Recordings stay on the Heart bean": {
       "localizations": {
         "zh-Hans": {
@@ -6978,26 +6178,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "录音同步后仍留在开放豆上"
-          }
-        }
-      }
-    },
-    "Recordings you make on the recorder show up here after you sync them to this Mac with Sync in the toolbar.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在开放豆上录的音，用工具栏里的「同步」传到这台 Mac 后会出现在这里。"
-          }
-        }
-      }
-    },
-    "Records on the recorder without voice typing — for meetings and notes. Sync it to the library afterwards.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "只在开放豆上录音、不做语音输入，适合会议和随手记，之后可同步到录音库。"
           }
         }
       }
@@ -7112,16 +6292,6 @@
         }
       }
     },
-    "Removes filler words, fixes likely homophones using your word list and keeps your wording.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "去掉口头禅，按个人词表纠正同音字，保留你的说法。"
-          }
-        }
-      }
-    },
     "Removes fillers and repeats while keeping the original transcript intact.": {
       "localizations": {
         "zh-Hans": {
@@ -7212,12 +6382,32 @@
         }
       }
     },
-    "Resume": {
+    "Requires macOS 26 or later. Choose a local or cloud model.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "恢复"
+            "value": "需要 macOS 26 或更高版本，请选择本地或云端模型。"
+          }
+        }
+      }
+    },
+    "Restart OpenBean to apply the new language.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重启 OpenBean 后生效。"
+          }
+        }
+      }
+    },
+    "Restart now": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "立即重启"
           }
         }
       }
@@ -7298,16 +6488,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "就在你身边"
-          }
-        }
-      }
-    },
-    "Runs on this Mac with SenseVoice": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "用 SenseVoice 在本机转写"
           }
         }
       }
@@ -7492,32 +6672,12 @@
         }
       }
     },
-    "Search titles and transcripts": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "搜索标题和转写内容"
-          }
-        }
-      }
-    },
     "Searching…": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "正在搜索…"
-          }
-        }
-      }
-    },
-    "Searching… Take the recorder out of its case.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "正在搜索… 请把开放豆从充电盒里拿出来。"
           }
         }
       }
@@ -7638,16 +6798,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "服务"
-          }
-        }
-      }
-    },
-    "Server address": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "服务地址"
           }
         }
       }
@@ -7812,16 +6962,6 @@
         }
       }
     },
-    "Shortcut: %@": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "快捷键：%@"
-          }
-        }
-      }
-    },
     "Show": {
       "localizations": {
         "zh-Hans": {
@@ -7872,16 +7012,6 @@
         }
       }
     },
-    "Shown on the Voice typing page and in Today": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "显示在语音输入页和「今天」里"
-          }
-        }
-      }
-    },
     "Signal is strong. Look around your immediate area.": {
       "localizations": {
         "zh-Hans": {
@@ -7897,7 +7027,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "暂不连接，直接复制给 AI"
+            "value": "跳过，直接复制给我的 AI"
           }
         }
       }
@@ -7958,26 +7088,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "语音引擎"
-          }
-        }
-      }
-    },
-    "Speech is recognised on this Mac, offline.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "语音在本机离线识别。"
-          }
-        }
-      }
-    },
-    "Speech models": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "语音模型"
           }
         }
       }
@@ -8048,16 +7158,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "开始录音"
-          }
-        }
-      }
-    },
-    "Start voice typing": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "开始语音输入"
           }
         }
       }
@@ -8142,16 +7242,6 @@
         }
       }
     },
-    "Still on the recorder. It's transcribed after you sync it.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "还在开放豆上，同步后会自动转写。"
-          }
-        }
-      }
-    },
     "Still on your bean. Sync to read the transcript.": {
       "localizations": {
         "zh-Hans": {
@@ -8202,16 +7292,6 @@
         }
       }
     },
-    "Stop voice typing": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "停止语音输入"
-          }
-        }
-      }
-    },
     "Stopping live preview…": {
       "localizations": {
         "zh-Hans": {
@@ -8228,16 +7308,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "停止并保存开放豆当前的录音。"
-          }
-        }
-      }
-    },
-    "Storage": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "存储空间"
           }
         }
       }
@@ -8298,16 +7368,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "摘要由苹果端侧模型在这台 iPhone 上完成，任何内容都不会离开手机。"
-          }
-        }
-      }
-    },
-    "Summaries with action items show up here.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "摘要里有待办事项的录音会出现在这里。"
           }
         }
       }
@@ -8398,16 +7458,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "切换识别模型…"
-          }
-        }
-      }
-    },
-    "Switch to %@ to download this recording.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "请切换到「%@」后再下载这条录音。"
           }
         }
       }
@@ -8522,16 +7572,6 @@
         }
       }
     },
-    "Sync downloads recordings from your recorder.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "点「同步」从开放豆下载录音。"
-          }
-        }
-      }
-    },
     "Sync failed: %@": {
       "localizations": {
         "zh-Hans": {
@@ -8588,26 +7628,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "同步进度"
-          }
-        }
-      }
-    },
-    "Sync recordings": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "同步录音"
-          }
-        }
-      }
-    },
-    "Sync recordings to your Mac and get searchable transcripts.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "把录音同步到 Mac，得到可搜索的文字稿。"
           }
         }
       }
@@ -8678,16 +7698,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "正在同步长录音，约剩 %@。同步完就能用语音输入。"
-          }
-        }
-      }
-    },
-    "Syncing recordings from the recorder": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "正在从开放豆同步录音"
           }
         }
       }
@@ -8798,26 +7808,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "请取出开放豆以建立蓝牙连接。"
-          }
-        }
-      }
-    },
-    "Take the recorder out of its case to connect.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "把开放豆从充电盒里拿出来就会连接。"
-          }
-        }
-      }
-    },
-    "Take the recorder out of its case to connect. Its recordings show up here after you sync them.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "把开放豆从充电盒里拿出来就会连接，同步后录音会出现在这里。"
           }
         }
       }
@@ -9062,32 +8052,12 @@
         }
       }
     },
-    "The recorder is already recording. Press its button to stop, then try again.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "开放豆正在录音。先按开放豆上的按键停止，再开始语音输入。"
-          }
-        }
-      }
-    },
     "The recorder is recording. Stop it first.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "开放豆正在录音，请先停下。"
-          }
-        }
-      }
-    },
-    "The recorder isn't connected": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "开放豆没连上"
           }
         }
       }
@@ -9112,16 +8082,6 @@
         }
       }
     },
-    "The text of each sentence is sent to %@. Audio and speech recognition stay on this Mac.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "每句话的文字会发送到 %@；录音和语音识别仍在这台 Mac 上。"
-          }
-        }
-      }
-    },
     "These files were never downloaded to this Mac. Some may have been continued by later voice typing, so they can be longer than one dictation. This cannot be undone.": {
       "localizations": {
         "zh-Hans": {
@@ -9138,6 +8098,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "事"
+          }
+        }
+      }
+    },
+    "This Mac doesn't support Apple Intelligence. Choose a local or cloud model.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "这台 Mac 不支持 Apple 智能，请选择本地或云端模型。"
           }
         }
       }
@@ -9222,22 +8192,12 @@
         }
       }
     },
-    "This recording is still on your recorder.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "这条录音还在开放豆上。"
-          }
-        }
-      }
-    },
     "This recording is too short to polish.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "这段录音太短，暂不需要整理成稿。"
+            "value": "这段录音太短，暂无需整理成稿。"
           }
         }
       }
@@ -9312,32 +8272,12 @@
         }
       }
     },
-    "Title, summary, key points and action items, written by the LLM service set up in Clean-up. Skipped when the service is not running.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "由「润色」里设置的大模型服务生成标题、摘要、要点和待办事项；服务没开时跳过。"
-          }
-        }
-      }
-    },
     "Title, summary, key points and action items, written by the LLM service set up in Voice typing → Clean-up. Skipped when the service is not running.": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "由「语音输入 → 润色」里设置的大模型服务生成标题、摘要、要点和待办事项；服务没开时跳过。"
-          }
-        }
-      }
-    },
-    "To put text where your cursor is, macOS needs to let OpenBean send keystrokes. Turn on OpenBean under Privacy & Security → Accessibility (on some versions: Device Control and Data Access).": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "要把文字打进光标处，macOS 需要允许 OpenBean 发送按键。请在「隐私与安全性 → 辅助功能」（部分版本叫 Device Control and Data Access）里打开 OpenBean。"
           }
         }
       }
@@ -9368,16 +8308,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "今天"
-          }
-        }
-      }
-    },
-    "Today groups recordings by day. With 4:00 AM, a conversation at 2 AM still counts as the day before.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "「今天」按天整理录音。设成凌晨 4 点时，凌晨两点的谈话算前一天。"
           }
         }
       }
@@ -9562,16 +8492,6 @@
         }
       }
     },
-    "Transcribe recordings after download": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "下载后自动转写"
-          }
-        }
-      }
-    },
     "Transcribes on this Mac and splits the day into conversations.": {
       "localizations": {
         "zh-Hans": {
@@ -9752,42 +8672,12 @@
         }
       }
     },
-    "Trigger": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "触发"
-          }
-        }
-      }
-    },
     "Try again": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "重试"
-          }
-        }
-      }
-    },
-    "Try it": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "试一试"
-          }
-        }
-      }
-    },
-    "Try voice typing": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "试试语音输入"
           }
         }
       }
@@ -9808,6 +8698,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "开启"
+          }
+        }
+      }
+    },
+    "Turn on Apple Intelligence in System Settings to use the on-device model.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在「系统设置」中开启 Apple 智能后再使用本机模型。"
           }
         }
       }
@@ -9862,16 +8762,6 @@
         }
       }
     },
-    "Type into the active app": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "打字到当前 App"
-          }
-        }
-      }
-    },
     "Typed %lld characters": {
       "localizations": {
         "zh-Hans": {
@@ -9907,7 +8797,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "服务返回异常（HTTP %lld）。"
+            "value": "收到意外响应（HTTP %lld）。"
           }
         }
       }
@@ -10057,7 +8947,7 @@
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "使用 Apple 智能（本机端侧）"
+            "value": "使用 Apple 智能（本机）"
           }
         }
       }
@@ -10082,22 +8972,22 @@
         }
       }
     },
-    "Use your soundcore Work recorder on this Mac — no vendor app, no cloud.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "在 Mac 上直接使用你的 soundcore Work 开放豆，不需要官方 App，也不经过云端。"
-          }
-        }
-      }
-    },
     "Version": {
       "localizations": {
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
             "value": "版本"
+          }
+        }
+      }
+    },
+    "View": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "查看"
           }
         }
       }
@@ -10118,16 +9008,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "语音输入 %1$lld 次 · %2$lld 字"
-          }
-        }
-      }
-    },
-    "Voice typing is using the recorder": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "语音输入正在用开放豆"
           }
         }
       }
@@ -10352,16 +9232,6 @@
         }
       }
     },
-    "Works with Ollama, LM Studio, DeepSeek, Qwen, Kimi, or OpenAI. Local models like Qwen 27B run reliably on Auto (4,000 tokens) with thinking disabled and automatic chunk resume. API keys stay in Keychain.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "支持 Ollama、LM Studio、DeepSeek、Qwen、Kimi 或 OpenAI。本地大模型（如 Qwen 27B）在「自动」（4,000 token）下会自动关闭思考并支持分块断点续跑。API Key 保存在钥匙串中。"
-          }
-        }
-      }
-    },
     "Wrapping up…": {
       "localizations": {
         "zh-Hans": {
@@ -10468,16 +9338,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "以后可以在心力模式的设置里改。"
-          }
-        }
-      }
-    },
-    "You can skip this; text then only appears in OpenBean.": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "可以先跳过，文字就只显示在 OpenBean 里。"
           }
         }
       }
@@ -10602,6 +9462,16 @@
         }
       }
     },
+    "http://127.0.0.1:11434/v1": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "http://127.0.0.1:11434/v1"
+          }
+        }
+      }
+    },
     "http://127.0.0.1:8092": {
       "localizations": {
         "zh-Hans": {
@@ -10618,6 +9488,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "https://my-server.example.com/upload"
+          }
+        }
+      }
+    },
+    "https://…/v1": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "https://…/v1"
           }
         }
       }
@@ -10658,6 +9538,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "媒体声"
+          }
+        }
+      }
+    },
+    "qwen3:27b": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "qwen3:27b"
           }
         }
       }
@@ -10768,16 +9658,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "→ %@"
-          }
-        }
-      }
-    },
-    "⚠︎ %@": {
-      "localizations": {
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "⚠︎ %@"
           }
         }
       }

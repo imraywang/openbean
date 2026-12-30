@@ -2742,6 +2742,16 @@
         }
       }
     },
+    "Follow System": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "跟随系统"
+          }
+        }
+      }
+    },
     "Follow playback in the transcript": {
       "localizations": {
         "zh-Hans": {
@@ -2838,6 +2848,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "安全同步并转写完成后自动清理豆上旧文件，全天佩戴不断档。"
+          }
+        }
+      }
+    },
+    "General": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通用"
           }
         }
       }
@@ -3408,6 +3428,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "大模型服务连不上"
+          }
+        }
+      }
+    },
+    "Language": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "语言"
           }
         }
       }
@@ -5418,6 +5448,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "重命名说话人"
+          }
+        }
+      }
+    },
+    "Reopen OpenBean to apply the new language.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新打开 OpenBean 后生效。"
           }
         }
       }

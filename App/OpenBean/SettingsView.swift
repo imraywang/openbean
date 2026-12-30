@@ -139,6 +139,24 @@ private struct GeneralTabSettings: View {
         @Bindable var settings = model.settings
         Form {
             Section {
+                Picker("Language", selection: $settings.appLanguage) {
+                    ForEach(AppLanguage.allCases) { lang in
+                        Text(lang.displayTitle).tag(lang)
+                    }
+                }
+                if settings.languageRestartNeeded {
+                    HStack(spacing: 10) {
+                        Text("Restart OpenBean to apply the new language.")
+                            .font(.callout)
+                            .foregroundStyle(.secondary)
+                        Spacer()
+                        Button("Restart now") {
+                            Self.relaunchApp()
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .controlSize(.small)
+                    }
+                }
                 DayStartPicker(settings: settings)
                 LabeledContent("Memories folder") {
                     Button("Show in Finder") { NSWorkspace.shared.open(AppPaths.library) }
@@ -161,6 +179,22 @@ private struct GeneralTabSettings: View {
         }
         .formStyle(.grouped)
         .macQuietFormScroll()
+    }
+
+    private static func relaunchApp() {
+        let pid = ProcessInfo.processInfo.processIdentifier
+        let bundlePath = Bundle.main.bundlePath
+        let task = Process()
+        task.executableURL = URL(fileURLWithPath: "/bin/sh")
+        task.arguments = [
+            "-c",
+            "for i in $(seq 1 30); do kill -0 \"$1\" 2>/dev/null || break; sleep 0.1; done; open \"$2\"",
+            "_",
+            "\(pid)",
+            bundlePath,
+        ]
+        try? task.run()
+        NSApp.terminate(nil)
     }
 }
 

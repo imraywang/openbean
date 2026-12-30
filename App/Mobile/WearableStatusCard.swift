@@ -64,7 +64,7 @@ struct WearableStatusCard: View {
 
     @ViewBuilder
     private var topRow: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: 12) {
             BeanHardwareGlyph(mode: glyphMode, size: 42, finish: BeanFinish(color: device.info?.deviceColor))
 
             VStack(alignment: .leading, spacing: 3) {
@@ -74,11 +74,11 @@ struct WearableStatusCard: View {
                     .foregroundStyle(BeanTheme.inkSecondary)
                     .lineLimit(2)
             }
-            .layoutPriority(1)
-
-            Spacer(minLength: 4)
+            .frame(maxWidth: .infinity, alignment: .leading)
 
             trailingControl
+                .lineLimit(1)
+                .fixedSize()
         }
     }
 
@@ -195,7 +195,7 @@ struct WearableStatusCard: View {
                     Image(systemName: "stop.fill")
                     Text("Stop")
                 }
-                .font(.caption.weight(.semibold))
+                .font(BeanTheme.meta.weight(.semibold))
             }
             .buttonStyle(.glassProminent)
             .tint(BeanTheme.signal)
@@ -245,7 +245,7 @@ struct WearableStatusCard: View {
                     Image(systemName: "record.circle")
                     Text("Record")
                 }
-                .font(.caption.weight(.semibold))
+                .font(BeanTheme.meta.weight(.semibold))
             }
             .buttonStyle(.glassProminent)
             .tint(BeanTheme.signal)

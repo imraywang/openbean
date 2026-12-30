@@ -101,10 +101,60 @@ enum Keychain {
     }
 }
 
+/// 应用内界面语言（写入 AppleLanguages，下次启动全端原生生效，避免半中半英状态）
+enum AppLanguage: String, CaseIterable, Identifiable {
+    case system = "system"
+    case zhHans = "zh-Hans"
+    case english = "en"
+
+    var id: String { rawValue }
+
+    var displayTitle: String {
+        switch self {
+        case .system: return String(localized: "Follow System")
+        case .zhHans: return "简体中文"
+        case .english: return "English"
+        }
+    }
+
+    static var currentProcessLanguage: AppLanguage {
+        let preferred = Bundle.main.preferredLocalizations.first ?? "en"
+        return preferred.hasPrefix("zh") ? .zhHans : .english
+    }
+
+    static func applyToAppleLanguages(_ lang: AppLanguage) {
+        guard !Flavor.isFake else { return }
+        let defaults = UserDefaults.standard
+        switch lang {
+        case .system:
+            defaults.removeObject(forKey: "AppleLanguages")
+        case .zhHans:
+            defaults.set(["zh-Hans"], forKey: "AppleLanguages")
+        case .english:
+            defaults.set(["en"], forKey: "AppleLanguages")
+        }
+        defaults.synchronize()
+    }
+}
+
 /// 设置（UserDefaults）
 @MainActor @Observable
 final class Settings {
     private let d = Flavor.defaults
+    /// 应用内界面语言选择（跟随系统 / 简体中文 / English）
+    var appLanguage: AppLanguage {
+        didSet {
+            d.set(appLanguage.rawValue, forKey: "appLanguage")
+            AppLanguage.applyToAppleLanguages(appLanguage)
+        }
+    }
+    @ObservationIgnored private let launchAppLanguage: AppLanguage
+    @ObservationIgnored private let launchProcessLanguage: AppLanguage
+    var languageRestartNeeded: Bool {
+        if appLanguage == launchAppLanguage { return false }
+        if appLanguage == .system { return true }
+        return appLanguage != launchProcessLanguage
+    }
     var typeIntoApp: Bool { didSet { d.set(typeIntoApp, forKey: "typeIntoApp") } }
     var polishEnabled: Bool { didSet { d.set(polishEnabled, forKey: "polishEnabled") } }
     var polishEndpoint: String { didSet { d.set(polishEndpoint, forKey: "polishEndpoint") } }
@@ -301,6 +351,20 @@ final class Settings {
             "externalVoiceShortcut": ExternalVoiceShortcut.optionSpace.rawValue,
         ])
         #endif
+        let storedLang = d.string(forKey: "appLanguage").flatMap(AppLanguage.init(rawValue:))
+        let resolvedLang: AppLanguage = {
+            if let storedLang { return storedLang }
+            if let bid = Bundle.main.bundleIdentifier,
+               let domain = UserDefaults.standard.persistentDomain(forName: bid),
+               let langs = domain["AppleLanguages"] as? [String],
+               let first = langs.first {
+                return first.hasPrefix("zh") ? .zhHans : .english
+            }
+            return .system
+        }()
+        appLanguage = resolvedLang
+        launchAppLanguage = resolvedLang
+        launchProcessLanguage = AppLanguage.currentProcessLanguage
         typeIntoApp = d.bool(forKey: "typeIntoApp")
         polishEnabled = d.bool(forKey: "polishEnabled")
         polishEndpoint = d.string(forKey: "polishEndpoint") ?? ""

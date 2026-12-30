@@ -104,11 +104,29 @@ struct MobileSettingsTab: View {
                     Text("Hides filler words, stutters and repeats when you read, copy or share a transcript. The original text is kept; switch between Clean and Original above a transcript.")
                 }
 
-                // 5. 一天从几点开始
+                // 5. 通用与一天从几点开始
                 Section {
+                    Picker(selection: $settings.appLanguage) {
+                        ForEach(AppLanguage.allCases) { lang in
+                            Text(lang.displayTitle).tag(lang)
+                        }
+                    } label: {
+                        Label("Language", systemImage: "globe")
+                    }
+                    if settings.languageRestartNeeded {
+                        HStack(spacing: 8) {
+                            Image(systemName: "arrow.clockwise.circle.fill")
+                                .foregroundStyle(BeanTheme.accent)
+                            Text("Reopen OpenBean to apply the new language.")
+                                .font(BeanTheme.meta)
+                                .foregroundStyle(BeanTheme.inkSecondary)
+                        }
+                    }
                     Stepper(value: $settings.dayStartHour, in: 0...8) {
                         LabeledContent("A day starts at", value: hourText(settings.dayStartHour))
                     }
+                } header: {
+                    Text("General")
                 } footer: {
                     Text("Recordings before this hour count toward the previous day, in Today and in the diary.")
                 }

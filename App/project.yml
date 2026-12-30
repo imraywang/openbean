@@ -130,7 +130,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.upthos.openbean
         PRODUCT_NAME: OpenBean
         # iOS 版自己的构建号（版本号沿用上面的 MARKETING_VERSION）
-        CURRENT_PROJECT_VERSION: "10"
+        CURRENT_PROJECT_VERSION: "11"
         TARGETED_DEVICE_FAMILY: "1"
         # 真机用 UPTHOS LLC 的自动签名；模拟器不签名也能装
         CODE_SIGN_STYLE: Automatic
@@ -197,7 +197,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.upthos.openbean.live-activity
         PRODUCT_NAME: OpenBeanLiveActivity
-        CURRENT_PROJECT_VERSION: "10"
+        CURRENT_PROJECT_VERSION: "11"
         TARGETED_DEVICE_FAMILY: "1"
         CODE_SIGN_STYLE: Automatic
         CODE_SIGN_IDENTITY: "Apple Development"
