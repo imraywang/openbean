@@ -221,6 +221,7 @@ final class LLMReplyTests: XCTestCase {
         XCTAssertEqual(CloudPreset.deepseek.dialect, .deepseek)
         XCTAssertEqual(CloudPreset.openai.dialect, .openai)
         XCTAssertEqual(CloudPreset.openrouter.dialect, .standard)
+        XCTAssertEqual(CloudPreset.aiapi.dialect, .openai)
     }
 }
 

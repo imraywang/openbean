@@ -10,6 +10,7 @@ import Network
 /// - OpenAI：developers.openai.com/api/docs/models——根地址 https://api.openai.com/v1，最便宜的文字模型 gpt-6-luna
 /// - OpenRouter：openrouter.ai/docs/api-reference/overview 和 openrouter.ai/api/v1/models——根地址
 ///   https://openrouter.ai/api/v1，模型名带厂商前缀，默认 deepseek/deepseek-v4.1-flash（中文好、便宜）
+/// - AI API：aiapi.network/pricing.md（2027-01-02）——根地址 https://api.aiapi.network/v1，默认 gpt-6.1-terra
 /// 模型名会随厂商更新而变：设置里模型名可以改，「测试连接」会对照服务的模型列表提示。
 public struct CloudPreset: Sendable, Hashable, Identifiable {
     public let id: String
@@ -36,10 +37,15 @@ public struct CloudPreset: Sendable, Hashable, Identifiable {
     public static let openrouter = CloudPreset(id: "openrouter", name: "OpenRouter", endpoint: "https://openrouter.ai/api/v1",
                                                models: ["deepseek/deepseek-v4.1-flash", "qwen/qwen3.8-flash"],
                                                keyPage: "https://openrouter.ai/settings/keys")
+    /// 方言用 openai：推荐的两个模型都收 reasoning_effort = none（glm-5.3-flash 仍可能思考，所以不放第一个）
+    public static let aiapi = CloudPreset(id: "aiapi-network", name: "AI API (aiapi.network)",
+                                          endpoint: "https://api.aiapi.network/v1",
+                                          models: ["gpt-6.1-terra", "glm-5.3-flash"],
+                                          keyPage: "https://aiapi.network/keys", dialect: .openai)
     /// 自定义地址：别的云端服务，或局域网里自己的服务（家里电脑上的 llama-server、Ollama）
     public static let custom = CloudPreset(id: "custom", name: "Custom", endpoint: "", models: [], keyPage: nil)
 
-    public static let all: [CloudPreset] = [.deepseek, .qwen, .openai, .openrouter, .custom]
+    public static let all: [CloudPreset] = [.deepseek, .qwen, .openai, .openrouter, .aiapi, .custom]
 
     public static func with(id: String) -> CloudPreset? { all.first { $0.id == id } }
 
