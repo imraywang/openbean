@@ -117,6 +117,7 @@ final class LLMChoiceTests: XCTestCase {
     func testServiceNames() {
         XCTAssertEqual(LLMChoiceRule.serviceName(provider: "deepseek", endpoint: "https://api.deepseek.com"), "DeepSeek")
         XCTAssertEqual(LLMChoiceRule.serviceName(provider: "openrouter", endpoint: ""), "OpenRouter")
+        XCTAssertEqual(LLMChoiceRule.serviceName(provider: "aiapi-network", endpoint: ""), "AI API (aiapi.network)")
         XCTAssertEqual(LLMChoiceRule.serviceName(provider: "custom", endpoint: "https://llm.example.org/v1"), "llm.example.org")
         XCTAssertNil(LLMChoiceRule.serviceName(provider: "custom", endpoint: ""))
     }
